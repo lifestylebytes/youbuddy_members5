@@ -32057,21 +32057,14 @@ function SpacedRepeatPopupModal() {
   };
 
   const speakWord = (text) => { try { speakEnglish(text); } catch (e) {} };
-  const playAll = () => {
+  const playAll = (ev) => {
     const items = [];
     (ctx.words || []).forEach((w) => {
       if (w.en) items.push(w.en);
       if (w.ex_en) items.push(w.ex_en);
     });
-    // 앞 음성이 끝난 뒤에 다음 걸 튼다 (예상 시간으로 넘기면 긴 예문이 잘림)
-    const token = (window.__playAllToken = (window.__playAllToken || 0) + 1);
-    (async () => {
-      for (const text of items) {
-        if (token !== window.__playAllToken) return; // 팝업을 닫았거나 다시 눌렀으면 중단
-        try { await speakEnglishAsync(text); } catch (e) {}
-        await new Promise((r) => setTimeout(r, 450)); // 단어 사이 숨 고르기
-      }
-    })();
+    // 한 번 누르면 재생, 재생 중에 다시 누르면 일시정지/이어 듣기 (2026-11-29 버디)
+    window.__runPlayAll(items, ev && ev.currentTarget);
   };
 
   const backdrop = el('div', {
@@ -32288,22 +32281,15 @@ function PreReviewPopupModal() {
   };
 
   const speakWord = (text) => { try { speakEnglish(text); } catch (e) {} };
-  const playAll = () => {
+  const playAll = (ev) => {
     // AI 음성(mp3) 우선: speakEnglish 가 텍스트→mp3 역인덱스로 찾고, 없을 때만 기계음성 폴백. (2026-08-31)
     const items = [];
     (prev.words || []).forEach((w) => {
       if (w.en) items.push(w.en);
       if (w.ex_en) items.push(w.ex_en);
     });
-    // 앞 음성이 끝난 뒤에 다음 걸 튼다 (예상 시간으로 넘기면 긴 예문이 잘림)
-    const token = (window.__playAllToken = (window.__playAllToken || 0) + 1);
-    (async () => {
-      for (const text of items) {
-        if (token !== window.__playAllToken) return; // 팝업을 닫았거나 다시 눌렀으면 중단
-        try { await speakEnglishAsync(text); } catch (e) {}
-        await new Promise((r) => setTimeout(r, 450)); // 단어 사이 숨 고르기
-      }
-    })();
+    // 한 번 누르면 재생, 재생 중에 다시 누르면 일시정지/이어 듣기 (2026-11-29 버디)
+    window.__runPlayAll(items, ev && ev.currentTarget);
   };
 
   const backdrop = el('div', {
@@ -34253,12 +34239,79 @@ window.__ttsEl = window.__ttsEl || null;
 // iOS 사파리는 mp3 404 를 기다렸다가 폴백하면 '누른 순간'이 지나서 음성이 막힌다.
 window.__ttsAvailable = window.__ttsAvailable;
 try { fetch('audio/d1-0-en.mp3', { method: 'HEAD', cache: 'no-store' }).then((r) => { window.__ttsAvailable = r.ok; }).catch(() => {}); } catch (e) {}
+/* "한 번씩 듣고 가기" 연속 재생 + 일시정지 (2026-11-29 버디: 듣다가 멈출 수 있게).
+   같은 버튼을 다시 누르면 ⏸ 일시정지 ↔ ▶ 이어 듣기. 팝업을 닫으면(__playAllToken 증가) 멈춘다. */
+window.__runPlayAll = (items, btn) => {
+  const S0 = window.__paState;
+  const setLabel = (S) => {
+    if (!S || !S.btn) return;
+    if (S.done) { S.btn.innerHTML = S.orig; return; }
+    S.btn.innerHTML = S.paused ? '▶ 이어 듣기' : '⏸ 일시정지';
+  };
+  if (S0 && !S0.done && S0.btn && S0.btn === btn && S0.token === window.__playAllToken) {
+    S0.paused = !S0.paused;
+    if (S0.paused) {
+      try { window.__ttsEl && window.__ttsEl.pause(); } catch (_) {}
+      try { window.speechSynthesis && window.speechSynthesis.pause(); } catch (_) {}
+    } else {
+      try { window.__ttsEl && !window.__ttsEl.ended && window.__ttsEl.play(); } catch (_) {}
+      try { window.speechSynthesis && window.speechSynthesis.resume(); } catch (_) {}
+      const w = S0.wake; S0.wake = null; if (w) w();
+    }
+    setLabel(S0);
+    return;
+  }
+  if (S0 && !S0.done) { S0.done = true; setLabel(S0); }
+  const token = (window.__playAllToken = (window.__playAllToken || 0) + 1);
+  const S = { btn: btn || null, orig: btn ? btn.innerHTML : '', paused: false, done: false, token, wake: null };
+  window.__paState = S;
+  setLabel(S);
+  const alive = () => token === window.__playAllToken && !S.done;
+  const waitIfPaused = () => new Promise((r) => { if (!S.paused) return r(); S.wake = r; });
+  const playOne = (text) => new Promise((res) => {
+    let fin = false; let iv = null;
+    const done = () => { if (fin) return; fin = true; if (iv) clearInterval(iv); res(); };
+    const file = window.__ttsAvailable === false ? null : __ttsFileForText(text);
+    if (!file) { __browserSpeakAsync(text).then(done); return; }
+    try {
+      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_) {}
+      if (window.__ttsEl) { try { window.__ttsEl.pause(); } catch (_) {} }
+      const a = new Audio('audio/' + file);
+      a.__file = file;
+      window.__ttsEl = a;
+      let idle = 0;
+      a.ontimeupdate = () => { idle = 0; };
+      a.onended = done;
+      a.onerror = () => { __browserSpeakAsync(text).then(done); };
+      // 이벤트가 안 오는 기기 대비: 일시정지 중엔 기다리고, 재생 중 20초 넘게 진행이 없으면 넘어간다
+      iv = setInterval(() => { if (!alive()) { try { a.pause(); } catch (_) {} done(); return; } if (S.paused) return; idle += 500; if (idle > 20000) done(); }, 500);
+      a.play().catch(() => { __browserSpeakAsync(text).then(done); });
+    } catch (e) { __browserSpeakAsync(text).then(done); }
+  });
+  (async () => {
+    for (const text of (items || [])) {
+      await waitIfPaused();
+      if (!alive()) break;
+      await playOne(text);
+      await new Promise((r) => setTimeout(r, 450)); // 단어 사이 숨 고르기
+    }
+    if (window.__paState === S) { S.done = true; setLabel(S); }
+  })();
+};
 function playAiVoiceOrFallback(file, fallbackText) {
   if (window.__ttsAvailable === false) { __browserSpeak(fallbackText); return; }
   try {
+    // 같은 문장 🔊 를 재생 중에 다시 누르면 일시정지, 한 번 더 누르면 이어서 (2026-11-29 버디)
+    const cur = window.__ttsEl;
+    if (cur && cur.__file === file && !cur.ended && cur.currentTime > 0) {
+      if (cur.paused) { cur.play().catch(() => {}); try { showToast('▶ 이어서 들어요'); } catch (_) {} }
+      else { cur.pause(); try { showToast('⏸ 일시정지 · 한 번 더 누르면 이어서'); } catch (_) {} }
+      return;
+    }
     if (window.__ttsEl) { try { window.__ttsEl.pause(); } catch (_) {} }
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_) {}
     const a = new Audio('audio/' + file);
+    a.__file = file;
     window.__ttsEl = a;
     a.onerror = () => { __browserSpeak(fallbackText); };
     a.play().catch(() => { __browserSpeak(fallbackText); });
@@ -34344,6 +34397,12 @@ function __browserSpeak(text) {
     if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
       showToast('이 기기에서는 듣기를 지원하지 않아요.'); return;
     }
+    // 같은 문장을 읽는 중에 다시 누르면 일시정지/이어서 (2026-11-29)
+    if (window.__lastSpeakText === text && (window.speechSynthesis.speaking || window.speechSynthesis.paused)) {
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume(); else window.speechSynthesis.pause();
+      return;
+    }
+    window.__lastSpeakText = text;
     const u = new SpeechSynthesisUtterance(text);
     try { u.voice = pickFemaleEnVoice(); } catch (_) {}
     u.lang = 'en-US'; u.rate = 0.92; u.pitch = 1.1;
