@@ -14808,10 +14808,10 @@ function sceneHintFor(en) {
 }
 // 힌트 추가 클릭 시 단어를 앞에서부터 하나씩 공개 (2026-08-31 버디 요청: 오답률 높아 힌트 강화)
 function buildVerifyHintMaskProgressive(answer, revealCount) {
-  const toks = String(answer || '').split(/(\s+)/);
+  const toks = String(answer || '').split(/(\s+|-)/);
   let wordIdx = 0;
   return toks.map((tok) => {
-    if (/^\s+$/.test(tok) || !tok) return tok;
+    if (/^\s+$/.test(tok) || !tok || tok === '-') return tok;
     wordIdx += 1;
     return (wordIdx <= revealCount) ? tok : buildVerifyHintMask(tok);
   }).join('');
@@ -14829,8 +14829,10 @@ function buildVerifyHintMask(answer='') {
           if (!seenAlpha) { out += ch; seenAlpha = true; }
           else { out += '_'; }
         } else {
-          // 하이픈/어포스트로피/구두점은 그대로
+          // 하이픈/어포스트로피/구두점은 그대로. 하이픈 뒤는 새 단어라 첫 글자를 다시 보여준다
+          // (2026-12-01 버디: Off-the-cuff 가 o__-___-____ 로 나와 유추가 너무 어려움)
           out += ch;
+          if (ch === '-') seenAlpha = false;
         }
       }
       return out;
@@ -15699,7 +15701,7 @@ function VerifyPage(dayN) {
                 </div>`;
             })()}
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;">
-              <button class="btn btn-ghost" style="background:#fff;color:#3E3B59;border:1px solid #E1DCF8;${ui.revealAnswer ? 'opacity:0.45;pointer-events:none;' : ''}" onclick="window.__toggleVerifyAnswer(${dayN})">${(() => { if (!ui.reveal) return '힌트 보기'; const __tw = String(split.spanAnswer || currentQuestion.en).trim().split(/\s+/).length; const __mx = Math.max(0, __tw - 1); const __rv = ui.revealWords || 0; return (__rv < __mx) ? ('💡 단어 하나 더 (' + __rv + '/' + __mx + ')') : '힌트 숨기기'; })()}</button>
+              <button class="btn btn-ghost" style="background:#fff;color:#3E3B59;border:1px solid #E1DCF8;${ui.revealAnswer ? 'opacity:0.45;pointer-events:none;' : ''}" onclick="window.__toggleVerifyAnswer(${dayN})">${(() => { if (!ui.reveal) return '힌트 보기'; const __tw = String(split.spanAnswer || currentQuestion.en).trim().split(/[\s-]+/).length; const __mx = Math.max(0, __tw - 1); const __rv = ui.revealWords || 0; return (__rv < __mx) ? ('💡 단어 하나 더 (' + __rv + '/' + __mx + ')') : '힌트 숨기기'; })()}</button>
               <button data-voice-btn="1" class="btn btn-ghost" style="background:#fff;color:#7D7A98;border:1px solid #E1DCF8;${ui.revealAnswer ? 'opacity:0.45;pointer-events:none;' : ''}" onclick="window.__startVoiceQuiz(${dayN}, this)">🎤 음성으로 답하기</button>
             </div>
             ${ui.revealAnswer ? `
@@ -16459,7 +16461,7 @@ function WeekReviewPage(weekN) {
         ${currentQuestion.kind === 'syn' && currentQuestion.sourceMain ? `<div class="t-small" style="margin-bottom:14px;color:var(--muted);">유의어 · "${escapeHtml(currentQuestion.sourceMain)}"</div>` : '<div style="height:14px;"></div>'}
         <input class="input" data-wr-input="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${ui.revealAnswer ? 'disabled' : ''} style="${inputStyle}" placeholder="${ui.revealAnswer ? '' : '영어로 입력'}" value="${escapeHtml(ui.value || '')}" oninput="window.__setWeekReviewValue(${weekN}, ${stage}, this.value)" />
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;">
-          <button class="btn btn-ghost" style="background:#fff;color:#3E3B59;border:1px solid #E1DCF8;${ui.revealAnswer ? 'opacity:0.45;pointer-events:none;' : ''}" onclick="window.__toggleWeekReviewHint(${weekN}, ${stage})">${(() => { if (!ui.reveal) return '힌트 보기'; const __tw = String(split.spanAnswer || currentQuestion.en).trim().split(/\s+/).length; const __mx = Math.max(0, __tw - 1); const __rv = ui.revealWords || 0; return (__rv < __mx) ? ('💡 단어 하나 더 (' + __rv + '/' + __mx + ')') : '힌트 숨기기'; })()}</button>
+          <button class="btn btn-ghost" style="background:#fff;color:#3E3B59;border:1px solid #E1DCF8;${ui.revealAnswer ? 'opacity:0.45;pointer-events:none;' : ''}" onclick="window.__toggleWeekReviewHint(${weekN}, ${stage})">${(() => { if (!ui.reveal) return '힌트 보기'; const __tw = String(split.spanAnswer || currentQuestion.en).trim().split(/[\s-]+/).length; const __mx = Math.max(0, __tw - 1); const __rv = ui.revealWords || 0; return (__rv < __mx) ? ('💡 단어 하나 더 (' + __rv + '/' + __mx + ')') : '힌트 숨기기'; })()}</button>
         </div>
         ${ui.revealAnswer ? `
           <div style="margin-top:14px;padding:14px 16px;border-radius:14px;background:#EAF2FA;border:1px solid rgba(156,107,63,0.35);text-align:left;">
@@ -36055,7 +36057,7 @@ function MyReviewPage() {
       ${q.prompt_kr ? `<div style="margin-top:20px;font-size:18px;line-height:1.5;color:#6C6A86;">${escapeHtml(q.prompt_kr)}</div>` : ''}
       <div style="margin-top:10px;font-size:16px;line-height:1.5;color:#7D5CFF;font-weight:700;">뜻 · ${escapeHtml(cur.kr || '')}</div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;">
-        <button class="btn btn-ghost" style="background:#fff;color:#3E3B59;border:1px solid #E1DCF8;${ui.revealAnswer ? 'opacity:0.45;pointer-events:none;' : ''}" onclick="window.__reviewHint()">${(() => { if (!ui.reveal) return '힌트 보기'; const __tw = String(cur.en || '').trim().split(/\s+/).length; const __mx = Math.max(0, __tw - 1); const __rv = ui.revealWords || 0; return (__rv < __mx) ? ('💡 단어 하나 더 (' + __rv + '/' + __mx + ')') : '힌트 숨기기'; })()}</button>
+        <button class="btn btn-ghost" style="background:#fff;color:#3E3B59;border:1px solid #E1DCF8;${ui.revealAnswer ? 'opacity:0.45;pointer-events:none;' : ''}" onclick="window.__reviewHint()">${(() => { if (!ui.reveal) return '힌트 보기'; const __tw = String(cur.en || '').trim().split(/[\s-]+/).length; const __mx = Math.max(0, __tw - 1); const __rv = ui.revealWords || 0; return (__rv < __mx) ? ('💡 단어 하나 더 (' + __rv + '/' + __mx + ')') : '힌트 숨기기'; })()}</button>
       </div>
       ${ui.revealAnswer ? `
         <div style="margin-top:14px;padding:14px 16px;border-radius:14px;background:#EAF2FA;border:1px solid rgba(156,107,63,0.35);text-align:left;">
