@@ -21101,8 +21101,10 @@ function DayPage(dayN) {
         hookReviewBtn.disabled = true;
         hookReviewBtn.innerHTML = `${Icon('sparkles', 12)} 리뷰 중...`;
         try {
-          // Stitch together all 3 Korean memos as the story's Korean context.
-          const storyKorean = d.words.map((_, idx) => (state.sentence_notes?.[`d${dayN}-${idx}`] || '').trim()).filter(Boolean).join(' ');
+          // 스크립트는 이전 세 문장과 다른 장면으로 써도 된다. 예전엔 세 문장의 한국어 메모를
+          // "하려던 말"로 같이 보내서, AI 가 스크립트를 이전 문장 쪽으로 끌어당겨 고쳤다
+          // (2026-12-03 멤버 피드백). 이제 스크립트에 쓴 글만 보고 첨삭한다.
+          const storyKorean = '';
           const result = await requestStoryCorrection(d.words, currentVal, storyKorean);
           state.ai_feedback[hookKey] = result;
           state.sentences[hookKey] = currentVal;
