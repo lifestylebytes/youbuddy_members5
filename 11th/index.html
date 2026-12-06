@@ -1628,32 +1628,32 @@ const MORNING_MEETUP_ACTIVE = false;
 */
 const MEMBER_DIRECTORY = [
   { code: '00', id: 'op1', name: '유버디', color: 'ink',   tier: 'premium', role: '운영팀', isOperator: true,  isStaff: true },
-  { code: '01', id: 'p1',  name: '이규태', color: 'ink',   tier: 'basic', role: '운영팀', isStaff: true, memberHidden: true }, // 사전 테스터. 2026-11-16 버디: 다시 멤버 화면에서 숨김
-  { code: '02', id: 'b1',  name: '이지흔', color: 'cream', tier: 'basic',   role: '운영팀', isStaff: true }, // 사전 테스터 (베이직 시점)
+  { code: '01', id: 'p1',  name: '이규태', kakao: 'Brad', color: 'ink',   tier: 'basic', role: '운영팀', isStaff: true, memberHidden: true }, // 사전 테스터. 2026-11-16 버디: 다시 멤버 화면에서 숨김
+  { code: '02', id: 'b1',  name: '이지흔', kakao: 'Lehn 렌', color: 'cream', tier: 'basic',   role: '운영팀', isStaff: true }, // 사전 테스터 (베이직 시점)
 
   // COHORT-SLOT(manual): 11기 멤버 명단. 추가 결제자는 code 22 부터 이어서.
   // 2026-11-13 입장코드 시트 '11기 구매명단' 결제 순서 = code 순 (환불 1건 제외). 주석은 신청서 닉네임.
-  { code: '03', id: 'b2', name: '이지현', color: 'cream', tier: 'basic' },  // Benni
-  { code: '04', id: 'b3', name: '양지원', color: 'cream', tier: 'basic' },  // Jane
-  { code: '05', id: 'b4', name: '이호형', color: 'cream', tier: 'basic' },  // Jade
-  { code: '06', id: 'b5', name: '최명지', color: 'cream', tier: 'basic' },  // 앤쥐 · 10기 재등록
-  { code: '07', id: 'b6', name: '조민지', color: 'cream', tier: 'basic' },  // Mia
-  { code: '08', id: 'b7', name: '박은실', color: 'cream', tier: 'basic' },  // Silvia · 8·9·10기 재등록
-  { code: '09', id: 'b8', name: '정주혜', color: 'cream', tier: 'basic' },  // Hera · 8·9·10기 재등록
-  { code: '10', id: 'b9', name: '박혜원', color: 'cream', tier: 'basic' },  // Kate · 9·10기 재등록
-  { code: '11', id: 'b10', name: '김민영', color: 'cream', tier: 'basic' },  // Mia · 7·8·10기 재등록
-  { code: '12', id: 'b11', name: '민지은', color: 'cream', tier: 'basic' },  // Jin
-  { code: '13', id: 'b12', name: 'Yunjin', color: 'cream', tier: 'basic' },  // 결제 이름 영문. 한글 이름 받으면 교체
-  { code: '14', id: 'b13', name: '김나연', color: 'cream', tier: 'basic' },  // Chloe · 9·10기 재등록
-  { code: '15', id: 'b14', name: '김태미', color: 'cream', tier: 'basic' },  // Tammy
-  { code: '16', id: 'b15', name: '정다은', color: 'cream', tier: 'basic' },  // Grace
-  { code: '17', id: 'b16', name: '임정연', color: 'cream', tier: 'basic' },  // 4·5기 재등록
-  { code: '18', id: 'b17', name: '김소영', color: 'cream', tier: 'basic' },  // Arthur (10기 Sue 와 다른 분)
-  { code: '19', id: 'b18', name: '박지예', color: 'cream', tier: 'basic' },  // 닉네임 미정
-  { code: '20', id: 'b19', name: '박연', color: 'cream', tier: 'basic' },  // Claire · 재등록
-  { code: '21', id: 'b20', name: 'Ahyeon Jeong', color: 'cream', tier: 'basic' },  // 결제 이름 영문. 한글 이름 받으면 교체
-  { code: '22', id: 'b21', name: '양지유', color: 'cream', tier: 'basic' },  // 루크 · 10기 · 1일1비 패키지에 유비챌 1기수 포함 (래피드 구매라 구매명단에 빠져 있었음)
-  { code: '23', id: 'b22', name: '김지해', color: 'cream', tier: 'basic' },  // Lucy · 7기 재등록
+  { code: '03', id: 'b2', name: '이지현', kakao: 'Benni', color: 'cream', tier: 'basic' },  // Benni
+  { code: '04', id: 'b3', name: '양지원', kakao: '양지원/jane', color: 'cream', tier: 'basic' },  // Jane
+  { code: '05', id: 'b4', name: '이호형', kakao: '이호형/Jade', color: 'cream', tier: 'basic' },  // Jade
+  { code: '06', id: 'b5', name: '최명지', kakao: '앤쥐', color: 'cream', tier: 'basic' },  // 앤쥐 · 10기 재등록
+  { code: '07', id: 'b6', name: '조민지', kakao: '조민지/mia', color: 'cream', tier: 'basic' },  // Mia
+  { code: '08', id: 'b7', name: '박은실', kakao: '박은실/silvia', color: 'cream', tier: 'basic' },  // Silvia · 8·9·10기 재등록
+  { code: '09', id: 'b8', name: '정주혜', kakao: '손 흔드는 팬더주니어', color: 'cream', tier: 'basic' },  // Hera · 8·9·10기 재등록
+  { code: '10', id: 'b9', name: '박혜원', kakao: '박혜원/Kate', color: 'cream', tier: 'basic' },  // Kate · 9·10기 재등록
+  { code: '11', id: 'b10', name: '김민영', kakao: '김민영 Mia', color: 'cream', tier: 'basic' },  // Mia · 7·8·10기 재등록
+  { code: '12', id: 'b11', name: '민지은', kakao: '민지은/Jay', color: 'cream', tier: 'basic' },  // Jin
+  { code: '13', id: 'b12', name: 'Yunjin', kakao: 'Yunjin', color: 'cream', tier: 'basic' },  // 결제 이름 영문. 한글 이름 받으면 교체
+  { code: '14', id: 'b13', name: '김나연', kakao: '김나연/Chloe', color: 'cream', tier: 'basic' },  // Chloe · 9·10기 재등록
+  { code: '15', id: 'b14', name: '김태미', kakao: '김태미/Tammy', color: 'cream', tier: 'basic' },  // Tammy
+  { code: '16', id: 'b15', name: '정다은', kakao: '정다은/Grace', color: 'cream', tier: 'basic' },  // Grace
+  { code: '17', id: 'b16', name: '임정연', kakao: '임정연 Jay', color: 'cream', tier: 'basic' },  // 4·5기 재등록
+  { code: '18', id: 'b17', name: '김소영', kakao: '김소영/Arthur', color: 'cream', tier: 'basic' },  // Arthur (10기 Sue 와 다른 분)
+  { code: '19', id: 'b18', name: '박지예', kakao: '박지예/ELLA', color: 'cream', tier: 'basic' },  // 닉네임 미정
+  { code: '20', id: 'b19', name: '박연', kakao: '박연/Claire', color: 'cream', tier: 'basic' },  // Claire · 재등록
+  { code: '21', id: 'b20', name: 'Ahyeon Jeong', kakao: 'Ahyeon Jeong', color: 'cream', tier: 'basic' },  // 결제 이름 영문. 한글 이름 받으면 교체
+  { code: '22', id: 'b21', name: '양지유', kakao: '루크', color: 'cream', tier: 'basic' },  // 루크 · 10기 · 1일1비 패키지에 유비챌 1기수 포함 (래피드 구매라 구매명단에 빠져 있었음)
+  { code: '23', id: 'b22', name: '김지해', kakao: 'Lucy', color: 'cream', tier: 'basic' },  // Lucy · 7기 재등록
 ];
 
 /* 5기 roster used across dashboard/community/profile */
