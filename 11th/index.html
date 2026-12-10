@@ -29125,6 +29125,47 @@ function ScriptsPage() {
   return page;
 }
 
+// 노션 내보내기 맨 밑 파이널 테스트 결과 (2026-12-11 버디). 대본 복사·Notion용 복사·.md 다운로드 모두 같이 씀.
+function __finalTestMarkdownLines(lines) {
+  try {
+    const ft = state.final_test;
+    if (ft && ft.at) {
+      lines.push(`## 🏆 파이널 테스트 (${String(ft.at).slice(0, 10)})`);
+      lines.push('');
+      lines.push(`- 점수: ${ft.score} / ${ft.total}`);
+      const A = ft.answers || {};
+      const wrong = [];
+      (A.ox || []).forEach((a) => { if (!a.correct) wrong.push(a.en); });
+      (A.mc || []).forEach((a) => { if (!a.correct) wrong.push(a.en); });
+      (A.fill || []).forEach((a) => { if (!a.correct) wrong.push(a.en); });
+      if (wrong.length) {
+        lines.push('- 틀린 표현 (다시 볼 것)');
+        wrong.forEach((en) => {
+          const w = __ftWordInfo(en);
+          lines.push(`  - **${en}**` + (w ? ` _(${w.def})_` : ''));
+          if (w && w.ex_en) lines.push(`    - ${w.ex_en}` + (w.ex_kr ? ` (${w.ex_kr})` : ''));
+        });
+      } else {
+        lines.push('- 틀린 표현 없음');
+      }
+      const W = (ft.writing || A.writing || []).filter((w) => w && (w.text || w.prev));
+      if (W.length) {
+        lines.push('');
+        lines.push('### 작문 3문장');
+        lines.push('');
+        W.forEach((w) => {
+          lines.push(`- **${w.en}**` + (w.def ? ` _(${w.def})_` : ''));
+          if (w.text) lines.push(`  - 파이널에서 쓴 문장: ${w.text}`);
+          if (w.ai && w.ai.corrected && w.ai.corrected !== w.text) lines.push(`  - AI 교정: ${w.ai.corrected}`);
+          if (w.ai && w.ai.natural) lines.push(`  - 더 자연스럽게: ${w.ai.natural}`);
+          if (w.prev) lines.push(`  - Day ${w.day} 에 쓴 문장: ${w.prev}`);
+        });
+      }
+      lines.push('');
+    }
+  } catch (e) {}
+}
+
 function __collectScriptsMarkdown(onlyDay) {
   const lines = [];
   lines.push(`# 비즈니스 영어 챌린지 ${CHALLENGE.cohort}, 내 대본`);
@@ -29175,44 +29216,8 @@ function __collectScriptsMarkdown(onlyDay) {
       lines.push('');
     });
   });
-  // 맨 밑에 파이널 테스트 결과 (2026-12-11 버디). 전체 내보내기일 때만.
-  try {
-    const ft = state.final_test;
-    if (!onlyDay && ft && ft.at) {
-      lines.push(`## 🏆 파이널 테스트 (${String(ft.at).slice(0, 10)})`);
-      lines.push('');
-      lines.push(`- 점수: ${ft.score} / ${ft.total}`);
-      const A = ft.answers || {};
-      const wrong = [];
-      (A.ox || []).forEach((a) => { if (!a.correct) wrong.push(a.en); });
-      (A.mc || []).forEach((a) => { if (!a.correct) wrong.push(a.en); });
-      (A.fill || []).forEach((a) => { if (!a.correct) wrong.push(a.en); });
-      if (wrong.length) {
-        lines.push('- 틀린 표현 (다시 볼 것)');
-        wrong.forEach((en) => {
-          const w = __ftWordInfo(en);
-          lines.push(`  - **${en}**` + (w ? ` _(${w.def})_` : ''));
-          if (w && w.ex_en) lines.push(`    - ${w.ex_en}` + (w.ex_kr ? ` (${w.ex_kr})` : ''));
-        });
-      } else {
-        lines.push('- 틀린 표현 없음');
-      }
-      const W = (ft.writing || A.writing || []).filter((w) => w && (w.text || w.prev));
-      if (W.length) {
-        lines.push('');
-        lines.push('### 작문 3문장');
-        lines.push('');
-        W.forEach((w) => {
-          lines.push(`- **${w.en}**` + (w.def ? ` _(${w.def})_` : ''));
-          if (w.text) lines.push(`  - 파이널에서 쓴 문장: ${w.text}`);
-          if (w.ai && w.ai.corrected && w.ai.corrected !== w.text) lines.push(`  - AI 교정: ${w.ai.corrected}`);
-          if (w.ai && w.ai.natural) lines.push(`  - 더 자연스럽게: ${w.ai.natural}`);
-          if (w.prev) lines.push(`  - Day ${w.day} 에 쓴 문장: ${w.prev}`);
-        });
-      }
-      lines.push('');
-    }
-  } catch (e) {}
+  // 맨 밑에 파이널 테스트 결과 (전체 내보내기일 때만)
+  if (!onlyDay) __finalTestMarkdownLines(lines);
   return lines.join('\n');
 }
 
@@ -34904,6 +34909,7 @@ function generateMarkdown() {
     }
   }
 
+  __finalTestMarkdownLines(lines);
   lines.push('---');
   lines.push('');
   // 티어별 카피, 베이직은 어휘 중심, 프리미엄은 미팅 발화 중심.
