@@ -18129,7 +18129,7 @@ function FinalTestPage() {
 
   if (!sess) {
     const empty = el('div', { style: { margin: '40px 18px', textAlign: 'center', color: 'var(--ink-soft)' } });
-    empty.innerHTML = `<div style="font-size:40px;">🏆</div><div style="margin-top:10px;font-size:14px;line-height:1.6;">파이널 테스트 세션이 없어요.<br>아래 버튼으로 시작해주세요.</div>`;
+    empty.innerHTML = `<div style="font-size:44px;line-height:1;">🏆</div><div style="margin-top:14px;font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-0.01em;line-height:1.4;">4주 동안 정말<br>고생 많으셨어요</div><div style="margin-top:10px;font-size:14px;line-height:1.65;">이제 파이널로 마지막 마무리를 할 차례예요.<br>20일 동안 쌓은 표현이 얼마나 내 것이 됐는지<br>직접 확인해봐요 :)</div>`;
     page.appendChild(empty);
     const startBtn = el('button', { class: 'btn btn-primary btn-full', style: { margin: '0 18px', width: 'calc(100% - 36px)', boxSizing: 'border-box', background: 'var(--orange)', border: 'none', color: '#fff', padding: '14px' }, onClick: () => window.__startFinalTest() }, '🏆 파이널 테스트 시작');
     page.appendChild(startBtn);
