@@ -26213,7 +26213,8 @@ function ProfilePage() {
   page.appendChild(tourCard);
 
   // 나의 어휘 영역 지도 다시 보기 (Day 17+ 팝업을 본 뒤에는 프로필에서 언제든).
-  if (state.vocab_map_seen || (Number(state.currentDay) || 1) >= 17) {
+  // 2026-12-11 버디: 어휘 영역 지도는 이제부터 안 보이게 (자동 팝업은 7/30 부터 꺼져 있었고, 이 프로필 버튼만 남아 있었다).
+  if (false && (state.vocab_map_seen || (Number(state.currentDay) || 1) >= 17)) {
     const mapBtn = el('button', {
       style: {
         width: '100%', marginTop: '10px',
