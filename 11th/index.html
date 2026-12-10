@@ -1307,7 +1307,7 @@ function kakaoRoomUrl() {
    외부 링크, 7기 신청
    ============================================================ */
 // 7기 신청 페이지, lifestylebytes 상세 페이지 (youbuddy.co.kr 도 이쪽으로 라우팅됨)
-const COHORT_6_APPLY_URL = 'https://lifestylebytes.github.io/youbuddy-challenge/';
+const COHORT_6_APPLY_URL = 'https://docurise.io/youbuddy/d/youbuddy-challenge-11-apply';  // 12기(1/11 시작) 대기 등록 폼. 12/28 대기자 오픈 때 결제 폼으로 교체 (2026-12-10)
 
 /* ============================================================
    DATA, challenge content (4 weeks × 5 days = 20 days)
@@ -1614,6 +1614,8 @@ const CHALLENGE = {
 
 // 11기: 프리미엄 미팅 관련 팝업·알림 전부 OFF. 11기에 프리미엄 재개하면 true 로. (2026-09-17)
 // 11기 단어집 구글 드라이브 폴더. 버디가 PDF 올리면 여기 한 곳만 바꾼다. (졸업 팝업·선물 팝업·설정이 전부 이 값을 본다)
+// 후기 받는 곳. 버튼 3곳(PDF 직전 부탁 · 완주 축하 · 졸업 선물)이 전부 이 주소를 쓴다.
+const REVIEW_URL = 'https://www.latpeed.com/products/en0l_/reviews/create';
 const COHORT_DRIVE_URL = 'https://drive.google.com/drive/folders/1174-1EJC-XQ4PuMvUo4DfE1V82Gc5jja?usp=sharing';  // 11기 단어집 폴더 (2026-11-13 버디가 미리 만듦, PDF는 수료 전에 올리기)
 const PREMIUM_MEETINGS_ACTIVE = false;
 // 8기 모닝밋업(8/18~) 이벤트. 11기엔 없음.
@@ -7379,7 +7381,9 @@ function isReviewLocked(weekN) {
   const __g = reviewDeadlineGrant(weekN);
   if (__g) return (Number(state.currentDay) || 0) > (Number(__g.untilDay) || (CHALLENGE.total_days || 20));
   // Week 4 (파이널) 은 실제 날짜·시각 기준 (FINAL_REVIEW_DEADLINE_AT = 마지막 Day + 3일 저녁 7시) 지나면 닫힘.
-  if (Number(weekN) === 4) { try { return Date.now() > new Date(FINAL_REVIEW_DEADLINE_AT).getTime(); } catch (e) { return false; } }
+  // 파이널(Week 4)은 닫지 않는다. 운영 규칙: 학습·파이널 모두 계속 열려 있어, 늦게 채운 사람도 단어집을 받아간다.
+  // (예전엔 마지막 Day + 3일 저녁 7시에 닫혔다. 졸업 안내의 "파이널도 언제든 응시 가능"과도 어긋났음. 2026-12-10)
+  if (Number(weekN) === 4) return false;
   const today = Number(state.currentDay) || 0;
   return today > reviewDeadlineDay(weekN);
 }
@@ -9428,7 +9432,7 @@ function onboardingTourSteps(tier) {
       emoji: '🎁',
       kicker: 'Step 4 · Wrap',
       title: '완주 기준은 18/20',
-      body: `20일 중 <b>18일 이상 인증</b> 하면 완주. 완주한 버디에게는 <b>이번 기수 단어장 PDF + 완주 배지 + 다음 기수 얼리버드 쿠폰</b> 을 보내드려요. 준비 끝, 시작할게요!`,
+      body: `20일 중 <b>18일 이상 인증</b> 하면 완주. 18일 이상 채우고 파이널 테스트까지 보면 <b>이번 기수 단어집 PDF</b> 를 받아요. 준비 끝, 시작할게요!`,
     },
   ];
 }
@@ -13537,42 +13541,8 @@ function HomePage() {
         page.appendChild(reportCard);
       })();
 
-      // ── 카드 3: 얼리버드 배너 (Day 20 완료자만) ───────────────────────────
-      if (done >= 18) {
-        (() => {
-          // 완주 기준일 = CHALLENGE.end_date + 72시간
-          const deadline = new Date(CHALLENGE.end_date + 'T23:59:59+09:00');
-          deadline.setHours(deadline.getHours() + 72);
-          const msLeft = deadline - Date.now();
-          const hoursLeft = Math.max(0, Math.floor(msLeft / 3600000));
-          const minutesLeft = Math.max(0, Math.floor((msLeft % 3600000) / 60000));
-
-          const ebCard = el('div', { style: {
-            marginTop: '14px', background: 'linear-gradient(135deg,#fff8e7 0%,#fff3d4 100%)',
-            borderRadius: '20px', padding: '18px', border: '1px solid rgba(251,146,60,0.3)',
-          }});
-          const timeStr = msLeft > 0 ? `${hoursLeft}시간 ${minutesLeft}분 남음` : '마감';
-          ebCard.innerHTML = `
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-              <span style="font-size:20px;">🎁</span>
-              <div>
-                <div style="font-size:13px;font-weight:800;color:var(--ink);">11기 수료 특가</div>
-                <div style="font-size:11px;color:var(--muted);">완주 멤버 전용 · ${timeStr}</div>
-              </div>
-            </div>
-            <div style="font-size:12px;color:var(--ink-soft);margin-bottom:12px;">다음 기수는 더 어렵고 더 재밌을 거예요. 이번에 쌓은 감각, 이어서 키워봐요.</div>`;
-
-          const ebBtn = el('button', {
-            class: 'btn btn-full',
-            style: { background: 'var(--orange)', color: '#fff', border: 'none', fontWeight: '800', fontSize: '13px', padding: '12px' },
-            onClick: () => {
-              // TODO: 11기 신청 링크로 교체
-              window.open('https://lifestylebytes.github.io/youbuddy-challenge/', '_blank');
-            }
-          }, `다음 기수 신청하기 →`);
-          ebCard.appendChild(ebBtn);
-          page.appendChild(ebCard);
-        })();
+      // (수료 특가 72시간 카운트다운 카드는 지웠다. 실제로 없는 혜택·마감이라. 2026-12-10)
+      if (false) {
       }
     }
   } catch (_e) {}
@@ -16945,12 +16915,12 @@ function renderBingoMode(page, weekN, week, isPremium) {
             <li>📊 종합 리포트 들어가서 본인 4주 stats 확인</li>
             <li>📥 4주 단어집 PDF 다운로드 → 졸업 후에도 펼쳐보는 본인 사전</li>
             <li>📜 본인 문장 아카이브 (Notion export)</li>
-            <li>🎁 다음 기수 신청 (얼리버드 자리 한정)</li>
+            <li>🎁 12기(1/11 시작) 대기 등록</li>
           </ol>
         </div>
         <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
           <button onclick="go('final-report')" class="btn btn-full" style="background:linear-gradient(135deg,#1F1630 0%,#3A2A52 100%);color:#fff;border:none;font-size:14px;padding:13px;font-weight:800;letter-spacing:-0.01em;">📊 4주 종합 리포트 보러 가기 →</button>
-          <button onclick="window.__yb_apply6th()" class="btn btn-full" style="background:var(--orange);color:#fff;border:none;font-size:13.5px;padding:12px;font-weight:800;letter-spacing:-0.01em;">🎁 다음 기수 신청하러 가기 →</button>
+          <button onclick="window.__yb_apply6th()" class="btn btn-full" style="background:var(--orange);color:#fff;border:none;font-size:13.5px;padding:12px;font-weight:800;letter-spacing:-0.01em;">🎁 12기 대기 등록하러 가기 →</button>
         </div>
       ` : ''}
     `;
@@ -18298,7 +18268,8 @@ function buildWeakNoteHtml() {
   const acc = tryN ? Math.round(rightN / tryN * 100) : 0;
   const rc = state.review_counts || {};
   const reviewN = Object.keys(rc).reduce((a, k) => a + Number(rc[k] || 0), 0);
-  const aiN = (state.ai_history || []).length;
+  // ai_history 는 배열이 아니라 객체로 저장된 멤버가 있어 .length 가 undefined 로 찍혔다 ("AI 첨삭은 undefined번"). 2026-12-10
+  const aiN = (() => { const h = state.ai_history; const n = Array.isArray(h) ? h.length : (h && typeof h === 'object' ? Object.keys(h).length : 0); return n || Object.keys(state.ai_feedback || {}).length; })();
   const BUCK = [['새벽 5~8시', 5, 8], ['오전 8~12시', 8, 12], ['낮 12~18시', 12, 18], ['저녁 18~22시', 18, 22], ['밤 22시~', 22, 29]];
   const bhit = {}; BUCK.forEach((b) => { bhit[b[0]] = 0; });
   ver.forEach((k) => {
@@ -18356,7 +18327,7 @@ function buildWeakNoteHtml() {
     if (s.day !== lastDay) { mineAll += '<div class="msd">DAY ' + String(s.day).padStart(2, '0') + ' / ' + __wnEsc(s.title) + '</div>'; lastDay = s.day; }
     mineAll += '<div class="ms"><div class="msh">' + __wnEsc(s.en) + '</div><div class="mst">' + __wnEsc(s.t) + '</div></div>';
   });
-  const APPLY = 'https://lifestylebytes.github.io/youbuddy-challenge/?utm_source=weaknote&utm_medium=pdf&utm_campaign=11th_grad';
+  const APPLY = 'https://docurise.io/youbuddy/d/youbuddy-challenge-11-apply';
   const CSS = '@page{size:A4;margin:15mm 14mm 13mm}*{box-sizing:border-box}'
     + 'body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;color:#2A1F14;font-size:13px;line-height:1.6;margin:0;background:#F3EEE4}'
     + '.wrap{max-width:820px;margin:0 auto;padding:0 0 60px}'
@@ -18472,9 +18443,9 @@ function buildWeakNoteHtml() {
     + '<li><b>일주일 뒤에 한 번 더.</b> 잊을 때쯤 다시 보는 게 가장 오래 갑니다.</li></ol></div>');
   H.push('<div class="sheet last"><div class="lt">여기까지 온 당신이<br>이 노트의 저자예요</div>'
     + '<div class="ls">20일 동안 매일 이 표현들을 입에 올렸잖아요.<br>이제 외운 단어가 아니라, 써 본 문장이 남았습니다.<br>회의 전 5분, 이 노트를 펼치는 습관 하나만 이어가 보세요.</div>'
-    + '<a class="lbtn lb1" href="' + APPLY + '" target="_blank" rel="noopener">유비챌 다음 기수 신청 바로가기 →</a>'
+    + '<a class="lbtn lb1" href="' + APPLY + '" target="_blank" rel="noopener">유비챌 12기 대기 등록하기 →</a>'
     + '<a class="lbtn lb2" href="https://www.instagram.com/youbuddy_day" target="_blank" rel="noopener">Instagram @youbuddy_day</a>'
-    + '<div class="lf">YOUBUDDY / 9TH COHORT / 2026</div></div>');
+    + '<div class="lf">YOUBUDDY / 11TH COHORT / 2026</div></div>');
   H.push('</div></body></html>');
   return H.join('');
 }
@@ -18670,7 +18641,7 @@ window.__openReviewAsk = function (onDone) {
   modal.querySelector('[data-ra-go]').onclick = () => {
     state.review_clicked = true; // 후기 페이지로 넘어간 기록. 토요일 재부탁 제외용 (2026-09-03)
     try { navigator.clipboard.writeText(draft); } catch (e) {}
-    window.open('https://www.latpeed.com/products/en0l_/reviews/create', '_blank', 'noopener');
+    window.open(REVIEW_URL, '_blank', 'noopener');
     showToast('초안도 복사해뒀어요. 후기 칸에 붙여넣기만 하면 돼요!');
     setTimeout(finish, 400);
   };
@@ -18739,7 +18710,7 @@ window.__showCohortCompletePopup = function () {
   if (document.querySelector('[data-cohort-complete-popup]')) return;
   state.cohort_complete_popup_seen = true;
   try { saveState({ immediate: true }); } catch (e) { try { saveState(); } catch (_) {} }
-  const reviewUrl = 'https://www.latpeed.com/products/en0l_/reviews/create';
+  const reviewUrl = REVIEW_URL;
   const cohort = (typeof CHALLENGE !== 'undefined' && CHALLENGE.cohort) || '';
   const backdrop = el('div', { class: 'modal-backdrop', 'data-cohort-complete-popup': '1' });
   const close = () => backdrop.remove();
@@ -19076,7 +19047,7 @@ window.__maybeShowCohort6Popup = function () {
     <div style="position:relative;padding:26px 22px 22px;color:#fff;text-align:center;">
       <button data-c6-close style="position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,0.14);border:none;color:#fff;font-size:14px;cursor:pointer;">✕</button>
       <div style="font-size:30px;line-height:1;">🎁</div>
-      <div class="kicker" style="margin-top:8px;color:#FCE8B2;">수료자 우선 등록 혜택</div>
+      <div class="kicker" style="margin-top:8px;color:#FCE8B2;">12기 · 1월 11일 시작</div>
       <div style="margin-top:8px;font-size:18px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;">다음 기수, 이번 기수 의견을 더해<br>더 단단하게 준비돼요</div>
       <ul style="margin:14px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.75;color:#F1E0BA;text-align:left;">
         <li style="padding:6px 0;border-bottom:1px solid rgba(252,232,178,0.12);">✨ 실무에서 진짜 쓰는 native 표현으로 큐레이션</li>
@@ -28473,7 +28444,7 @@ function FinalReportPage() {
   });
   cohortCard.innerHTML = `
     <div style="font-size:30px;line-height:1;">🎁</div>
-    <div class="kicker" style="margin-top:8px;color:#FCE8B2;">수료자 우선 등록 혜택</div>
+    <div class="kicker" style="margin-top:8px;color:#FCE8B2;">12기 · 1월 11일 시작</div>
     <div style="margin-top:8px;font-size:18px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;">
       다음 기수, 이번 기수 의견을 더해<br>더 단단하게 준비돼요
     </div>
@@ -28490,7 +28461,7 @@ function FinalReportPage() {
       fontSize: '14px', fontWeight: '800', letterSpacing: '-0.01em', cursor: 'pointer',
     },
     onClick: () => window.__yb_apply6th(),
-  }, '🎁 다음 기수 신청하러 가기 →');
+  }, '🎁 12기 대기 등록하러 가기 →');
   cohortCard.appendChild(cohortBtn);
   page.appendChild(cohortCard);
 
@@ -37789,7 +37760,7 @@ const GRADUATION = {
   from: '2026-12-12',                 // 11기 수료식(토). 이 날부터 팝업·배너
   open_until: '2027년 12월 11일',       // 페이지 접근 가능 기한 (1년)
   drive: COHORT_DRIVE_URL,
-  next: 'https://www.latpeed.com/products/en0l_',
+  next: 'https://docurise.io/youbuddy/d/youbuddy-challenge-11-apply',
   oneday: 'https://1day-1biz.youbuddy.co.kr/onboarding',
   help: 'http://pf.kakao.com/_ExdxcGX',
 };
@@ -37842,8 +37813,8 @@ function GradPopupModal() {
       </div>
       ${sec(2, '내가 쓴 문장은 노션으로 옮겨두세요', '4주 동안 직접 쓴 문장이 전부 남아 있어요. 페이지는 1년 열어두지만, 내 문장만큼은 내 공간에 두는 게 안전합니다. <b>설정 → 내 문장 내보내기</b> 를 누르면 노션에 붙여넣을 수 있는 형태로 한 번에 나와요.')}
       ${sec(3, '단어 시험은 계속 보셔도 돼요', '학습 탭은 그대로 열려 있어요. 흐려졌다 싶을 때 <b>주간 테스트</b> 와 <b>단어 시험</b> 을 다시 돌리시면 됩니다. 횟수 제한 없고, 틀린 것만 다시 모아줘요. 파이널도 언제든 응시 가능합니다.')}
-      ${sec(4, '매일 한 표현씩 받고 싶다면 1일1비', '혼자 리듬을 잡기 어려우면, 매일 아침 비즈니스 표현 하나를 카카오톡으로 보내드리는 구독이 있어요. 하루 3분이면 충분합니다. <a href="' + GRADUATION.oneday + '" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:800;">1일1비 보러 가기 →</a>')}
-      ${sec(5, '한 번 더 하실 분은 11기에서 만나요', '11기는 <b>10월 19일(월)</b> 시작이에요. 11기에서 반응 좋았던 프리미엄 교정은 그대로 유지하고, AI 교정이 문장을 통째로 새로 쓰지 않도록 손보는 중입니다. 11기 하셨던 분께는 재등록 쿠폰을 드려요. <a href="' + GRADUATION.next + '" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:800;">11기 보러 가기 →</a>')}
+      ${sec(4, '매일 조금씩 이어가고 싶다면 1일1비', '혼자 리듬을 잡기 어려우면, 하루 한 단어씩 이어가는 1일1비가 있어요. 하루 3~10분이면 충분합니다. <a href="' + GRADUATION.oneday + '" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:800;">1일1비 보러 가기 →</a>')}
+      ${sec(5, '한 번 더 하실 분은 12기에서 만나요', '12기는 <b>2027년 1월 11일(월)</b> 시작이에요. 대기 등록해두시면 오픈 소식을 가장 먼저 보내드려요. <a href="' + GRADUATION.next + '" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:800;">12기 대기 등록하기 →</a>')}
       <div style="margin-top:12px;padding:11px 13px;border-radius:12px;background:rgba(156,107,63,0.08);font-size:11.5px;color:var(--ink-soft);line-height:1.65;">
         💌 궁금한 건 언제든 <a href="${GRADUATION.help}" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:800;">유버디 1:1 챗</a>으로 편하게 남겨주세요. 수료 후에도 답변드립니다.
       </div>
