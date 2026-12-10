@@ -16136,7 +16136,7 @@ function WeekReviewPage(weekN) {
     lockedPage.appendChild(card);
     const goBtn = el('button', {
       class: 'btn btn-primary btn-full',
-      style: { margin: '0 18px', background: 'var(--orange)', color: '#fff', border: 'none', fontSize: '14px', padding: '14px' },
+      style: { margin: '0 18px', width: 'calc(100% - 36px)', boxSizing: 'border-box', background: 'var(--orange)', color: '#fff', border: 'none', fontSize: '14px', padding: '14px' },
       onClick: () => go('weeks'),
     }, '← 학습 탭으로 돌아가기');
     lockedPage.appendChild(goBtn);
@@ -17914,13 +17914,24 @@ function __collectFinalPool() {
   const pool = [];
   (CHALLENGE.weeks || []).forEach((wk) => {
     (wk.days || []).forEach((d) => {
-      (d.words || []).forEach((w) => {
+      (d.words || []).forEach((w, wi) => {
         if (!w || !w.en || !w.def) return;
-        pool.push({ en: w.en, def: w.def, ex_en: w.ex_en || '', ex_kr: w.ex_kr || '', day: d.day });
+        pool.push({ en: w.en, def: w.def, ex_en: w.ex_en || '', ex_kr: w.ex_kr || '', nuance: w.nuance || '', day: d.day, idx: wi });
       });
     });
   });
   return pool;
+}
+// 파이널 결과 해설·작문 비교용: 표현 → 원래 단어 정보 (2026-12-11)
+function __ftWordInfo(en) {
+  try {
+    const key = String(en || '').toLowerCase();
+    return __collectFinalPool().find((w) => String(w.en).toLowerCase() === key) || null;
+  } catch (e) { return null; }
+}
+// 빈칸 답 비교: 대소문자·따옴표 모양·하이픈/띄어쓰기 차이는 봐준다.
+function __ftNorm(v) {
+  return String(v || '').toLowerCase().replace(/[\u2018\u2019`]/g, "'").replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
 }
 function __ftShuffle(arr) {
   const a = arr.slice();
@@ -17968,11 +17979,24 @@ window.__startFinalTest = function () {
     const m = w.ex_en.match(re);
     return { en: w.en, def: w.def, pre: w.ex_en.slice(0, m.index), post: w.ex_en.slice(m.index + m[0].length), ex_kr: w.ex_kr };
   });
+  // 2026-12-11 버디: 파이널이 너무 어렵다. 빈칸 7개 중 3개는 영어 보기 4개에서 고르고,
+  // 직접 쓰는 4개는 단어마다 앞 글자 힌트(b___ t__ s___)를 보여준다.
+  const __fillEn = new Set(fillWords.map((w) => w.en));
+  fill.forEach((q, i) => {
+    if (i < 3) {
+      const others = __ftShuffle(pool.filter((w) => w.en !== q.en && !__fillEn.has(w.en))).slice(0, 3).map((w) => w.en);
+      q.mode = 'pick';
+      q.choices = __ftShuffle([q.en, ...others]);
+    } else {
+      q.mode = 'type';
+      try { q.hint = buildVerifyHintMask(q.en); } catch (e) { q.hint = ''; }
+    }
+  });
 
   // 작문 3, 단어로 문장 만들기 (무점수)
   const used = new Set([...oxWords, ...mcWords, ...fillWords]);
   const writingWords = shuffled.filter((w) => !used.has(w)).slice(0, 3);
-  const writing = writingWords.map((w) => ({ en: w.en, def: w.def }));
+  const writing = writingWords.map((w) => ({ en: w.en, def: w.def, day: w.day, idx: w.idx }));
 
   window.__finalTestSession = {
     ox, mc, fill, writing,
@@ -17991,7 +18015,10 @@ window.__submitFinalTest = function () {
   if (root) {
     sess.ox.forEach((q, i) => { const s = root.querySelector(`input[name="ftox-${i}"]:checked`); if (s) draft.ox[i] = s.value; });
     sess.mc.forEach((q, i) => { const s = root.querySelector(`input[name="ftmc-${i}"]:checked`); if (s) draft.mc[i] = Number(s.value); });
-    sess.fill.forEach((q, i) => { const inp = root.querySelector(`[data-ftfill="${i}"]`); if (inp) draft.fill[i] = inp.value; });
+    sess.fill.forEach((q, i) => {
+      if (q.mode === 'pick') { const s = root.querySelector(`input[name="ftfill-${i}"]:checked`); if (s) draft.fill[i] = q.choices[Number(s.value)] || ''; }
+      else { const inp = root.querySelector(`[data-ftfill="${i}"]`); if (inp) draft.fill[i] = inp.value; }
+    });
     sess.writing.forEach((q, i) => { const ta = root.querySelector(`[data-ftwriting="${i}"]`); if (ta) draft.writing[i] = ta.value; });
   }
   let score = 0;
@@ -18011,12 +18038,19 @@ window.__submitFinalTest = function () {
   });
   sess.fill.forEach((q, i) => {
     const val = (draft.fill[i] || '').trim();
-    const correct = val.toLowerCase() === String(q.en).toLowerCase();
+    const correct = __ftNorm(val) === __ftNorm(q.en);
     if (correct) score += 1;
-    answers.fill.push({ en: q.en, typed: val, correct, def: q.def, ex_kr: q.ex_kr });
+    answers.fill.push({ en: q.en, typed: val, correct, def: q.def, ex_kr: q.ex_kr, mode: q.mode || 'type' });
   });
   sess.writing.forEach((q, i) => {
-    answers.writing.push({ en: q.en, text: (draft.writing[i] || '').trim() });
+    // 그때(해당 Day) 내가 쓴 문장을 같이 남겨 결과 화면·노션 내보내기에서 비교한다.
+    let prev = '', prevFixed = '';
+    try {
+      const k = 'd' + q.day + '-' + q.idx;
+      prev = String((state.submitted_text || {})[k] || (state.sentences || {})[k] || '').trim();
+      prevFixed = String(((state.ai_feedback || {})[k] || {}).corrected || '').trim();
+    } catch (e) {}
+    answers.writing.push({ en: q.en, def: q.def, day: q.day, text: (draft.writing[i] || '').trim(), prev, prevFixed });
   });
 
   const total = sess.gradedTotal;
@@ -18041,9 +18075,48 @@ window.__submitFinalTest = function () {
   showToast('🏆 파이널 테스트 제출 완료!');
   render();
   try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+  try { window.__finalRunWritingAi(); } catch (_) {}
+};
+
+// 파이널 작문 3문장 AI 첨삭 (제출 직후 자동, 한 문장씩 차례로). 결과는 final_test.writing[i].ai 에 저장.
+window.__finalRunWritingAi = async function () {
+  const sess = window.__finalTestSession;
+  if (!sess || !sess.result || sess.aiRunning) return;
+  const list = (sess.result.answers && sess.result.answers.writing) || [];
+  if (!list.some((w) => w.text && !w.ai && !w.aiError)) return;
+  sess.aiRunning = true;
+  try { render(); } catch (_) {}
+  for (let i = 0; i < list.length; i += 1) {
+    const w = list[i];
+    if (!w.text || w.ai) continue;
+    try {
+      const info = __ftWordInfo(w.en) || { en: w.en, def: w.def || '' };
+      const r = await requestSentenceCorrection(info, w.text, '');
+      w.ai = {
+        corrected: String((r && r.corrected) || '').trim(),
+        why: String((r && r.why) || '').trim().slice(0, 600),
+        natural: (r && r.natural && r.natural.sentence) ? String(r.natural.sentence).trim() : '',
+      };
+      w.aiError = false;
+    } catch (e) { w.aiError = true; }
+    try { if (state.final_test && state.final_test.at) { state.final_test.writing = list; if (state.final_test.answers) state.final_test.answers.writing = list; saveState(); } } catch (_) {}
+    try { if (currentPage === 'final-test') render(); } catch (_) {}
+  }
+  sess.aiRunning = false;
+  try { if (currentPage === 'final-test') render(); } catch (_) {}
 };
 
 function FinalTestPage() {
+  // 새로고침·재접속 뒤에도 저장된 파이널 결과를 다시 보여준다 (세션은 메모리에만 있어서 사라짐)
+  if (!window.__finalTestSession) {
+    try {
+      const ft = state.final_test;
+      if (ft && ft.at && ft.answers && Array.isArray(ft.answers.ox) && Array.isArray(ft.answers.fill)) {
+        const ans = Object.assign({}, ft.answers, { writing: Array.isArray(ft.writing) ? ft.writing : (ft.answers.writing || []) });
+        window.__finalTestSession = { submitted: true, restored: true, result: { score: ft.score, total: ft.total, answers: ans } };
+      }
+    } catch (_) {}
+  }
   const sess = window.__finalTestSession;
   const page = el('div', { class: 'page', style: { paddingBottom: '120px' } });
   const head = el('div', { class: 'topbar' });
@@ -18058,7 +18131,7 @@ function FinalTestPage() {
     const empty = el('div', { style: { margin: '40px 18px', textAlign: 'center', color: 'var(--ink-soft)' } });
     empty.innerHTML = `<div style="font-size:40px;">🏆</div><div style="margin-top:10px;font-size:14px;line-height:1.6;">파이널 테스트 세션이 없어요.<br>아래 버튼으로 시작해주세요.</div>`;
     page.appendChild(empty);
-    const startBtn = el('button', { class: 'btn btn-primary btn-full', style: { margin: '0 18px', background: 'var(--orange)', border: 'none', color: '#fff', padding: '14px' }, onClick: () => window.__startFinalTest() }, '🏆 파이널 테스트 시작');
+    const startBtn = el('button', { class: 'btn btn-primary btn-full', style: { margin: '0 18px', width: 'calc(100% - 36px)', boxSizing: 'border-box', background: 'var(--orange)', border: 'none', color: '#fff', padding: '14px' }, onClick: () => window.__startFinalTest() }, '🏆 파이널 테스트 시작');
     page.appendChild(startBtn);
     return page;
   }
@@ -18077,6 +18150,7 @@ function FinalTestPage() {
   intro.innerHTML = `
     <div class="kicker" style="color:var(--orange-dark);">🏆 파이널 테스트 · Day 1~20 종합</div>
     <div style="margin-top:8px;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-0.01em;line-height:1.4;">OX · 객관식 · 빈칸 + 작문 3문장</div>
+    <div class="t-small" style="margin-top:6px;color:var(--ink-soft);font-size:12.5px;line-height:1.6;">빈칸은 <b>보기에서 고르기 3개</b> + <b>앞 글자 힌트 보고 쓰기 4개</b>예요. 제출하면 틀린 문제 해설이랑 작문 AI 첨삭까지 한 번에 나와요.</div>
     <div class="t-small" style="margin-top:8px;color:var(--ink-soft);font-size:12.5px;line-height:1.6;">채점은 OX·객관식·빈칸 <b>${sess.gradedTotal}문항</b>만 (작문은 점수 없이 기록만). 통과/탈락 없이 제출하면 완료돼요. <b>한 10분</b>이면 끝나요 🧡</div>
   `;
   page.appendChild(intro);
@@ -18112,12 +18186,20 @@ function FinalTestPage() {
       <div style="margin-top:6px;">${opts}</div>`);
   });
   // ── SECTION 3 · 빈칸
-  html += sectionHead('SECTION 3 · 빈칸', '빈칸 채우기', '예문 빈칸에 알맞은 표현을 영어로 입력');
+  html += sectionHead('SECTION 3 · 빈칸', '빈칸 채우기', '앞 3문제는 보기에서 고르고, 뒤 4문제는 앞 글자 힌트를 보고 영어로 써요');
   sess.fill.forEach((q, i) => {
-    html += qCard(`
+    const stem = `
       <div style="font-size:13.5px;color:var(--ink);line-height:1.7;">${i + 1}. ${safe(q.pre)}<span style="display:inline-block;min-width:70px;border-bottom:2px solid var(--orange);text-align:center;color:var(--orange-dark);font-weight:800;">______</span>${safe(q.post)}</div>
-      ${q.ex_kr ? `<div class="t-small" style="margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.5;">${safe(q.ex_kr)}</div>` : ''}
-      <input data-ftfill="${i}" type="text" autocomplete="off" autocapitalize="off" value="${attr(draft.fill[i] || '')}" placeholder="여기에 영어로 입력" style="width:100%;margin-top:9px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;box-sizing:border-box;" />`);
+      ${q.ex_kr ? `<div class="t-small" style="margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.5;">${safe(q.ex_kr)}</div>` : ''}`;
+    if (q.mode === 'pick' && Array.isArray(q.choices)) {
+      const opts = q.choices.map((c, ci) => `
+        <label style="display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer;font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:700;"><input type="radio" name="ftfill-${i}" value="${ci}" style="margin-top:2px;accent-color:#2F4A6D;"${draft.fill[i] === c ? ' checked' : ''}> <span>${safe(c)}</span></label>`).join('');
+      html += qCard(`${stem}<div style="margin-top:4px;">${opts}</div>`);
+    } else {
+      html += qCard(`${stem}
+        ${q.hint ? `<div style="margin-top:9px;padding:8px 11px;border-radius:9px;background:var(--paper);font-size:13px;color:var(--ink-soft);line-height:1.5;">💡 힌트 <b style="font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:0.08em;color:var(--ink);white-space:pre-wrap;">${safe(q.hint)}</b></div>` : ''}
+        <input data-ftfill="${i}" type="text" autocomplete="off" autocapitalize="off" value="${attr(draft.fill[i] || '')}" placeholder="여기에 영어로 입력" style="width:100%;margin-top:9px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;box-sizing:border-box;" />`);
+    }
   });
   // ── SECTION 4 · 작문 (무점수)
   html += sectionHead('SECTION 4 · 작문 (점수 없음)', '내 문장 만들기', '아래 표현으로 짧은 문장 3개. 점수에는 안 들어가요, 편하게!');
@@ -18134,7 +18216,10 @@ function FinalTestPage() {
   const syncDraft = () => {
     sess.ox.forEach((q, i) => { const s = form.querySelector(`input[name="ftox-${i}"]:checked`); if (s) draft.ox[i] = s.value; });
     sess.mc.forEach((q, i) => { const s = form.querySelector(`input[name="ftmc-${i}"]:checked`); if (s) draft.mc[i] = Number(s.value); });
-    sess.fill.forEach((q, i) => { const inp = form.querySelector(`[data-ftfill="${i}"]`); if (inp) draft.fill[i] = inp.value; });
+    sess.fill.forEach((q, i) => {
+      if (q.mode === 'pick') { const s = form.querySelector(`input[name="ftfill-${i}"]:checked`); if (s) draft.fill[i] = q.choices[Number(s.value)] || ''; }
+      else { const inp = form.querySelector(`[data-ftfill="${i}"]`); if (inp) draft.fill[i] = inp.value; }
+    });
     sess.writing.forEach((q, i) => { const ta = form.querySelector(`[data-ftwriting="${i}"]`); if (ta) draft.writing[i] = ta.value; });
   };
   form.addEventListener('input', syncDraft);
@@ -18165,15 +18250,62 @@ function __renderFinalTestResult(page, sess) {
   `;
   page.appendChild(hero);
 
-  // 간단 리뷰, 틀린 것만 정답 노출
+  // 채점 결과 (2026-12-11 버디: 틀린 건 자세히 해설 + 작문은 예전 문장과 비교 + AI 첨삭)
   const review = el('div', { style: { margin: '0 18px 14px' } });
   let rHtml = '<div class="kicker" style="color:var(--orange-dark);margin-bottom:8px;">📋 채점 결과</div>';
-  const line = (label, ok, detail) => `<div style="display:flex;align-items:flex-start;gap:8px;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;"><span style="flex-shrink:0;">${ok ? '✅' : '❌'}</span><div style="flex:1;min-width:0;font-size:12.5px;line-height:1.5;color:var(--ink);">${label}${detail ? `<div style="margin-top:2px;font-size:11px;color:var(--muted);">${detail}</div>` : ''}</div></div>`;
-  (r.answers.ox || []).forEach((a, i) => { rHtml += line(`OX ${i + 1} · <b>${safe(a.en)}</b>`, a.correct, a.correct ? '' : `정답: ${a.answer ? 'O (맞는 뜻이었어요)' : 'X (다른 단어의 뜻이었어요)'}${a.def ? ` · 실제 뜻: ${safe(a.def)}` : ''}`); });
-  (r.answers.mc || []).forEach((a, i) => { rHtml += line(`객관식 ${i + 1} · <b>${safe(a.en)}</b>`, a.correct, a.correct ? '' : `내 선택: ${safe(a.pickedText || '무응답')} → 정답: ${safe(a.def || '')}`); });
-  (r.answers.fill || []).forEach((a, i) => { rHtml += line(`빈칸 ${i + 1} · <b>${safe(a.en)}</b>`, a.correct, a.correct ? '' : `입력: "${safe(a.typed || '-')}" → 정답: ${safe(a.en)}${a.def ? ` (${safe(a.def)})` : ''}`); });
+  const explain = (en) => {
+    const w = __ftWordInfo(en);
+    if (!w) return '';
+    return `<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--paper);font-size:12.5px;line-height:1.6;color:var(--ink-soft);">`
+      + `<div><b style="color:var(--ink);">${safe(w.en)}</b> · ${safe(w.def)} <span style="color:var(--muted);font-size:11px;">(Day ${w.day})</span></div>`
+      + (w.ex_en ? `<div style="margin-top:6px;color:var(--ink);font-style:italic;">${safe(w.ex_en)}</div>` : '')
+      + (w.ex_kr ? `<div style="color:var(--muted);font-size:12px;">${safe(w.ex_kr)}</div>` : '')
+      + (w.nuance ? `<div style="margin-top:6px;"><b style="color:var(--orange-dark);font-size:11px;">💡 이럴 때 써요</b><br>${safe(w.nuance)}</div>` : '')
+      + `</div>`;
+  };
+  const line = (label, ok, detail, en) => `<div style="padding:10px 12px;background:#fff;border:1px solid ${ok ? 'var(--line)' : 'rgba(230,69,69,0.35)'};border-radius:12px;margin-bottom:7px;"><div style="display:flex;align-items:flex-start;gap:8px;"><span style="flex-shrink:0;">${ok ? '✅' : '❌'}</span><div style="flex:1;min-width:0;font-size:12.5px;line-height:1.5;color:var(--ink);"><div>${label}</div>${detail ? `<div style="margin-top:3px;color:var(--ink-soft);">${detail}</div>` : ''}</div></div>${ok ? '' : explain(en)}</div>`;
+  (r.answers.ox || []).forEach((a, i) => { rHtml += line(`OX ${i + 1} · <b>${safe(a.en)}</b>`, a.correct, a.correct ? '' : `문제에 나온 뜻: "${safe(a.shownDef || '')}" → 정답은 ${a.answer ? 'O (맞는 뜻이었어요)' : 'X (다른 표현의 뜻이었어요)'}`, a.en); });
+  (r.answers.mc || []).forEach((a, i) => { rHtml += line(`객관식 ${i + 1} · <b>${safe(a.en)}</b>`, a.correct, a.correct ? '' : `내 선택: ${safe(a.pickedText || '무응답')} → 정답: ${safe(a.def || '')}`, a.en); });
+  (r.answers.fill || []).forEach((a, i) => { rHtml += line(`빈칸 ${i + 1} · <b>${safe(a.en)}</b>`, a.correct, a.correct ? '' : `${a.mode === 'pick' ? '내 선택' : '입력'}: "${safe(a.typed || '무응답')}" → 정답: ${safe(a.en)}`, a.en); });
   review.innerHTML = rHtml;
   page.appendChild(review);
+
+  // 작문 3문장: 이번 문장 · 그때 쓴 문장 · AI 첨삭
+  const wl = (r.answers.writing || []).filter((w) => w && (w.text || w.prev));
+  if (wl.length) {
+    const wr = el('div', { style: { margin: '0 18px 14px' } });
+    let wHtml = '<div class="kicker" style="color:var(--orange-dark);margin-bottom:8px;">✍️ 작문 3문장 · 그때 문장과 비교</div>';
+    wl.forEach((w) => {
+      const ai = w.ai || null;
+      let aiHtml = '';
+      if (!w.text) aiHtml = '';
+      else if (ai) {
+        const same = ai.corrected && __ftNorm(ai.corrected) === __ftNorm(w.text);
+        aiHtml = `<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(34,179,106,0.08);border:1px solid rgba(34,179,106,0.3);font-size:12.5px;line-height:1.6;color:var(--ink);">`
+          + `<b style="color:#157347;font-size:11px;">🤖 AI 첨삭</b><br>`
+          + (same ? '고칠 데 없이 자연스러워요 👍' : safe(ai.corrected || ''))
+          + (ai.why ? `<div style="margin-top:5px;color:var(--ink-soft);white-space:pre-wrap;">${safe(ai.why)}</div>` : '')
+          + (ai.natural && __ftNorm(ai.natural) !== __ftNorm(ai.corrected) ? `<div style="margin-top:6px;"><b style="color:var(--orange-dark);font-size:11px;">✨ 더 자연스럽게</b><br>${safe(ai.natural)}</div>` : '')
+          + `</div>`;
+      } else if (w.aiError) {
+        aiHtml = `<div style="margin-top:8px;font-size:12px;color:var(--muted);">AI 첨삭을 불러오지 못했어요. <button data-ft-ai-retry style="border:none;background:none;color:var(--orange-dark);font-weight:800;font-size:12px;cursor:pointer;text-decoration:underline;padding:0;">다시 시도</button></div>`;
+      } else {
+        aiHtml = `<div style="margin-top:8px;font-size:12px;color:var(--muted);">🤖 AI 첨삭 받아오는 중...</div>`;
+      }
+      wHtml += `<div style="padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;">`
+        + `<div style="font-size:13px;font-weight:800;color:var(--ink);">${safe(w.en)} <span style="font-weight:500;color:var(--muted);font-size:11.5px;">· ${safe(w.def || '')}</span></div>`
+        + `<div style="margin-top:8px;font-size:11px;font-weight:800;color:var(--orange-dark);">오늘 쓴 문장</div>`
+        + `<div style="font-size:13.5px;line-height:1.55;color:var(--ink);">${w.text ? safe(w.text) : '<span style="color:var(--muted);">(안 썼어요)</span>'}</div>`
+        + aiHtml
+        + (w.prev ? `<div style="margin-top:10px;font-size:11px;font-weight:800;color:var(--muted);">Day ${w.day} 에 쓴 문장</div><div style="font-size:13px;line-height:1.55;color:var(--ink-soft);">${safe(w.prev)}</div>`
+            + (w.prevFixed && __ftNorm(w.prevFixed) !== __ftNorm(w.prev) ? `<div style="font-size:12px;line-height:1.5;color:var(--muted);">그때 AI 교정: ${safe(w.prevFixed)}</div>` : '')
+          : `<div style="margin-top:10px;font-size:12px;color:var(--muted);">Day ${w.day} 에 쓴 문장은 기록이 없어요.</div>`)
+        + `</div>`;
+    });
+    wr.innerHTML = wHtml;
+    wr.querySelectorAll('[data-ft-ai-retry]').forEach((b) => { b.onclick = () => { wl.forEach((w) => { if (w.aiError) w.aiError = false; }); try { window.__finalRunWritingAi(); } catch (e) {} }; });
+    page.appendChild(wr);
+  }
 
   // 최종 설문 카드 (2026-09-03): W4 메인 설문 미완료자는 여기서 바로 진입.
   // 홈 자동 팝업은 W4 5일 전부 인증해야만 떠서, 중간에 빠진 날 있는 수료자는 파이널이 유일한 길목.
@@ -29043,6 +29175,44 @@ function __collectScriptsMarkdown(onlyDay) {
       lines.push('');
     });
   });
+  // 맨 밑에 파이널 테스트 결과 (2026-12-11 버디). 전체 내보내기일 때만.
+  try {
+    const ft = state.final_test;
+    if (!onlyDay && ft && ft.at) {
+      lines.push(`## 🏆 파이널 테스트 (${String(ft.at).slice(0, 10)})`);
+      lines.push('');
+      lines.push(`- 점수: ${ft.score} / ${ft.total}`);
+      const A = ft.answers || {};
+      const wrong = [];
+      (A.ox || []).forEach((a) => { if (!a.correct) wrong.push(a.en); });
+      (A.mc || []).forEach((a) => { if (!a.correct) wrong.push(a.en); });
+      (A.fill || []).forEach((a) => { if (!a.correct) wrong.push(a.en); });
+      if (wrong.length) {
+        lines.push('- 틀린 표현 (다시 볼 것)');
+        wrong.forEach((en) => {
+          const w = __ftWordInfo(en);
+          lines.push(`  - **${en}**` + (w ? ` _(${w.def})_` : ''));
+          if (w && w.ex_en) lines.push(`    - ${w.ex_en}` + (w.ex_kr ? ` (${w.ex_kr})` : ''));
+        });
+      } else {
+        lines.push('- 틀린 표현 없음');
+      }
+      const W = (ft.writing || A.writing || []).filter((w) => w && (w.text || w.prev));
+      if (W.length) {
+        lines.push('');
+        lines.push('### 작문 3문장');
+        lines.push('');
+        W.forEach((w) => {
+          lines.push(`- **${w.en}**` + (w.def ? ` _(${w.def})_` : ''));
+          if (w.text) lines.push(`  - 파이널에서 쓴 문장: ${w.text}`);
+          if (w.ai && w.ai.corrected && w.ai.corrected !== w.text) lines.push(`  - AI 교정: ${w.ai.corrected}`);
+          if (w.ai && w.ai.natural) lines.push(`  - 더 자연스럽게: ${w.ai.natural}`);
+          if (w.prev) lines.push(`  - Day ${w.day} 에 쓴 문장: ${w.prev}`);
+        });
+      }
+      lines.push('');
+    }
+  } catch (e) {}
   return lines.join('\n');
 }
 
