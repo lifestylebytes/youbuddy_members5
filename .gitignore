@@ -43,3 +43,6 @@ _archive/**/*1on1톡*.txt
 _archive/**/수료식/*.json
 _archive/**/수료식/*.jpg
 _archive/**/*_비공개.csv
+_archive/**/수료식/html/
+_archive/**/수료식/jpg/
+_archive/**/수료식/*_대본.md
