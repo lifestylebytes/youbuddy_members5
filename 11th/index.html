@@ -26299,7 +26299,7 @@ function ProfilePage() {
     attCard.innerHTML = `
       <div class="kicker">회사·기관 제출용</div>
       <div class="h3" style="margin-top:4px;">출석 확인서 PDF</div>
-      <div class="t-small" style="margin-top:4px;">이름, 과정명, 수강 기간, 출석한 날짜, 출석률(지금 ${attDone}/${CHALLENGE.total_days || 20}회), 담당자 확인 도장이 들어가요.</div>
+      <div class="t-small" style="margin-top:4px;">이름, 과정명, 수강 기간, 출석 기간, 출석률(지금 ${attDone}/${CHALLENGE.total_days || 20}회), 담당자 확인 도장이 들어가요.</div>
       <div class="t-small" style="margin-top:12px;font-weight:700;">문서에 들어갈 이름</div>`;
     const attName = el('input', { type: 'text', value: state.name || '', placeholder: '제출할 서류와 같은 이름', style: { width: '100%', boxSizing: 'border-box', marginTop: '6px', padding: '11px 12px', borderRadius: '12px', border: '1px solid var(--line, #E5DED2)', fontSize: '14px', background: '#fff' } });
     attCard.appendChild(attName);
@@ -28965,6 +28965,12 @@ window.__downloadAttendancePdf = function(nameOverride) {
     rows.push({ d, sched: md(ymd(sched)), when: ok ? md(when) : '', ok });
   }
   const rate = Math.round((attended / total) * 100);
+  // 실제 출석 일자는 날짜별 표 대신 기간으로만 (2026-12-14 버디). 처음 출석한 날 ~ 마지막으로 출석한 날.
+  const attDates = [];
+  for (let d = 1; d <= total; d++) { if (state.verified && state.verified['d' + d]) attDates.push((state.verified_at && state.verified_at['d' + d]) || ymd(dayDate(d))); }
+  attDates.sort();
+  const toD = (str) => { const a = String(str).split('-').map(Number); return new Date(a[0], a[1] - 1, a[2]); };
+  const attRange = attDates.length ? (kd(toD(attDates[0])) + ' ~ ' + kd(toD(attDates[attDates.length - 1])) + ' (' + attended + '일 출석)') : '출석 기록 없음';
   const now = zonedNow();
   const inProgress = todayStr() < ymd(endD);
   const pad = (n) => String(n).padStart(2, '0');
@@ -28979,9 +28985,9 @@ window.__downloadAttendancePdf = function(nameOverride) {
     #__yb_att_pdf .top { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #7B3B4E; padding-bottom:9px; }
     #__yb_att_pdf .brand { font-size:12px; letter-spacing:.12em; color:#7B3B4E; font-weight:700; }
     #__yb_att_pdf .docno { font-size:10.5px; color:#8a7f82; text-align:right; line-height:1.5; }
-    #__yb_att_pdf h1 { text-align:center; font-size:27px; letter-spacing:.3em; margin:26px 0 18px; font-weight:800; }
+    #__yb_att_pdf h1 { text-align:center; font-size:27px; letter-spacing:.3em; margin:70px 0 34px; font-weight:800; }
     #__yb_att_pdf table { width:100%; border-collapse:collapse; }
-    #__yb_att_pdf table.info th, #__yb_att_pdf table.info td { border:1px solid #d9cfd3; padding:7px 12px; vertical-align:top; font-size:13px; }
+    #__yb_att_pdf table.info th, #__yb_att_pdf table.info td { border:1px solid #d9cfd3; padding:13px 14px; vertical-align:top; font-size:13px; }
     #__yb_att_pdf table.info th { width:26%; background:#F6EEF1; text-align:left; font-weight:700; color:#55253A; }
     #__yb_att_pdf .sec { margin:16px 0 6px; font-size:13px; font-weight:800; color:#55253A; }
     #__yb_att_pdf .cols { display:flex; gap:14px; }
@@ -28990,9 +28996,9 @@ window.__downloadAttendancePdf = function(nameOverride) {
     #__yb_att_pdf table.att th { background:#F6EEF1; color:#55253A; font-weight:700; }
     #__yb_att_pdf table.att td.ok { font-weight:700; color:#2C2420; }
     #__yb_att_pdf table.att td.no { color:#a59a9d; }
-    #__yb_att_pdf .body { margin:16px 2px 0; font-size:13.5px; }
-    #__yb_att_pdf .date { text-align:center; margin-top:20px; font-size:13.5px; }
-    #__yb_att_pdf .issuer { text-align:center; margin-top:14px; line-height:1.9; }
+    #__yb_att_pdf .body { margin:44px 2px 0; text-align:center; font-size:13.5px; }
+    #__yb_att_pdf .date { text-align:center; margin-top:56px; font-size:13.5px; }
+    #__yb_att_pdf .issuer { text-align:center; margin-top:30px; line-height:1.9; }
     #__yb_att_pdf .sign { position:relative; display:inline-block; font-size:14px; padding-right:54px; }
     #__yb_att_pdf .sign b { font-size:17px; letter-spacing:.08em; }
     #__yb_att_pdf .seal { position:absolute; right:-12px; top:-14px; width:60px; height:60px; border:3px solid #C8262B; border-radius:50%; box-sizing:border-box; opacity:.88; }
@@ -29013,11 +29019,9 @@ window.__downloadAttendancePdf = function(nameOverride) {
       <tr><th>교육기관명</th><td>유버디 (YOUBUDDY) · 사업자등록번호 703-91-02314</td></tr>
       <tr><th>수강 과정명</th><td>${safe(CHALLENGE.title)} ${safe(CHALLENGE.cohort)} (${tierLabel} 과정) · 온라인</td></tr>
       <tr><th>수강 기간</th><td>${kd(startD)} ~ ${kd(endD)} · 평일 수업 총 ${total}회</td></tr>
+      <tr><th>실제 출석 일자</th><td>${attRange}</td></tr>
       <tr><th>총 수업 횟수 및 출석률</th><td>총 ${total}회 중 <b>${attended}회 출석</b> · 출석률 <b>${rate}%</b>${inProgress ? ' (발급일 기준, 과정 진행 중)' : ''}</td></tr>
     </table>
-    <div class="sec">실제 출석 일자</div>
-    <div class="cols"><div>${tbl(rows.slice(0, half))}</div><div>${tbl(rows.slice(half))}</div></div>
-    <div class="small" style="margin-top:6px;">출석은 그날의 학습(표현 3개 문장 작성 · 단어 시험 · 음성 녹음)을 마치고 인증한 날을 기준으로 합니다. 수업일 이후에 보충한 회차는 출석 확인일에 실제 인증한 날짜가 표시됩니다.</div>
     <div class="body">위 사람은 본 과정에 등록하여 위와 같이 출석하였음을 확인합니다.</div>
     <div class="date">${kd(now)}</div>
     <div class="issuer">
