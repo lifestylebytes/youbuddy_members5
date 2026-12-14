@@ -29046,7 +29046,8 @@ window.__downloadAttendancePdf = function(nameOverride) {
   fontsReady.then(() => window.html2pdf().set({
     margin: 0, filename: fname,
     image: { type: 'jpeg', quality: 0.97 },
-    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: 794, scrollX: 0, scrollY: 0 },
+    // windowWidth 를 주면 화면이 794px 보다 넓은 PC 에서 내용이 왼쪽으로 밀려 잘린다 (2026-12-14 버디 제보). 주지 않는다.
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0 },
     jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
   }).from(inner).save()).then(() => {
     container.remove(); showToast('📄 출석 확인서를 내려받았어요');
