@@ -26292,6 +26292,23 @@ function ProfilePage() {
   }
   page.appendChild(bookmarkCard);
 
+  // 출석 확인서 PDF (회사·기관 제출용). 과정 중에도 발급일 기준으로 뽑을 수 있게 항상 노출.
+  {
+    const attCard = el('div', { class: 'card', style: { marginTop: '20px', padding: '18px' } });
+    const attDone = Object.keys(state.verified || {}).filter(k => state.verified[k]).length;
+    attCard.innerHTML = `
+      <div class="kicker">회사·기관 제출용</div>
+      <div class="h3" style="margin-top:4px;">출석 확인서 PDF</div>
+      <div class="t-small" style="margin-top:4px;">이름, 과정명, 수강 기간, 출석한 날짜, 출석률(지금 ${attDone}/${CHALLENGE.total_days || 20}회), 담당자 확인 도장이 들어가요.</div>
+      <div class="t-small" style="margin-top:12px;font-weight:700;">문서에 들어갈 이름</div>`;
+    const attName = el('input', { type: 'text', value: state.name || '', placeholder: '제출할 서류와 같은 이름', style: { width: '100%', boxSizing: 'border-box', marginTop: '6px', padding: '11px 12px', borderRadius: '12px', border: '1px solid var(--line, #E5DED2)', fontSize: '14px', background: '#fff' } });
+    attCard.appendChild(attName);
+    const attBtn = el('button', { class: 'btn btn-ink', style: { width: '100%', boxSizing: 'border-box', justifyContent: 'center', marginTop: '10px' }, onClick: () => window.__downloadAttendancePdf(attName.value) });
+    attBtn.innerHTML = `${Icon('download', 16)} 출석 확인서 내려받기`;
+    attCard.appendChild(attBtn);
+    page.appendChild(attCard);
+  }
+
   // Notion 내보내기는 20일(마지막 Day) 인증까지 끝낸 뒤에만 노출, 중간에 내보내면 반쪽짜리 기록이 돼서.
   const totalDays = CHALLENGE.total_days || 20;
   const lastDayDone = !!state.verified['d' + totalDays];
@@ -28922,6 +28939,116 @@ window.__downloadFinalPdfBook = function() {
     console.error('[PDF] download failed:', err);
     container.remove();
     showToast('PDF 생성 실패. 다시 시도하시거나 운영자에게 알려주세요.');
+  });
+};
+
+// 출석 확인서 PDF (2026-12-14 버디: 회사·기관 제출용으로 출석 날짜가 찍힌 문서를 찾는 멤버가 많아서 프로필에서 바로 뽑게 함)
+// 들어가는 항목: 수강생 이름 · 교육기관명 · 과정명 · 수강 기간 · 실제 출석 일자 · 총 수업 횟수와 출석률 · 담당자 확인(직인).
+// 발급자는 "유버디 (YOUBUDDY)" + 사업자등록번호까지만 (tools/make_certificate.py 와 같은 기준).
+window.__downloadAttendancePdf = function(nameOverride) {
+  if (typeof window.html2pdf !== 'function') { showToast('PDF 도구를 불러오는 중이에요. 잠시 후 다시 눌러주세요.'); return; }
+  const safe = (v) => escapeHtml(String(v == null ? '' : v));
+  const total = CHALLENGE.total_days || 20;
+  const WD = '일월화수목금토';
+  const kd = (dt) => dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일(' + WD[dt.getDay()] + ')';
+  const md = (str) => { const a = String(str).split('-').map(Number); if (a.length !== 3 || !a[0]) return ''; const dt = new Date(a[0], a[1] - 1, a[2]); return (dt.getMonth() + 1) + '/' + dt.getDate() + '(' + WD[dt.getDay()] + ')'; };
+  const userName = String(nameOverride || state.name || '').trim();
+  if (!userName) { showToast('이름을 입력해주세요.'); return; }
+  const tierLabel = state.tier === 'premium' ? '프리미엄' : '베이직';
+  const startD = dayDate(1), endD = dayDate(total);
+  const rows = []; let attended = 0;
+  for (let d = 1; d <= total; d++) {
+    const sched = dayDate(d);
+    const ok = !!(state.verified && state.verified['d' + d]);
+    const when = ok ? ((state.verified_at && state.verified_at['d' + d]) || ymd(sched)) : '';
+    if (ok) attended += 1;
+    rows.push({ d, sched: md(ymd(sched)), when: ok ? md(when) : '', ok });
+  }
+  const rate = Math.round((attended / total) * 100);
+  const now = zonedNow();
+  const inProgress = todayStr() < ymd(endD);
+  const pad = (n) => String(n).padStart(2, '0');
+  let h = 0; for (const ch of (userName + '|' + CHALLENGE.cohort)) { h = (h * 31 + ch.charCodeAt(0)) % 46656; }
+  const docNo = 'YB-' + String(CHALLENGE.cohort).replace(/[^0-9]/g, '') + '-' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + '-' + h.toString(36).toUpperCase().padStart(3, '0');
+  const half = Math.ceil(total / 2);
+  const tbl = (list) => '<table class="att"><thead><tr><th>회차</th><th>수업일</th><th>출석 확인일</th><th>출석</th></tr></thead><tbody>' +
+    list.map(r => '<tr><td>Day ' + r.d + '</td><td>' + r.sched + '</td><td>' + (r.when || '') + '</td><td class="' + (r.ok ? 'ok' : 'no') + '">' + (r.ok ? '출석' : '미출석') + '</td></tr>').join('') + '</tbody></table>';
+  const css = `<style>
+    #__yb_att_pdf { font-family: Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; color:#2C2420; font-size:13px; line-height:1.6; }
+    #__yb_att_pdf .sheet { width:794px; height:1116px; overflow:hidden; box-sizing:border-box; padding:54px 60px 40px; background:#fff; position:relative; }
+    #__yb_att_pdf .top { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #7B3B4E; padding-bottom:9px; }
+    #__yb_att_pdf .brand { font-size:12px; letter-spacing:.12em; color:#7B3B4E; font-weight:700; }
+    #__yb_att_pdf .docno { font-size:10.5px; color:#8a7f82; text-align:right; line-height:1.5; }
+    #__yb_att_pdf h1 { text-align:center; font-size:27px; letter-spacing:.3em; margin:26px 0 18px; font-weight:800; }
+    #__yb_att_pdf table { width:100%; border-collapse:collapse; }
+    #__yb_att_pdf table.info th, #__yb_att_pdf table.info td { border:1px solid #d9cfd3; padding:7px 12px; vertical-align:top; font-size:13px; }
+    #__yb_att_pdf table.info th { width:26%; background:#F6EEF1; text-align:left; font-weight:700; color:#55253A; }
+    #__yb_att_pdf .sec { margin:16px 0 6px; font-size:13px; font-weight:800; color:#55253A; }
+    #__yb_att_pdf .cols { display:flex; gap:14px; }
+    #__yb_att_pdf .cols > div { flex:1; }
+    #__yb_att_pdf table.att th, #__yb_att_pdf table.att td { border:1px solid #d9cfd3; padding:4px 6px; text-align:center; font-size:11.5px; }
+    #__yb_att_pdf table.att th { background:#F6EEF1; color:#55253A; font-weight:700; }
+    #__yb_att_pdf table.att td.ok { font-weight:700; color:#2C2420; }
+    #__yb_att_pdf table.att td.no { color:#a59a9d; }
+    #__yb_att_pdf .body { margin:16px 2px 0; font-size:13.5px; }
+    #__yb_att_pdf .date { text-align:center; margin-top:20px; font-size:13.5px; }
+    #__yb_att_pdf .issuer { text-align:center; margin-top:14px; line-height:1.9; }
+    #__yb_att_pdf .sign { position:relative; display:inline-block; font-size:14px; padding-right:54px; }
+    #__yb_att_pdf .sign b { font-size:17px; letter-spacing:.08em; }
+    #__yb_att_pdf .seal { position:absolute; right:-12px; top:-14px; width:60px; height:60px; border:3px solid #C8262B; border-radius:50%; box-sizing:border-box; opacity:.88; }
+    #__yb_att_pdf .seal span { position:absolute; width:22px; text-align:center; font-weight:900; color:#C8262B; font-size:14px; line-height:20px; }
+    #__yb_att_pdf .seal .s1 { left:7px; top:7px; } #__yb_att_pdf .seal .s2 { right:7px; top:7px; }
+    #__yb_att_pdf .seal .s3 { left:7px; top:27px; } #__yb_att_pdf .seal .s4 { right:7px; top:27px; }
+    #__yb_att_pdf .small { font-size:11px; color:#5a5054; }
+    #__yb_att_pdf .foot { position:absolute; left:60px; right:60px; bottom:34px; font-size:10px; color:#8a7f82; border-top:1px solid #e6dde0; padding-top:7px; line-height:1.5; }
+  </style>`;
+  const html = css + `<div class="sheet">
+    <div class="top">
+      <div class="brand">YOUBUDDY · 유버디 비즈니스 영어 챌린지</div>
+      <div class="docno">문서번호 ${safe(docNo)}<br>발급일 ${kd(now)}</div>
+    </div>
+    <h1>출 석 확 인 서</h1>
+    <table class="info">
+      <tr><th>수강생 이름</th><td>${safe(userName)}</td></tr>
+      <tr><th>교육기관명</th><td>유버디 (YOUBUDDY) · 사업자등록번호 703-91-02314</td></tr>
+      <tr><th>수강 과정명</th><td>${safe(CHALLENGE.title)} ${safe(CHALLENGE.cohort)} (${tierLabel} 과정) · 온라인</td></tr>
+      <tr><th>수강 기간</th><td>${kd(startD)} ~ ${kd(endD)} · 평일 수업 총 ${total}회</td></tr>
+      <tr><th>총 수업 횟수 및 출석률</th><td>총 ${total}회 중 <b>${attended}회 출석</b> · 출석률 <b>${rate}%</b>${inProgress ? ' (발급일 기준, 과정 진행 중)' : ''}</td></tr>
+    </table>
+    <div class="sec">실제 출석 일자</div>
+    <div class="cols"><div>${tbl(rows.slice(0, half))}</div><div>${tbl(rows.slice(half))}</div></div>
+    <div class="small" style="margin-top:6px;">출석은 그날의 학습(표현 3개 문장 작성 · 단어 시험 · 음성 녹음)을 마치고 인증한 날을 기준으로 합니다. 수업일 이후에 보충한 회차는 출석 확인일에 실제 인증한 날짜가 표시됩니다.</div>
+    <div class="body">위 사람은 본 과정에 등록하여 위와 같이 출석하였음을 확인합니다.</div>
+    <div class="date">${kd(now)}</div>
+    <div class="issuer">
+      <span class="sign">담당자 확인 &nbsp; <b>유버디 (YOUBUDDY)</b> (인)<span class="seal"><span class="s1">유</span><span class="s2">버</span><span class="s3">디</span><span class="s4">인</span></span></span><br>
+      <span class="small">사업자등록번호 703-91-02314 · youbuddy.co.kr · 문의 http://pf.kakao.com/_ExdxcGX</span>
+    </div>
+    <div class="foot">본 확인서는 학습 앱의 출석(인증) 기록을 바탕으로 발급일 기준으로 작성되었습니다. 위·변조 시 효력이 없으며, 진위 확인은 위 문의 채널로 문서번호를 알려주시면 확인해 드립니다.</div>
+  </div>`;
+  // html2pdf 는 넘겨받은 요소를 복제해서 그린다. 화면 밖 고정(position:fixed) 요소를 그대로 넘기면 높이가 0 으로 잡혀 빈 PDF 가 나오므로,
+  // 고정 래퍼 안에 일반 흐름의 inner 를 두고 inner 만 넘긴다 (스타일 태그도 inner 안에 있어야 복제본에 따라간다).
+  const container = document.createElement('div');
+  container.style.cssText = 'position:fixed;top:-99999px;left:0;width:794px;z-index:-1;';
+  const inner = document.createElement('div');
+  inner.id = '__yb_att_pdf';
+  inner.style.cssText = 'width:794px;background:#fff;';
+  inner.innerHTML = html;
+  container.appendChild(inner);
+  document.body.appendChild(container);
+  const fname = 'youbuddy-' + CHALLENGE.cohort + '-출석확인서-' + userName.replace(/\s+/g, '_') + '.pdf';
+  showToast('📄 출석 확인서 만드는 중... (5초쯤 걸려요)');
+  const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  fontsReady.then(() => window.html2pdf().set({
+    margin: 0, filename: fname,
+    image: { type: 'jpeg', quality: 0.97 },
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: 794, scrollX: 0, scrollY: 0 },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
+  }).from(inner).save()).then(() => {
+    container.remove(); showToast('📄 출석 확인서를 내려받았어요');
+  }).catch((err) => {
+    console.error('[attendance pdf] failed:', err); container.remove();
+    showToast('PDF 생성에 실패했어요. 다시 시도하거나 유버디 1:1 챗으로 알려주세요.');
   });
 };
 
