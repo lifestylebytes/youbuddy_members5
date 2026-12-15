@@ -19439,7 +19439,7 @@ window.__bingoDownloadJpg = (weekN) => {
       ctx.fillStyle = '#1A1612';
       // 2026-12-15: 글자 수로 자르지 않고 카드 폭에 맞을 때까지 글씨를 줄인다 (긴 표현이 "..." 로 잘리던 것)
       const FONT_STACK = '-apple-system, BlinkMacSystemFont, "Pretendard", sans-serif';
-      const textMaxW = cardW - padX * 2;
+      const textMaxW = (cardW - padX * 2) * 0.94; // 기기마다 글자 폭이 조금씩 달라 여유 6%
       const enStr = w.en || '';
       const enLen = enStr.length;
       let enFontSize = enLen > 16 ? 26 : enLen > 12 ? 32 : 38;
