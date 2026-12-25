@@ -1463,7 +1463,7 @@ const CHALLENGE = {
   // Premium-only add-ons
   premium: {
     // 12기 프리미엄 운영: 목 21:00 (1/14 · 1/21 · 1/28 · 2/4). 날짜만 12기로 맞췄고,
-    // ⚠️ TODO 미팅 제목·시나리오·발표 주제는 8기 것 그대로다. 버디 확정 후 12기 내용으로 교체.
+    // 제목·발표 주제·퀴즈는 12기 주차 주제로 맞춤 (2026-12-26). Week 1 오티 흐름과 진행 방식(발표 7분 + Q&A 3분, 선착순 4명)은 8기 그대로라 버디 확인 필요.
     presenter_slots_per_week: 4,  // 주마다 발표자 선착순 4명
     presenter_talk_minutes: 7,
     presenter_feedback_minutes: 3,
@@ -1532,8 +1532,8 @@ const CHALLENGE = {
         n: 2,
         date: '2027-01-21',
         signupCloseDate: '2027-01-20',
-        title: 'Week 2, Crisis Response',
-        desc: '위기 대응 롤플레잉 + PT 발표 + Day 1~9 단어 복습',
+        title: 'Week 2 · 근거를 요청하고 확인하기',
+        desc: '자료 요청 · 확인 롤플레이 + PT 발표 + Day 1~9 단어 복습',
         status: 'upcoming',
         zoom: 'Google Meet',
         meetUrl: 'https://meet.google.com/sff-fgce-npj', // 매주 목 21:00 공용 Meet 링크
@@ -1542,16 +1542,11 @@ const CHALLENGE = {
         recap: '',
         pptUrl: '',
         roleplay: { duration: 40 },
-        mustUseVocab: [
-          'Where things stand', 'Keep you posted', 'Give or take',
-          'Too early to tell', 'Put a number on it', 'Back-of-the-envelope',
-          'Bring you up to speed', 'In a nutshell', 'Plan of attack',
-          'Bottom line', 'Good to go', 'Circle up',
-        ],
-        presenterPrompt: '본인 업무 상황 한 가지를 10분 발표로. 논쟁·설득 장면을 하나 넣고 Day 6~10 단어 (steelman / quick poll / double-click on 등) 3개 이상 자연스럽게 녹이기. Q&A 에서 단어 echo back 대비.',
+        mustUseVocab: [], // 12기 Day 1~9 단어로 자동 계산 (getEffectiveMustUseVocab)
+        presenterPrompt: '본인 업무 상황 한 가지를 7분 발표로. 자료나 근거를 요청하고 확인하는 장면을 하나 넣고 Day 6~10 단어를 3개 이상 써보세요.',
         qaPrompts: [
           'Which Day 6~10 word felt most natural in your story?',
-          'Where could you have steelmanned the other side before pushing back?',
+          'Where could you have asked for backup before moving on?',
           'If you said this to your real team, which word would you swap out?',
         ],
       },
@@ -1559,8 +1554,8 @@ const CHALLENGE = {
         n: 3,
         date: '2027-01-28',
         signupCloseDate: '2027-01-27',
-        title: 'Week 3, 스몰톡 × 내 문장 발표',
-        desc: '스몰톡은 즉흥이 아니라 재고. 내 답변 재고 만들기 + 어휘 퀴즈',
+        title: 'Week 3 · 규정과 제약을 설명하며 설득하기',
+        desc: '안 되는 이유를 설명하고 대안까지 · 롤플레이 + PT 발표',
         status: 'upcoming',
         zoom: 'Google Meet',
         meetUrl: 'https://meet.google.com/sff-fgce-npj', // 매주 목 21:00 공용 Meet 링크
@@ -1569,11 +1564,11 @@ const CHALLENGE = {
         recap: '',
         pptUrl: '',
         roleplay: { duration: 40 },
-        mustUseVocab: [], // 7기 Day 11~15 단어로 자동 계산 (getEffectiveMustUseVocab). 발표 모드 덱은 별도 구축.
-        presenterPrompt: '본인이 자주 맞닥뜨리는 실제 업무 상황(장애 대응 / 우선순위 정리 등) 하나를 7분 롤플레이. Day 11~15 단어 3개 이상 자연스럽게 녹이기. 3분 Q&A 에서 "어떤 단어가 robot 같았나 / natural 했나" 피드백.',
+        mustUseVocab: [], // 12기 Day 1~15 단어로 자동 계산 (getEffectiveMustUseVocab)
+        presenterPrompt: '규정이나 제약 때문에 "안 된다"고 말해야 했던 실제 업무 상황 하나를 7분 롤플레이로. Day 11~15 단어를 3개 이상 써보세요.',
         qaPrompts: [
           'Which Day 11~15 word landed most naturally in your roleplay?',
-          'When you hit a wall, how did you steer the conversation?',
+          'When you had to say no, how did you explain the reason?',
           'Which word felt forced, and what would you swap it for?',
         ],
       },
@@ -1581,7 +1576,7 @@ const CHALLENGE = {
         n: 4,
         date: '2027-02-04',
         signupCloseDate: '2027-02-03',
-        title: 'Week 4, Full vocab recap',
+        title: 'Week 4 · 여러 안을 내고 결정까지 (Full recap)',
         desc: '20일 전체 단어를 한 롤플레이에 녹여내기, bingo 식 체크',
         status: 'upcoming',
         zoom: 'Google Meet',
@@ -1603,11 +1598,11 @@ const CHALLENGE = {
       },
     ],
     quiz: [
-      { q: "\"Let's not ___ the ocean; ship one thing first.\"", options: ['boil', 'pressure-test', 'slow-walk', 'rubber-stamp'], a: 0, hint: '다 하려다 아무것도 못 하다' },
-      { q: "Which phrase means 'a jolt that makes everyone pay attention'?", options: ['Red herring', 'Wake-up call', 'Quick poll', 'Table it'], a: 1, hint: '정신이 번쩍 들게 하는 경고' },
-      { q: "\"Only Kim knows the deploy process. That's a ___.\"", options: ['single point of failure', 'track record', 'quick poll', 'handover'], a: 0, hint: '하나 무너지면 전체가 무너지는 지점' },
-      { q: "Which means 'to shift blame onto someone'?", options: ['Paper over', 'Throw someone under the bus', 'Nitpick', 'Backchannel'], a: 1, hint: '남에게 책임 뒤집어씌우기' },
-      { q: "\"I researched the ___ before asking for a raise.\"", options: ['market rate', 'severance package', 'handover', 'critical path'], a: 0, hint: '버틸 수 있는 자금·시간' },
+      { q: "\"Just a ___, the approval might take two more weeks.\"", options: ['heads-up', 'trade-off', 'recap', 'buffer'], a: 0, hint: '미리 귀띔해 줄 때' },
+      { q: "\"There's a ___ between the two versions.\"", options: ['lead time', 'discrepancy', 'go-ahead', 'rationale'], a: 1, hint: '두 자료가 안 맞을 때' },
+      { q: "\"The safety data is ___.\"", options: ['pending', 'feasible', 'non-negotiable', 'outstanding'], a: 2, hint: '협의 대상이 아닐 때' },
+      { q: "\"The ___ is speed versus cost.\"", options: ['trade-off', 'input', 'prerequisite', 'liability'], a: 0, hint: '하나를 얻으면 하나를 내줄 때' },
+      { q: "\"The ___ for approval is about three months.\"", options: ['action item', 'worst-case scenario', 'alternative', 'lead time'], a: 3, hint: '요청부터 완료까지 걸리는 기간' },
     ]
   }
 };
@@ -4091,7 +4086,7 @@ const KAKAO_ILLUST = `
 </svg>`;
 const GUIDED_TOUR_STEPS = [
   { page: 'home',      target: '[data-tour="home-hero"]',     title: '👋 환영해요!', bodyHtml: '여기가 홈이에요. 오늘 며칠째인지 진도가 보이고, 이 카드의 큰 버튼으로 오늘 학습을 바로 열 수 있어요.<br><br><span style="font-size:12px;color:#8A93A0;">이 안내는 조금 길어요. 중간에 그만둬도 괜찮아요. 언제든 "나" 탭 &gt; 앱 사용법 다시 보기로 다시 볼 수 있어요.</span>', body: '여기가 홈이에요. 오늘 며칠째인지 진도가 보이고, 이 카드의 큰 버튼으로 오늘 학습을 바로 열 수 있어요. (이 안내는 언제든 "나" 탭 > 앱 사용법 다시 보기로 다시 볼 수 있어요.)' },
-  { page: 'home',      target: '[data-tour="streak-board"]',  targetUnion: ['.cb-name.cb-row-me', '.cb-cell.cb-cell-me'], title: '데일리 인증 보드', bodyHtml: '여기 내 칸에 <b>매일 인증</b>이 쌓여요.<div style="margin-top:12px;padding:11px 13px;border-radius:12px;background:#FAF7F1;border:1px solid #EAE2D5;"><div style="font-size:13px;font-weight:800;color:#2A1F14;">⏰ 자정 지나도 괜찮아요</div><div style="margin-top:4px;font-size:12.5px;line-height:1.6;color:#5A4A36;">언제든 오셔서 학습하시면 돼요 (지각 인증). 늦게 하셔도 <b style="color:#2A1F14;">그대로 1일</b>로 쳐드려요.</div></div><div style="margin-top:14px;padding:14px 15px;border-radius:14px;background:#FFF9EC;border:1.5px solid #E8C879;"><div style="font-size:13px;font-weight:800;color:#2A1F14;">🎁 완주하면 드리는 것</div><div style="margin-top:10px;"><div style="font-size:11.5px;font-weight:800;color:#A07A2A;">18일 이상 <span style="text-decoration:underline;text-underline-offset:2px;">정시</span> 인증 + 파이널 퀴즈</div><div style="margin-top:3px;font-size:14px;font-weight:800;color:#2A1F14;line-height:1.5;">12기 단어 정리집 PDF + 🎄 1일1비 2027 상반기 영어 달력(실물) + 나만의 약점 복습 노트 PDF</div></div><div style="margin-top:11px;padding-top:11px;border-top:1px dashed #E8C879;"><div style="font-size:11.5px;font-weight:800;color:#9A8B73;">18일 이상 인증 (지각 포함) + 파이널 퀴즈</div><div style="margin-top:3px;font-size:14px;font-weight:800;color:#2A1F14;">12기 단어 정리집 PDF + 🎄 1일1비 2027 상반기 영어 달력(실물)</div></div><div style="margin-top:9px;font-size:11.5px;color:#9A8B73;">달력은 12기 한정 선물이에요. 디자인 3종 중 골라서 집으로 받아요</div><div style="margin-top:9px;font-size:11.5px;color:#9A8B73;">약점 복습 노트는 4주 동안 내가 틀리고 넘긴 단어만 모아 만든, 세상에 하나뿐인 PDF예요</div></div><div style="margin-top:14px;padding-left:11px;border-left:3px solid #E8C879;"><div style="font-size:13px;font-weight:800;color:#2A1F14;">🏆 파이널 퀴즈요?</div><div style="margin-top:4px;font-size:12.5px;line-height:1.7;color:#5A4A36;">마지막 날에 열리는 <b style="color:#2A1F14;">4주 총정리</b>예요. 20일 동안 쌓은 표현 60개가 한 번에 지나가서, <b style="color:#2A1F14;">어떤 게 진짜 내 것이 됐는지</b> 눈으로 확인하는 자리예요. 10분이면 끝나고 점수로 거르지 않으니 편하게 보시면 돼요.</div></div><div style="margin-top:14px;padding-top:11px;border-top:1px solid #EAE2D5;font-size:11.5px;line-height:1.65;color:#9A8B73;">⚠️ <b style="color:#5A4A36;">4번 연속으로 참여하지 않으면 계정이 비활성화</b>돼요. 다시 시작하려면 유버디에게 톡 주세요. 끝까지 함께 가려고 일부러 강하게 잡는 거예요!</div>', body: '여기 내 칸에 매일 인증이 쌓여요. 자정이 지나도 언제든 학습할 수 있어요 (지각 인증). 18일 이상 정시 인증 + 파이널 퀴즈 응시하면 12기 단어 정리집 PDF + 1일1비 2027 상반기 영어 달력(실물) + 나만의 약점 복습 노트 PDF, 18일 이상 인증(지각 포함) + 파이널 퀴즈 응시하면 12기 단어 정리집 PDF + 1일1비 2027 상반기 영어 달력(실물)을 받아가실 수 있어요. 파이널 퀴즈는 마지막 날 열리는 4주 총정리로, 20일 동안 쌓은 표현 60개를 한 번에 확인하는 자리예요. 10분이면 끝나고 점수로 거르지 않아요. 단, 4번 연속으로 참여하지 않으면 계정이 비활성화돼요 (다시 시작하려면 유버디에게 따로 연락주세요).' },
+  { page: 'home',      target: '[data-tour="streak-board"]',  targetUnion: ['.cb-name.cb-row-me', '.cb-cell.cb-cell-me'], title: '데일리 인증 보드', bodyHtml: '여기 내 칸에 <b>매일 인증</b>이 쌓여요.<div style="margin-top:12px;padding:11px 13px;border-radius:12px;background:#FAF7F1;border:1px solid #EAE2D5;"><div style="font-size:13px;font-weight:800;color:#2A1F14;">⏰ 자정 지나도 괜찮아요</div><div style="margin-top:4px;font-size:12.5px;line-height:1.6;color:#5A4A36;">언제든 오셔서 학습하시면 돼요 (지각 인증). 늦게 하셔도 <b style="color:#2A1F14;">그대로 1일</b>로 쳐드려요.</div></div><div style="margin-top:14px;padding:14px 15px;border-radius:14px;background:#FFF9EC;border:1.5px solid #E8C879;"><div style="font-size:13px;font-weight:800;color:#2A1F14;">🎁 완주하면 드리는 것</div><div style="margin-top:10px;"><div style="font-size:11.5px;font-weight:800;color:#A07A2A;">18일 이상 <span style="text-decoration:underline;text-underline-offset:2px;">정시</span> 인증 + 파이널 퀴즈</div><div style="margin-top:3px;font-size:14px;font-weight:800;color:#2A1F14;line-height:1.5;">12기 단어 정리집 PDF + 나만의 약점 복습 노트 PDF</div></div><div style="margin-top:11px;padding-top:11px;border-top:1px dashed #E8C879;"><div style="font-size:11.5px;font-weight:800;color:#9A8B73;">18일 이상 인증 (지각 포함) + 파이널 퀴즈</div><div style="margin-top:3px;font-size:14px;font-weight:800;color:#2A1F14;">12기 단어 정리집 PDF</div></div><div style="margin-top:9px;font-size:11.5px;color:#9A8B73;">달력은 12기 한정 선물이에요. 디자인 3종 중 골라서 집으로 받아요</div><div style="margin-top:9px;font-size:11.5px;color:#9A8B73;">약점 복습 노트는 4주 동안 내가 틀리고 넘긴 단어만 모아 만든, 세상에 하나뿐인 PDF예요</div></div><div style="margin-top:14px;padding-left:11px;border-left:3px solid #E8C879;"><div style="font-size:13px;font-weight:800;color:#2A1F14;">🏆 파이널 퀴즈요?</div><div style="margin-top:4px;font-size:12.5px;line-height:1.7;color:#5A4A36;">마지막 날에 열리는 <b style="color:#2A1F14;">4주 총정리</b>예요. 20일 동안 쌓은 표현 60개가 한 번에 지나가서, <b style="color:#2A1F14;">어떤 게 진짜 내 것이 됐는지</b> 눈으로 확인하는 자리예요. 10분이면 끝나고 점수로 거르지 않으니 편하게 보시면 돼요.</div></div><div style="margin-top:14px;padding-top:11px;border-top:1px solid #EAE2D5;font-size:11.5px;line-height:1.65;color:#9A8B73;">⚠️ <b style="color:#5A4A36;">4번 연속으로 참여하지 않으면 계정이 비활성화</b>돼요. 다시 시작하려면 유버디에게 톡 주세요. 끝까지 함께 가려고 일부러 강하게 잡는 거예요!</div>', body: '여기 내 칸에 매일 인증이 쌓여요. 자정이 지나도 언제든 학습할 수 있어요 (지각 인증). 18일 이상 정시 인증 + 파이널 퀴즈 응시하면 12기 단어 정리집 PDF + 나만의 약점 복습 노트 PDF, 18일 이상 인증(지각 포함) + 파이널 퀴즈 응시하면 12기 단어 정리집 PDF를 받아가실 수 있어요. 파이널 퀴즈는 마지막 날 열리는 4주 총정리로, 20일 동안 쌓은 표현 60개를 한 번에 확인하는 자리예요. 10분이면 끝나고 점수로 거르지 않아요. 단, 4번 연속으로 참여하지 않으면 계정이 비활성화돼요 (다시 시작하려면 유버디에게 따로 연락주세요).' },
   { page: 'weeks',     target: '[data-tour="tab-weeks"]',     title: '내 학습 탭', body: '오늘 학습은 이 탭이 모여있는 곳이에요. Day 1~20 페이지를 언제든 다시 볼 수 있어요.' },
   { page: 'day', opts: { day: 1, week: 1 }, target: '[data-tour="day-today3"]',      title: '① 오늘의 표현 3개', body: '먼저 오늘 배울 표현 3개를 만나요. 여기 today\'s 3 에서 오늘의 표현을 한눈에 볼 수 있어요.' },
   { page: 'day', opts: { day: 1, week: 1 }, target: '[data-tour="day-vocab-first"]',      title: '② 따라 읽기', body: '이렇게 표현이 한 장씩 카드로 나와요. 🔊 버튼으로 발음을 듣고 한 번씩 소리 내어 따라 읽어요. 입으로 굴려봐야 실전에서 나와요.' },
@@ -10623,9 +10618,8 @@ function HelpPage() {
   const FAQ = [
     ['늦게 하면 인정이 안 되나요?', `<b>인정됩니다.</b> 늦게 하셔도 그날 1일로 그대로 들어가요. 밀린 날도 나중에 채우실 수 있어요.
       <div style="margin-top:9px;padding:11px 13px;border-radius:11px;background:var(--paper);">
-        <div><b style="color:var(--ink);">1.</b> 18일 이상 <b>정시</b> 인증 + 파이널<br><span style="color:var(--muted);">→ 단어집 PDF + 1일1비 2027 상반기 영어 달력(실물) + 나만의 약점 복습 노트 PDF</span></div>
-        <div style="margin-top:7px;"><b style="color:var(--ink);">2.</b> 18일 이상 인증 (지각 포함) + 파이널<br><span style="color:var(--muted);">→ 단어집 PDF + 1일1비 2027 상반기 영어 달력(실물)</span></div>
-        <div style="margin-top:7px;font-size:12px;color:var(--muted);">🎄 달력은 12기 한정 선물이에요. 디자인 3종 중 골라서 집으로 받아요.</div>
+        <div><b style="color:var(--ink);">1.</b> 18일 이상 <b>정시</b> 인증 + 파이널<br><span style="color:var(--muted);">→ 단어집 PDF + 나만의 약점 복습 노트 PDF</span></div>
+        <div style="margin-top:7px;"><b style="color:var(--ink);">2.</b> 18일 이상 인증 (지각 포함) + 파이널<br><span style="color:var(--muted);">→ 단어집 PDF</span></div>
       </div>`],
     ['기간 연장이 되나요?', `다 같이 같은 날짜로 달리는 챌린지라 연장이나 연기는 따로 없어요.<br>
       <b>대신 20일 중 18일이 기준이라 이틀은 빠지셔도 수료됩니다.</b> 바쁜 주에는 하루 5분만 잡고 가볍게 넘어가셔도 충분해요.`],
@@ -18310,7 +18304,7 @@ function __renderFinalTestResult(page, sess) {
   const pdfBtn = el('button', { class: 'btn btn-primary btn-full', style: { background: 'var(--orange)', color: '#fff', border: 'none', fontSize: '14px', padding: '14px', fontWeight: '800' }, onClick: () => window.__openFinalDownloads() }, '🎁 4주 단어집 PDF 받기 →');
   const reportBtn = el('button', { class: 'btn btn-full', style: { background: 'linear-gradient(135deg,#1F1630 0%,#3A2A52 100%)', color: '#fff', border: 'none', fontSize: '13.5px', padding: '12px', fontWeight: '800' }, onClick: () => go('final-report') }, '📊 4주 종합 리포트 보기 →');
   const retryBtn = el('button', { class: 'btn btn-full', style: { background: '#fff', color: 'var(--ink)', border: '1px solid var(--line)', fontSize: '13px', padding: '11px', fontWeight: '700' }, onClick: () => window.__startFinalTest() }, '🔄 다시 풀기');
-  const reviewBtn = el('button', { class: 'btn btn-full', style: { background: '#fff', color: 'var(--ink)', border: '1px solid var(--orange-soft)', fontSize: '13px', padding: '11px', fontWeight: '700' }, onClick: () => { try { state.review_ask_seen = false; } catch (e) {} window.__openReviewAsk(function () {}); } }, '⭐ 후기 남기고 영어 달력 신청하기');
+  const reviewBtn = el('button', { class: 'btn btn-full', style: { background: '#fff', color: 'var(--ink)', border: '1px solid var(--orange-soft)', fontSize: '13px', padding: '11px', fontWeight: '700' }, onClick: () => { try { state.review_ask_seen = false; } catch (e) {} window.__openReviewAsk(function () {}); } }, '⭐ 후기 남기기');
   ctaWrap.appendChild(pdfBtn);
   ctaWrap.appendChild(reportBtn);
   ctaWrap.appendChild(reviewBtn);
@@ -18638,7 +18632,7 @@ window.__openFinalDownloads = function () {
         <button data-fd-notion class="btn btn-full" style="margin-top:8px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:13px;padding:11px;font-weight:800;">📜 내 문장 내보내기 →</button>
       </div>
       <button data-fd-report class="btn btn-full" style="background:linear-gradient(135deg,#1F1630 0%,#3A2A52 100%);color:#fff;border:none;font-size:13.5px;padding:13px;font-weight:800;letter-spacing:-0.01em;">📊 4주 종합 리포트 보기 →</button>
-      <button data-fd-review class="btn btn-full" style="background:linear-gradient(135deg,#F7C948,#F0AC3D);border:none;color:#5C4308;font-size:13.5px;padding:13px;font-weight:800;box-shadow:0 2px 8px rgba(240,172,61,0.35);">⭐ 후기 남기고 영어 달력 신청하기</button>
+      <button data-fd-review class="btn btn-full" style="background:linear-gradient(135deg,#F7C948,#F0AC3D);border:none;color:#5C4308;font-size:13.5px;padding:13px;font-weight:800;box-shadow:0 2px 8px rgba(240,172,61,0.35);">⭐ 후기 남기기</button>
     </div>
   `;
   backdrop.appendChild(modal);
@@ -18738,13 +18732,13 @@ window.__openReviewAsk = function (onDone) {
     <div style="padding:24px 22px 16px;background:linear-gradient(135deg, #FFF1E5 0%, #FFE4D0 100%);text-align:center;">
       <div style="font-size:38px;line-height:1;">🙏</div>
       <div style="margin-top:8px;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-0.01em;line-height:1.4;">단어집 드리기 전에,<br>딱 1분만 부탁드려도 될까요?</div>
-      <div class="t-small" style="margin-top:8px;font-size:12px;color:var(--ink-soft);line-height:1.6;">여러분의 후기 한 줄이 다음 기수 누군가에겐<br>시작할 용기가 돼요. 초안까지 써뒀어요 :)<br><b>영어 달력 디자인이랑 받을 주소</b>도 여기서 같이 받아요!</div>
+      <div class="t-small" style="margin-top:8px;font-size:12px;color:var(--ink-soft);line-height:1.6;">여러분의 후기 한 줄이 다음 기수 누군가에겐<br>시작할 용기가 돼요. 초안까지 써뒀어요 :)</div>
     </div>
     <div style="padding:16px 20px 20px;">
       <div style="padding:12px 14px;border-radius:14px;background:#FBF7F0;border:1px solid var(--line);font-size:12.5px;color:var(--ink);line-height:1.65;white-space:pre-line;">${escapeHtml(draft)}</div>
       <div class="t-small" style="margin-top:6px;font-size:11px;color:var(--muted);">${escapeHtml(draftNote)}</div>
       <button data-ra-copy class="btn btn-ghost btn-full" style="margin-top:12px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:13px;padding:11px;font-weight:700;">📋 초안 복사하기</button>
-      <button data-ra-go class="btn btn-primary btn-full" style="margin-top:8px;background:var(--orange);border:none;color:#fff;font-size:14px;padding:13px;font-weight:800;">⭐ 후기 + 달력 신청하고 단어집 받기 →</button>
+      <button data-ra-go class="btn btn-primary btn-full" style="margin-top:8px;background:var(--orange);border:none;color:#fff;font-size:14px;padding:13px;font-weight:800;">⭐ 후기 남기고 단어집 받기 →</button>
       <button data-ra-skip style="display:block;width:100%;margin-top:10px;background:transparent;border:none;color:var(--muted);font-size:11.5px;cursor:pointer;padding:6px;">다음에요, 단어집 먼저 받을게요</button>
     </div>
   `;
@@ -18837,10 +18831,10 @@ window.__showCohortCompletePopup = function () {
       <div style="font-size:52px;line-height:1;">🎉</div>
       <div style="margin-top:10px;font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.3;">축하합니다!<br>유비챌 ${escapeHtml(cohort)}를 완벽하게<br>해내셨어요!!!!</div>
       <div class="t-small" style="margin-top:12px;font-size:13px;color:var(--ink-soft);line-height:1.65;">총 <b>60개의 어휘</b>와 <b>120개의 유의어</b>를 학습하셨습니다.<br>정말 대단해요 🧡</div>
-      <div style="margin-top:12px;font-size:13.5px;color:var(--ink);font-weight:800;line-height:1.55;">후기 남기고 영어 달력도 신청해주세요!</div>
+      <div style="margin-top:12px;font-size:13.5px;color:var(--ink);font-weight:800;line-height:1.55;">후기 한 줄 남겨주세요!</div>
     </div>
     <div style="padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px;">
-      <button data-cc-review class="btn btn-primary btn-full" style="background:var(--orange);border:none;color:#fff;font-size:14px;padding:14px;font-weight:800;">✍️ 후기 + 달력 신청하러 가기 →</button>
+      <button data-cc-review class="btn btn-primary btn-full" style="background:var(--orange);border:none;color:#fff;font-size:14px;padding:14px;font-weight:800;">✍️ 후기 남기러 가기 →</button>
       <button data-cc-later class="btn btn-full" style="background:transparent;border:1px solid var(--line);color:var(--muted);font-size:12px;padding:10px;">나중에</button>
     </div>`;
   backdrop.appendChild(modal);
@@ -28620,7 +28614,7 @@ function FinalReportPage() {
     margin: '12px 18px 0', width: 'calc(100% - 36px)', padding: '13px',
     background: 'linear-gradient(135deg,#F7C948,#F0AC3D)', color: '#5C4308', border: 'none',
     fontSize: '13.5px', fontWeight: '800', borderRadius: '14px', boxShadow: '0 2px 8px rgba(240,172,61,0.35)',
-  }, onClick: () => { state.review_ask_seen = false; try { window.__openReviewAsk(function () {}); } catch (e) {} } }, '⭐ 후기 남기고 영어 달력 신청하기');
+  }, onClick: () => { state.review_ask_seen = false; try { window.__openReviewAsk(function () {}); } catch (e) {} } }, '⭐ 후기 남기기');
   page.appendChild(frReviewBtn);
 
   return page;
@@ -38046,10 +38040,10 @@ function GiftPopupModal() {
       </div>
     </div>
     <div style="padding:14px 18px 4px;">
-      ${row(g.gotA, reachA, '단어집 PDF + 영어 달력 + 나만의 약점 복습 노트',
+      ${row(g.gotA, reachA, '단어집 PDF + 나만의 약점 복습 노트',
         g.gotA ? '조건 다 채우셨어요! 마지막 날에 바로 받아가세요.'
           : `<b>정시 18일</b> + 파이널 응시<br>지금 정시 ${g.ontime}일 · ${needA > 0 ? (reachA ? `남은 ${g.left}일 중 ${needA}일만 정시로 더` : '이번 기수엔 어려워요. 아래 것은 아직 가능해요!') : '인증 조건 충족 ✓'}`)}
-      ${row(g.gotB, reachB, '12기 4주 단어집 PDF + 2027 상반기 영어 달력',
+      ${row(g.gotB, reachB, '12기 4주 단어집 PDF',
         g.gotB ? '조건 충족! 마지막 날 다운로드가 열려요.'
           : `<b>18일 인증</b>(지각 포함) + 파이널 응시<br>지금 ${g.all}일 · ${needB > 0 ? (reachB ? `${needB}일만 더 채우면 돼요` : '남은 날로는 18일이 안 돼요 ㅠㅠ') : '인증 조건 충족 ✓'}`)}
       ${!g.finalDone ? `<div style="margin-top:11px;padding:10px 12px;border-radius:11px;background:rgba(156,107,63,0.08);font-size:11.5px;color:var(--ink-soft);line-height:1.6;">
@@ -39230,10 +39224,9 @@ window.__maybeRewardPopup = (force) => {
       <div class="kicker" style="margin-top:8px;color:var(--orange-dark);">첫 인증 완료!</div>
       <div style="margin-top:4px;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;">수료 보상, 이렇게 받아요</div>
       <div style="margin-top:6px;font-size:12.5px;color:var(--ink-soft);line-height:1.5;">조건은 딱 두 개: 인증 일수 + 파이널 테스트 응시</div>
-      ${tier('18일 이상 (지각 포함)', '#C8963F', '18일 + 파이널 응시', '자정 넘겨 채운 날(지각)도 1일로 인정', ['12기 4주 단어집 PDF', '1일1비 2027 상반기 영어 달력 (실물, 집으로 배송)'])}
-      ${tier('정시 18일 이상', '#7B3B4E', '정시로 18일 + 파이널 응시', '당일 자정 전 인증 18일 이상', ['12기 4주 단어집 PDF', '1일1비 2027 상반기 영어 달력 (실물, 집으로 배송)', '나만의 약점 복습 노트 PDF'])}
+      ${tier('18일 이상 (지각 포함)', '#C8963F', '18일 + 파이널 응시', '자정 넘겨 채운 날(지각)도 1일로 인정', ['12기 4주 단어집 PDF'])}
+      ${tier('정시 18일 이상', '#7B3B4E', '정시로 18일 + 파이널 응시', '당일 자정 전 인증 18일 이상', ['12기 4주 단어집 PDF', '나만의 약점 복습 노트 PDF'])}
       <div style="margin-top:12px;padding:11px 13px;border-radius:12px;background:rgba(243,88,155,0.08);font-size:12px;color:var(--ink-soft);line-height:1.6;text-align:left;">
-        · 🎄 달력은 12기 한정 선물이에요. 디자인 3종 중 골라서 받아요<br>
         · 파이널은 점수로 거르지 않아요. 응시만 하면 OK<br>
         · 약점 복습 노트 = 내가 흔들린 표현만 모은, 사람마다 다른 노트
       </div>
