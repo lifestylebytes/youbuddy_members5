@@ -1682,7 +1682,7 @@ const CHALLENGE = {
 // 프리미엄 미팅 관련 팝업·알림 스위치. 프리미엄 없는 기수는 false. 12기는 운영 (2026-12-26 버디)
 // 12기 단어집 구글 드라이브 폴더. 버디가 PDF 올리면 여기 한 곳만 바꾼다. (졸업 팝업·선물 팝업·설정이 전부 이 값을 본다)
 // 후기 받는 곳. 버튼 3곳(PDF 직전 부탁 · 완주 축하 · 졸업 선물)이 전부 이 주소를 쓴다.
-const REVIEW_URL = 'https://docurise.io/youbuddy/d/ubchal-11-review';  // 다큐라이즈 후기 + 달력 신청 폼 (2026-12-10 버디: 래피드 안 씀)
+const REVIEW_URL = 'https://docurise.io/youbuddy/d/ubchal-12-review';  // 12기 다큐라이즈 후기 폼 (2026-12-26 생성)
 const COHORT_DRIVE_URL = '';  // TODO 단어집 드라이브  // 12기 단어집 폴더 (2026-11-13 버디가 미리 만듦, PDF는 수료 전에 올리기)
 const PREMIUM_MEETINGS_ACTIVE = true;  // 12기 프리미엄 운영 (목 21:00)
 // 8기 모닝밋업(8/18~) 이벤트. 12기엔 없음.
@@ -4149,10 +4149,10 @@ const KAKAO_ILLUST = `
   <rect x="184" y="42" width="18" height="18" rx="6" fill="#F4B6C2"/><text x="193" y="55" text-anchor="middle" font-size="10">🙂</text>
   <text x="206" y="47" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="7" fill="#48566B">Sue</text>
   <rect x="206" y="50" width="104" height="44" rx="8" fill="#FFFFFF"/>
-  <g font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="7.5" fill="#191919"><text x="212" y="61" font-weight="800">[Day 1] Sue</text><text x="212" y="72">1. Worth a shot, right?</text><text x="212" y="82">2. Let's give it a go.</text><text x="212" y="91" fill="#8A93A0">3. ...</text></g>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="7.5" fill="#191919"><text x="212" y="61" font-weight="800">[Day 1] Sue</text><text x="212" y="72">1. Just a heads-up, it may slip.</text><text x="212" y="82">2. I'll keep you posted.</text><text x="212" y="91" fill="#8A93A0">3. ...</text></g>
   <text x="324" y="108" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="7" fill="#44546B">나</text>
   <rect x="200" y="112" width="126" height="66" rx="9" fill="#FEE500"/>
-  <g font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="7.5" fill="#3A2A00"><text x="207" y="125" font-weight="800">[Day 1] Mia</text><text x="207" y="137">1. Not sure it'll work, but</text><text x="207" y="146">    let's give it a shot.</text><text x="207" y="158">2. Sounds like a plan?</text><text x="207" y="170">3. Fair enough.</text></g>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="7.5" fill="#3A2A00"><text x="207" y="125" font-weight="800">[Day 1] Mia</text><text x="207" y="137">1. As of now, we're still</text><text x="207" y="146">    on track for March.</text><text x="207" y="158">2. Thanks for the heads-up.</text><text x="207" y="170">3. Keep me posted!</text></g>
   <rect x="210" y="190" width="112" height="20" rx="10" fill="#1F3A2E"/>
   <text x="266" y="203" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif" font-size="8.5" font-weight="800" fill="#FFFFFF">이렇게 올리면 인증 완료!</text>
 </svg>`;
@@ -27502,10 +27502,9 @@ function SettingsModal() {
       }
     </div>
     <div style="margin-top:14px;padding:14px;border-radius:14px;background:var(--paper);border:1px solid var(--line);">
-      <div class="kicker" style="color:var(--muted);">🔊 동료에게 내 녹음 공개</div>
-      <div style="margin-top:6px;font-size:13px;line-height:1.55;color:var(--ink);font-weight:700;">지금 <span style="color:${state.recShare === true ? '#1F8F58' : 'var(--ink-soft)'};">${state.recShare === true ? '공개 중' : '비공개'}</span>이에요</div>
-      <div style="margin-top:4px;font-size:11.5px;line-height:1.55;color:var(--muted);">공개하면 동료가 보드에서 내 이름을 눌러 Day별 녹음을 들을 수 있고, 이름 옆에 🔊 가 붙어요. 끄면 바로 운영진만 확인해요.</div>
-      <button class="btn btn-ghost btn-full" style="margin-top:10px;" onclick="window.__setRecShare(${state.recShare === true ? 'false' : 'true'})">${state.recShare === true ? '🔒 비공개로 바꾸기' : '🔊 공개하기'}</button>
+      <div class="kicker" style="color:var(--muted);">🔊 내 녹음</div>
+      <div style="margin-top:6px;font-size:13px;line-height:1.55;color:var(--ink);font-weight:700;">같은 기수 멤버끼리 서로 들을 수 있어요</div>
+      <div style="margin-top:4px;font-size:11.5px;line-height:1.55;color:var(--muted);">신청할 때 동의하신 내용이에요. 동료가 보드에서 내 이름을 누르면 Day별 녹음을 들을 수 있어요. 녹음은 기수가 끝나고 30일 뒤 자동으로 지워져요.</div>
     </div>
     ${(state.isStaff || state.ghost || state.isOperator) ? `
       <div style="margin-top:14px;padding:14px;border-radius:14px;background:#F5F1FA;border:1px solid rgba(155,127,174,0.22);">
@@ -28426,6 +28425,9 @@ window.__closeRateHistory = () => { showRateHistory = null; render(); };
 // 기본은 비공개. 본인이 켠 사람만 동료가 프로필에서 들을 수 있다. 보드 이름 옆 🔊 = 공개 중.
 // 저장: 고스트 멤버키 __rec_share__ 의 app_state.members { "이름": true }. (녹음 체크와 같은 방식, SQL 변경 없음)
 const REC_SHARE_KEY = '__rec_share__';
+// 12기 (2026-12-26 버디): 신청·온보딩 때 동의를 받고 녹음은 같은 기수 전원 공개. 선택 팝업·설정 토글 없음.
+// 선택제로 되돌리려면 false.
+const REC_SHARE_ALL = true;
 const REC_SHARE_POPUP_FROM = Date.parse('2026-11-19T00:00:00+09:00');
 window.__recShare = window.__recShare || { data: {}, loaded: false, loading: false };
 async function loadRecShare(force) {
@@ -28444,6 +28446,7 @@ async function loadRecShare(force) {
 function recShareOn(name) {
   const n = String(name || '').trim();
   if (!n) return false;
+  if (REC_SHARE_ALL) return true;
   if (n === String(state.name || '').trim() && typeof state.recShare === 'boolean') return state.recShare;
   return !!((window.__recShare.data || {})[n]);
 }
@@ -28471,6 +28474,7 @@ window.__setRecShare = async (on) => {
   }
 };
 window.__maybeRecSharePopup = (force) => {
+  if (REC_SHARE_ALL) return;
   if (!force) {
     if (Date.now() < REC_SHARE_POPUP_FROM) return;
     if (!state.onboarded || !state.name || state.recSharePrompted || typeof state.recShare === 'boolean') return;
@@ -37053,8 +37057,7 @@ const OPS_TALK = {"morning": {"1": "오늘도 좋은 아침이에요, Day 1 시�
 // 파일은 이 폴더의 assets/tips/ 에 둔다. 파일이 없으면 톡 창에 "파일 없음" 으로만 뜨고 다른 기능엔 영향 없음.
 // (2026-10-18 버디: 앱 팁 이미지를 매번 폰으로 캡처해야 해서 불편)
 OPS_TALK.extra = Object.assign({}, OPS_TALK.extra || {}, {
-  '4': { time: '08:30', title: '아침 공지 · 녹음은 내가 제출한 문장으로', body: '해피 day4입니다 :)\n\n녹음 화면 하나 고쳤어요!\n\n지금까지는 녹음할 때\n내가 쓴 문장이 아니라 AI가 다듬어준 문장이 보였는데요,\n이제는 <내가 제출한 문장> 그대로 나와요.\n(피드백 주신 덕분이에요 🧡)\n\n앱 새로고침 한 번만 해주시면 바로 적용됩니다~\n\n그리고 오늘부터 앱을 열면\n<동료에게 내 녹음 공개하기> 창이 한 번 떠요.\n공개하셔도, 안 하셔도 괜찮아요 :)', images: [] },
-  '3': { time: '17:00', title: '새 기능 안내 · 내 녹음 다시 듣기', body: '<내 녹음 다시 듣기> 기능이 생겼어요 :)\n\n홈 보드에서 내 이름을 누르면\nDay별로 내가 녹음한 걸 바로 다시 들어볼 수 있어요!\n\nDay 1 녹음이랑 오늘 녹음, 한번 비교해서 들어보세요.\n(벌써 달라진 게 들릴 수도... ㅎㅎ)\n\n그리고 내일부터는\n동료에게 내 녹음을 공개할지 고르는 창이 한 번 떠요.\n공개하신 분은 이름 옆에 🔊 가 붙고,\n서로 녹음을 들어볼 수 있답니다~\n\n공개 안 하셔도 전혀 괜찮아요!\n설정에서 언제든 바꿀 수 있어요 :)', images: ['assets/tips/d3_rec.png'] },
+  // 12기: 기수 중 추가 공지가 생기면 여기에. 예) '4': { time: '08:30', title: '...', body: '...' }
 });
 OPS_TALK.tip_images = Object.assign({}, OPS_TALK.tip_images || {}, {
   '0': ['assets/tips/d0_howto_1.png', 'assets/tips/d0_howto_2.png', 'assets/tips/d0_howto_3.png', 'assets/tips/reward.png'],
@@ -37075,11 +37078,11 @@ OPS_TALK.tip_images = Object.assign({}, OPS_TALK.tip_images || {}, {
   '14': ['assets/tips/d14_tip.png'],
   '15': ['assets/tips/d15_tip.png'],
   '16': ['assets/tips/d16_tip.png'],
+  // 마지막 주는 앱 사용법 대신 정시 18일 기준·완주 선물 안내
   '17': ['assets/tips/reward.png'],
-  // 마지막 주는 앱 사용법 대신 18일 기준·수료 보상 안내 (2026-12-08 버디)
   '18': ['assets/tips/reward.png'],
-  '19': ['assets/tips/reward.png', 'assets/mail/calendar_3types.jpg'],
-  '20': ['assets/tips/reward.png', 'assets/mail/calendar_3types.jpg'],
+  '19': ['assets/tips/reward.png'],
+  '20': ['assets/tips/reward.png'],
 });
 
 // 전날 인증률 공지 아래 붙는 동기부여 5줄 (Day 구간별). 복사 후 편집 가능.
@@ -39106,7 +39109,7 @@ function RecorderCard(dayN) {
            <div><b>🔒 녹음은 이렇게 다뤄요</b></div>
            <ul>
              <li>내 문장을 읽었는지 확인하는 데만 써요</li>
-             <li>내가 공개를 켜지 않으면 운영진 외엔 아무도 듣지 않아요</li>
+             <li>같은 기수 멤버끼리 서로 들을 수 있어요 (신청할 때 동의하신 내용이에요)</li>
              <li>기수가 끝나고 30일 뒤 자동으로 지워져요. 인증 기록은 남아요</li>
            </ul>
          </div>
