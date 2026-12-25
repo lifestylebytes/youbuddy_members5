@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """유비챌 표현집 생성기.
   python3 build_book.py archive   기수 순서 (아카이빙용)
-  python3 build_book.py theme     상황별 (판매용, data/theme_map.json 필요)
+  python3 build_book.py theme     상황별 (판매용. data/plan.txt 배정 + quiz1~4.txt + nuance56.txt)
 데이터: data/app{N}.json (5~11기 앱 추출), data/early{N}.json (1~4기, 같은 형식)
 """
 import json, re, sys, os, html, hashlib
@@ -9,14 +9,15 @@ import json, re, sys, os, html, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, 'data')
 PH = {'someone', "someone's", "one's", 'something', 'your', "you", "somebody"}
-COHORT_META = {1: '2025.12', 2: '2026.01', 3: '2026.02', 4: '2026.03', 5: '2026.04', 6: '2026.06', 7: '2026.07',
+COHORT_META = {2: '2026.01', 3: '2026.02',  5: '2026.04', 6: '2026.06', 7: '2026.07',
                8: '2026.08', 9: '2026.09', 10: '2026.10', 11: '2026.11'}
 
 
 def clean(s):
     if not isinstance(s, str):
         return s
-    return s.replace('\u2014', ', ').replace('\u2013', '-').replace(' ,', ',').strip()
+    s = s.replace('\u26a0\ufe0f', '').replace('\u26a0', '')
+    return re.sub(r'\s*,\s*,', ',', re.sub(r'  +', ' ', s.replace('\u2014', ', ').replace('\u2013', '-').replace(' ,', ','))).strip()
 
 
 def norm(en):
@@ -30,6 +31,7 @@ def norm(en):
 
 
 def load():
+    pr = json.load(open(os.path.join(D, 'pron.json'), encoding='utf-8')) if os.path.exists(os.path.join(D, 'pron.json')) else {}
     cohorts = {}
     for n in range(1, 12):
         for name in (f'app{n}.json', f'early{n}.json'):
@@ -52,6 +54,8 @@ def load():
                             x[k] = clean(x[k])
                     x['syn'] = [clean(s) for s in (x.get('syn') or [])]
                     x['_c'] = n
+                    if not x.get('pron'):
+                        x['pron'] = pr.get(x['en'], '')
     return cohorts
 
 
@@ -62,11 +66,6 @@ def repeat_counts(cohorts):
             for dy in w['days']:
                 for x in dy['words']:
                     seen.setdefault(norm(x['en']), set()).add(n)
-    extra = os.path.join(D, 'early_mains.json')  # {"1": [...], ...} 1~4기 메인 목록만 (본문 데이터 전)
-    if os.path.exists(extra):
-        for n, lst in json.load(open(extra, encoding='utf-8')).items():
-            for en in lst:
-                seen.setdefault(norm(en), set()).add(int(n))
     return seen
 
 
@@ -86,11 +85,16 @@ IRR = {'go': 'go|goes|going|went|gone', 'get': 'get|gets|getting|got|gotten', 't
        'ship': 'ship|ships|shipped|shipping', 'spin': 'spin|spun|spins|spinning', 'dig': 'dig|dug', 'beat': 'beat|beats|beating',
        'blow': 'blow|blew|blown', 'break': 'break|breaks|broke|broken|breaking', 'speak': 'speak|spoke', 'sell': 'sell|sold', 'tell': 'tell|told',
        'lose': 'lose|lost|loses|losing', 'find': 'find|found', 'think': 'think|thought|thinking', 'pull': 'pull|pulls|pulled|pulling', 'step': 'step|steps|stepped|stepping'}
+SPECIAL = {'Give time back': 'give you 10 minutes back', 'Head something off': 'headed off', 'This is A from B': 'this is Minji from the Strategy team'}
 ANY = r"[\w'’]+(?:\s[\w'’]+){0,2}"
 
 
 def blank(ex, en):
     """예문에서 표현 자리를 빈칸으로. 못 찾으면 None."""
+    en = SPECIAL.get(en, en)
+    i = ex.lower().find(en.lower().strip())
+    if i >= 0:
+        return ex[:i], ex[i:i + len(en.strip())], ex[i + len(en.strip()):]
     toks = [t for t in re.split(r"[\s-]+", re.sub(r'\(.*?\)', '', en)) if t]
     parts = []
     for i, t in enumerate(toks):
@@ -119,7 +123,7 @@ def css():
     return '''
 @page{size:437pt 612pt;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Noto Sans CJK KR",sans-serif;color:#232323;font-size:8.6pt;line-height:1.55}
+body{font-family:"Noto Sans CJK KR",sans-serif;color:#232323;font-size:8.6pt;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .pg{width:437pt;height:612pt;padding:26pt 34pt 30pt;position:relative;page-break-after:always;background:#FBF8F3;overflow:hidden}
 .in{height:548pt;overflow:hidden;font-size:calc(1em*var(--s,1))}
 .run{display:flex;justify-content:space-between;font-size:6.6pt;letter-spacing:2pt;font-weight:700;color:#8a8a8a;border-bottom:1.2pt solid #232323;padding-bottom:6pt}
@@ -161,7 +165,7 @@ mark{background:var(--m,#FFC9DF);color:inherit;padding:0 1.5pt}
 .fo{position:absolute;bottom:11pt;font-size:7pt;font-weight:700;color:#8a8a8a;left:34pt}.pg.r .fo{left:auto;right:34pt}
 .cover{background:#232323;color:#fff;padding:60pt 40pt}
 .cover .b{font-size:8pt;letter-spacing:4pt;font-weight:700;color:#F3589B}
-.cover h1{font-size:44pt;line-height:1.15;font-weight:900;letter-spacing:-1.5pt;margin-top:120pt}
+.cover h1{font-size:40pt;line-height:1.2;font-weight:900;letter-spacing:-1.5pt;margin-top:96pt}
 .cover h1 em{font-style:normal;color:#F3589B}
 .cover p{font-size:11pt;line-height:1.7;margin-top:22pt;color:#ddd}
 .cover .ft{position:absolute;left:40pt;right:40pt;bottom:44pt;border-top:1pt solid #555;padding-top:12pt;font-size:8pt;letter-spacing:2pt;color:#aaa;display:flex;justify-content:space-between}
@@ -177,13 +181,19 @@ h3.t{font-size:20pt;font-weight:900;letter-spacing:-.5pt;margin-top:18pt}
 .toc div{display:flex;justify-content:space-between;border-top:1pt solid #232323;padding:7pt 0;font-size:9.6pt;font-weight:700}
 .toc div small{font-weight:500;color:#777;margin-left:8pt;font-size:8pt}
 .ix{height:500pt;column-fill:auto;columns:3;column-gap:14pt;font-size:7pt;line-height:1.75;margin-top:10pt}
-.ix div{display:flex;justify-content:space-between;break-inside:avoid}.ix span{color:#999;margin-left:4pt}
+.ix div{display:flex;justify-content:space-between;break-inside:avoid}.ix span{color:#999;margin-left:4pt;white-space:nowrap}
+.ops{font-size:.92em;color:#444;margin-left:13pt;margin-top:2pt}.ops span{margin-right:12pt;display:inline-block}
+.my .h{font-size:.84em;color:var(--c,#F3589B);font-weight:700;margin-top:1pt}
+.pl{margin-top:10pt}.pl div{display:flex;align-items:baseline;border-top:.8pt solid #c9c2b8;padding:3.1pt 0;font-size:8.2pt;font-weight:700;line-height:1.3}
+.pl.tight{margin-top:5pt}.pl.tight div{padding:1.1pt 0;font-size:7.4pt;line-height:1.22}.pl.tight small{font-size:6pt}
+.pl b{width:28pt;flex:none;color:var(--c,#F3589B);font-weight:900;font-size:7.4pt}.pl span{flex:1}.pl small{display:block;font-size:6.6pt;color:#888;font-weight:500}.pl i{font-style:normal;color:#999;font-size:7pt}
+.an{margin-top:8pt;font-size:6.5pt;line-height:1.4}.an div{display:flex;border-top:.6pt solid #d8d2c8;padding:2pt 0}.an b{width:24pt;flex:none;color:#F3589B}
 .ix h4{font-size:9pt;font-weight:900;color:#F3589B;margin-top:5pt;break-after:avoid}
 '''
 
 
 FIT_JS = '''<script>
-for(const el of document.querySelectorAll('.in')){if(el.style.getPropertyValue('--s'))continue;let s=1.24;el.style.setProperty('--s',s);while(el.scrollHeight>el.clientHeight+1&&s>0.74){s-=0.02;el.style.setProperty('--s',s)}
+for(const el of document.querySelectorAll('.in')){if(el.style.getPropertyValue('--s')){if(el.scrollHeight>el.clientHeight+1||[...el.querySelectorAll('.ix')].some(x=>x.scrollWidth>x.clientWidth+2))el.setAttribute('data-over','1');continue;}let s=1.24;el.style.setProperty('--s',s);while(el.scrollHeight>el.clientHeight+1&&s>0.74){s-=0.02;el.style.setProperty('--s',s)}
  if(el.scrollHeight>el.clientHeight+1)el.setAttribute('data-over','1')}
 document.title='over:'+document.querySelectorAll('[data-over]').length;
 </script>'''
@@ -214,7 +224,7 @@ def day_pages(dy, daynum, run_left, color, mark, rep, pno):
 
     k = daynum % 3
     order = list(range(len(words)))
-    order = order[k:] + order[:k]
+    order = order[k % len(order):] + order[:k % len(order)]
     R = [f'<div class="pg r" style="--c:{color};--m:{mark}"><div class="tab" style="top:92pt"></div><div class="in">'
          f'<div class="run"><span>DAY {daynum:02d} · {E(dy["title"])}</span><span>혼자 퀴즈 · 내 문장</span></div>'
          '<div class="sec" style="margin-top:14pt"><span>혼자 퀴즈 A</span><i>왼쪽 장을 가리고, 빈칸에 오늘 표현을 써요</i></div>']
@@ -262,7 +272,7 @@ def index_pages(entries, pno):
     for en, p in entries:
         merged.setdefault(en.lower(), [en, []])[1].append(p)
     entries = sorted(merged.values(), key=lambda e: re.sub(r'[^a-z]', '', e[0].lower()))
-    out, per = [], 108
+    out, per = [], 99
     for s in range(0, len(entries), per):
         chunk = entries[s:s + per]
         h = ['<div class="pg"><div class="in" style="--s:1"><div class="run"><span>INDEX</span><span>A to Z 찾아보기</span></div><div class="ix">']
@@ -289,8 +299,8 @@ def build_archive(cohorts, rep):
         if pno % 2 == 1:
             pass
         toc.append((f'{n}기', COHORT_META.get(n, ''), pno))
-        wk = ''.join(f'<div><span>WEEK {i}</span>{E(w.get("subtitle") or w.get("title") or "")}</div>' for i, w in enumerate(weeks, 1))
-        body.append(f'<div class="pg part" style="--c:{color}"><div class="b">YOUBUDDY CHALLENGE · {COHORT_META.get(n,"")}</div><h2>{n}기</h2><div class="wk">{wk}</div></div>')
+        wk = ''.join((f'<div>{E(w["subtitle"])}</div>' if w.get('early') else f'<div><span>WEEK {i}</span>{E(w.get("subtitle") or w.get("title") or "")}</div>') for i, w in enumerate(weeks, 1))
+        body.append(f'<div class="pg part" style="--c:{color}"><div class="b">YOUBUDDY CHALLENGE{" · " + COHORT_META[n] if n in COHORT_META else ""}</div><h2>{n}기</h2><div class="wk">{wk}</div></div>')
         pno += 1
         body.append(f'<div class="pg" style="background:#232323"></div>') if pno % 2 == 1 else None
         if pno % 2 == 1:
@@ -298,7 +308,7 @@ def build_archive(cohorts, rep):
         for wi, w in enumerate(weeks, 1):
             for dy in w['days']:
                 daynum += 1
-                run = f'{n}기 · WEEK {wi} · {w.get("subtitle") or w.get("title") or ""}'
+                run = f'{n}기' if w.get('early') else f'{n}기 · WEEK {wi} · {w.get("subtitle") or w.get("title") or ""}'
                 body.append(day_pages(dy, daynum, run, color, mark, rep, pno))
                 for x in dy['words']:
                     idx.append((x['en'], pno))
@@ -310,6 +320,161 @@ def build_archive(cohorts, rep):
     return fr + tochtml + ''.join(b for b in body if b) + index_pages(idx, pno)
 
 
+MERGE = {'Get the green light': ['Greenlight'], 'Scope creep': ['Requirements creep'], 'North star': ['True north'], 'Set in stone': ['Not set in stone'],
+         'Band-aid solution': ['Band-aid fix'], 'Fall through the cracks': ['Slip through the cracks'], 'Cross the finish line': ['Across the finish line'],
+         'Sanity check': ['Quick sanity check'], 'Get your ducks in a row': ['Ducks in a row'], 'Red flag': ['Raise a red flag'], 'Push back': ['Push back gently'],
+         'Take ownership': ['Ownership'], 'Initiative': ['Proactivity'], 'Workaround': ['Work around'], 'Path forward': ['A couple of paths forward'],
+         'For context': ['Context']}
+PARTS = [('말 트기', '가볍게 답하고, 자연스럽게 말 꺼내기'), ('일정과 마감', '바쁘다고, 늦는다고, 미루자고 말하기'), ('회의', '끼어들고, 흐름을 잡고, 정리하기'),
+         ('메일과 슬랙', '알리고, 챙기고, 부탁하기'), ('내 일로 만들기', '맡고, 넘기고, 끝까지 가기'), ('문제와 리스크', '막히고, 풀고, 미리 막기'),
+         ('숫자와 근거', '어림잡고, 비교하고, 증명하기'), ('설득과 결정', '내 편을 만들고, 협상하고, 정하기'), ('사람과 피드백', '솔직하게, 그래도 따뜻하게'),
+         ('성과와 커리어', '알리고, 인정받고, 잘 떠나기')]
+
+
+def load_theme(cohorts):
+    """plan.txt(배정) + quiz1~4.txt(퀴즈) + 최신 기수 설명을 합친다."""
+    n56 = dict(l.rstrip('\n').split('^') for l in open(os.path.join(D, 'nuance56.txt'), encoding='utf-8'))
+    fix = json.load(open(os.path.join(D, 'theme_fix.json'), encoding='utf-8')) if os.path.exists(os.path.join(D, 'theme_fix.json')) else {}
+    pool, seen = {}, {}
+    for n in sorted(cohorts):
+        for w in cohorts[n]:
+            for dy in w['days']:
+                for x in dy['words']:
+                    k = x['en'] if x['en'].startswith('Push back (') else norm(x['en'])
+                    pool[k] = x
+                    pool['=' + x['en'].lower()] = x
+                    seen.setdefault(k, set()).add(n)
+    days, part = [], 0
+    for l in open(os.path.join(D, 'plan.txt'), encoding='utf-8'):
+        l = l.strip()
+        if l.startswith('#'):
+            part = int(re.match(r'#(\d+)', l)[1])
+            continue
+        ws = []
+        for name in l.split('/'):
+            k = name if name.startswith('Push back (') else norm(name)
+            x = dict(pool.get('=' + name.lower()) or pool[k])
+            x['en'] = name
+            if name in n56 and x['_c'] <= 6:
+                x['nuance'] = n56[name]
+            x.update(fix.get(name, {}))
+            c = set(seen[k])
+            for m in MERGE.get(name, []):
+                c |= seen[norm(m)]
+            x['_n'] = len(c)
+            ws.append(x)
+        days.append({'part': part, 'words': ws})
+    q = []
+    for f in '1234':
+        for l in open(os.path.join(D, f'quiz{f}.txt'), encoding='utf-8'):
+            l = l.rstrip('\n')
+            if l[0] == '#':
+                continue
+            if l[0] == '@':
+                q.append({'title': l[1:], 'w': [], 's': []})
+            elif l[0] == '?':
+                a, t = l[1:].split('|')
+                q[-1]['s'].append((int(a) - 1, t))
+            else:
+                en, kr, pr = l.split('|')
+                m = re.match(r'(.*?)\[(.+?)\](.*)$', en)
+                q[-1]['w'].append((m[1], m[2], m[3], kr, pr))
+    assert len(q) == len(days)
+    for d, z in zip(days, q):
+        d.update(title=z['title'], qw=z['w'], qs=z['s'])
+    return days
+
+
+def theme_day(d, dn, color, mark, run, pno):
+    words = d['words']
+    L = [f'<div class="pg" style="--c:{color};--m:{mark}"><div class="tab" style="top:{70 + (d["part"] - 1) * 46}pt;height:46pt"></div><div class="in">'
+         f'<div class="run"><span>YOUBUDDY BUSINESS ENGLISH</span><span>{E(run)}</span></div>'
+         f'<div class="dh"><div><div class="dn">DAY<b>{dn:03d}</b></div><div class="dt">{E(d["title"])}</div></div></div>']
+    for i, x in enumerate(words, 1):
+        b = blank(x['ex_en'], re.sub(r'\(.*?\)', '', x['en']))
+        exh = (E(b[0]) + '<mark>' + E(b[1]) + '</mark>' + E(b[2])) if b else E(x['ex_en'])
+        rp = f'<span class="rp">유비챌에서 {x["_n"]}번</span>' if x['_n'] >= 2 else ''
+        pr = f'<span class="pr">{E(x["pron"])}</span>' if x.get('pron') and len(x['en']) < 27 else ''
+        lg = ' lg' if len(x['en']) > 20 else ''
+        syn = ' · '.join(E(s) for s in x['syn'][:2])
+        L.append(f'<div class="w"><div class="wh"><span class="no">{i}</span><span class="en{lg}">{E(x["en"])}</span>{pr}{rp}</div>'
+                 f'<div class="df">{E(x["def"])}</div><div class="ex"><div class="e">{exh}</div><div class="k">{E(x["ex_kr"])}</div></div>'
+                 f'<div class="lb">이럴 때 써요</div><div class="nu">{E(x["nuance"])}</div>'
+                 + (f'<div class="sy"><b>비슷한 말</b> {syn}</div>' if syn else '') + '</div>')
+    L.append(f'</div><div class="fo">{pno}</div></div>')
+    k = dn % 3
+    od = [0, 1, 2]
+    od = od[k:] + od[:k]
+    if dn % 2:
+        od = od[::-1]
+    R = [f'<div class="pg r" style="--c:{color};--m:{mark}"><div class="tab" style="top:{70 + (d["part"] - 1) * 46}pt;height:46pt"></div><div class="in">'
+         f'<div class="run"><span>DAY {dn:03d} · {E(d["title"])}</span><span>혼자 퀴즈 · 내 문장</span></div>'
+         '<div class="sec" style="margin-top:14pt"><span>혼자 퀴즈 A</span><i>왼쪽 장을 가리고, 빈칸에 오늘 표현을 써요</i></div>']
+    ansA = []
+    for j, i in enumerate(od, 1):
+        a, m, z, kr, _ = d['qw'][i]
+        ansA.append(m)
+        w = min(150, max(70, 26 + len(m) * 5))
+        R.append(f'<div class="q"><span class="n">{j}</span>{E(a)}<span class="bl" style="min-width:{w}pt"></span>{E(z)}<span class="k">{E(kr)}</span></div>')
+    R.append('<div class="sec"><span>혼자 퀴즈 B</span><i>이 상황엔 어떤 표현이 맞을까요</i></div>')
+    ansB, op = [], [1, 2, 0] if dn % 2 else [2, 0, 1]
+    for j, (a, t) in enumerate(d['qs'], 4):
+        ansB.append('ⓐⓑⓒ'[op.index(a)])
+        ops = ''.join(f'<span>{"ⓐⓑⓒ"[n]} {E(words[i]["en"])}</span>' for n, i in enumerate(op))
+        R.append(f'<div class="q b"><span class="n">{j}</span>{E(t)}<div class="ops">{ops}</div></div>')
+    R.append('<div class="sec"><span>내 문장 만들기</span><i>내 업무의 사람·숫자·날짜를 넣어야 내 말이 돼요</i></div>')
+    for x, qw in zip(words, d['qw']):
+        R.append(f'<div class="my"><div class="p">{E(qw[4])}</div><div class="h">{E(x["en"])}</div><div class="ln"></div><div class="ln"></div></div>')
+    R.append('<div class="chk"><span><i></i>소리 내서 3번 읽었어요</span><span><i></i>외웠어요</span><span><i></i>실제로 써먹었어요</span></div>')
+    R.append(f'</div><div class="fo">{pno + 1}</div></div>')
+    return ''.join(L) + ''.join(R), (ansA, ansB)
+
+
+def build_theme(cohorts):
+    days = load_theme(cohorts)
+    nw = sum(len(d['words']) for d in days)
+    body, toc, idx, ans = [], [], [], []
+    pno, dn, cur = 4, 0, 0
+    for d in days:
+        p = d['part']
+        color, mark = PAL[p - 1]
+        name, sub = PARTS[p - 1]
+        if p != cur:
+            cur = p
+            ds = [x for x in days if x['part'] == p]
+            toc.append((p, name, sub, dn + 1, dn + len(ds), pno))
+            body.append(f'<div class="pg part" style="--c:{color}"><div class="b">PART {p:02d}</div><h2>{E(name)}</h2><div class="wk">{E(sub)}</div>'
+                        f'<div class="wk" style="position:absolute;bottom:44pt;margin:0;font-size:8.4pt">DAY {dn + 1:03d} - {dn + len(ds):03d} · 표현 {len(ds) * 3}개</div></div>')
+            li = ''.join(f'<div><b>{dn + 1 + i:03d}</b><span>{E(x["title"])}<small>{E(" · ".join(w["en"] for w in x["words"]))}</small></span><i>{pno + 2 + i * 2}</i></div>' for i, x in enumerate(ds))
+            body.append(f'<div class="pg r" style="--c:{color};--m:{mark}"><div class="in" style="--s:1"><div class="run"><span>PART {p:02d}</span><span>{E(name)}</span></div><div class="pl{" tight" if len(ds) > 19 else ""}">{li}</div></div><div class="fo">{pno + 1}</div></div>')
+            pno += 2
+        dn += 1
+        h, a = theme_day(d, dn, color, mark, f'PART {p} · {name}', pno)
+        body.append(h)
+        ans.append((dn, a))
+        idx += [(w['en'], pno) for w in d['words']]
+        pno += 2
+    # 여러 번 나온 표현
+    top = sorted([(w['_n'], w['en'], w['def'], pg) for (d, pg) in zip(days, [None] * len(days)) for w in d['words'] if w['_n'] >= 3], key=lambda t: (-t[0], t[1].lower()))
+    pmap = dict(idx)
+    tr = ''.join(f'<div><b>{n}번</b><span>{E(en)}<small>{E(df)}</small></span><i>{pmap[en]}</i></div>' for n, en, df, _ in top)
+    tail = [f'<div class="pg"><div class="in" style="--s:1"><div class="run"><span>START HERE</span><span>먼저 챙길 표현</span></div><h3 class="t">유비챌에서<br>세 번 이상 나온 표현</h3><div class="pl" style="margin-top:12pt">{tr}</div></div><div class="fo">{pno}</div></div>']
+    toc.append((None, '먼저 챙길 표현', '세 번 이상 나온 표현 모음', 0, 0, pno)); pno += 1
+    toc.append((None, '정답', '혼자 퀴즈 A · B', 0, 0, pno))
+    per = 34
+    for s in range(0, len(ans), per):
+        li = ''.join(f'<div><b>{n:03d}</b><span>1 {E(a[0])} · 2 {E(a[1])} · 3 {E(a[2])} · 4 {b[0]} · 5 {b[1]}</span></div>' for n, (a, b) in ans[s:s + per])
+        tail.append(f'<div class="pg{" r" if pno % 2 else ""}"><div class="in" style="--s:1"><div class="run"><span>ANSWERS</span><span>혼자 퀴즈 정답</span></div><div class="an">{li}</div></div><div class="fo">{pno}</div></div>')
+        pno += 1
+    toc.append((None, 'A to Z 찾아보기', '표현 색인', 0, 0, pno))
+    tail.append(index_pages(idx, pno))
+    ts = ''.join((f'<div><span>PART {p}  {E(a)}<small>{E(b)}</small></span><span>P.{pg}</span></div>' if p else f'<div><span>{E(a)}<small>{E(b)}</small></span><span>P.{pg}</span></div>') for p, a, b, d1, d2, pg in toc)
+    tochtml = f'<div class="pg r"><div class="in" style="--s:1"><div class="run"><span>CONTENTS</span><span>목차</span></div><h3 class="t">지금 필요한 상황부터<br>펼쳐도 괜찮아요</h3><div class="toc" style="margin-top:16pt">{ts}</div></div><div class="fo">3</div></div>'
+    fr = front('외국계 회사에서<br>바로 꺼내 쓰는<br><em>비즈니스 영어<br>표현집</em>', f'말 트기부터 연봉 이야기까지,<br>회사에서 진짜 쓰는 표현 {nw}개를 상황별로 모았어요.', 'BY YOUBUDDY', nw, len(days))
+    fr = fr.replace('정답은 왼쪽 장에 그대로 있어요.', '정답은 책 맨 뒤에 모아뒀어요.').replace('"N번 나온 표현" 표시는 유비챌에서 여러 번 뽑힌 표현이에요.', '"유비챌에서 N번" 표시는 유버디 비즈니스 영어 챌린지에서 여러 번 뽑힌 표현이라는 뜻이에요.').replace('그만큼 자주 쓰인다는 뜻이니 먼저 챙기세요.', '먼저 챙기고 싶다면 이 표시부터 보세요.').replace('<div class="pg r"><div class="in"><div class="run"><span>HOW', '<div class="pg"><div class="in"><div class="run"><span>HOW')
+    return fr + tochtml + ''.join(body) + ''.join(tail), nw, days
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else 'archive'
     cohorts = load()
@@ -318,7 +483,9 @@ def main():
         inner = build_archive(cohorts, rep)
         out = os.path.join(HERE, 'out_archive.html')
     else:
-        raise SystemExit('theme 판은 data/theme_map.json 이 준비된 뒤 만듭니다')
+        inner, nw, _ = build_theme(cohorts)
+        out = os.path.join(HERE, 'out_theme.html')
+        print('theme words', nw)
     doc = f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>{css()}</style></head><body>{inner}{FIT_JS}</body></html>'
     assert '\u2014' not in doc and '\u2013' not in doc
     open(out, 'w', encoding='utf-8').write(doc)

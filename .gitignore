@@ -46,3 +46,9 @@ _archive/**/*_비공개.csv
 _archive/**/수료식/html/
 _archive/**/수료식/jpg/
 _archive/**/수료식/*_대본.md
+
+# 판매용 표현집 원고 (공개 저장소에 올리지 않음)
+_archive/교재/data/
+_archive/교재/out_*.html
+_archive/교재/*.zip
+__pycache__/
