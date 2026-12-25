@@ -9,14 +9,14 @@
 <meta http-equiv="Expires" content="0" />
 <title>YouBuddy · 비즈니스 영어 챌린지 12기 학습</title>
 <!-- 파비콘: 로즈레드 배경 + 흰색 소문자 y (인라인 SVG, 하위 라우트 전체 적용) -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%231A9A96'/%3E%3Ctext%20x='16'%20y='23'%20font-family='Arial,Helvetica,sans-serif'%20font-size='22'%20font-weight='700'%20fill='%23ffffff'%20text-anchor='middle'%3Ey%3C/text%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%233B6FE0'/%3E%3Ctext%20x='16'%20y='23'%20font-family='Arial,Helvetica,sans-serif'%20font-size='22'%20font-weight='700'%20fill='%23ffffff'%20text-anchor='middle'%3Ey%3C/text%3E%3C/svg%3E" />
 <!-- PWA 설정 -->
 <link rel="manifest" href="/12th/manifest.json" />
-<meta name="theme-color" content="#1A9A96" />
+<meta name="theme-color" content="#3B6FE0" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="YouBuddy" />
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20192%20192'%3E%3Crect%20width='192'%20height='192'%20rx='40'%20fill='%231A9A96'/%3E%3Ctext%20x='96'%20y='140'%20font-family='Arial,Helvetica,sans-serif'%20font-size='130'%20font-weight='700'%20fill='%23ffffff'%20text-anchor='middle'%3Ey%3C/text%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20192%20192'%3E%3Crect%20width='192'%20height='192'%20rx='40'%20fill='%233B6FE0'/%3E%3Ctext%20x='96'%20y='140'%20font-family='Arial,Helvetica,sans-serif'%20font-size='130'%20font-weight='700'%20fill='%23ffffff'%20text-anchor='middle'%3Ey%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -38,10 +38,10 @@
      (콜아웃 박스가 배경·테두리 없이 글자만 뜨던 원인) 2026-08-08 */
   --paper2: #F5F2EC;
   --line2: #E0D9CD;
-  --orange: #1A9A96;
-  --orange-dark: #126E6B;
-  --orange-soft: #BDE8E4;
-  --orange-ghost: #EAF7F5;
+  --orange: #3B6FE0;
+  --orange-dark: #2749A6;
+  --orange-soft: #D5E1FA;
+  --orange-ghost: #EEF3FE;
   --green: #6B8E4E;
   --green-soft: #DFEAD0;
   --lilac: #A98BB8;
@@ -139,7 +139,7 @@ input, textarea, select { font-family: inherit; }
 .card-ink .t-body, .card-ink .t-small { color: rgba(251,247,240,0.7); }
 .card-lilac { background: linear-gradient(155deg, #C2A9D1 0%, #A98BB8 100%); color: #fff; border: none; }
 .card-lilac .t-body, .card-lilac .t-small { color: rgba(255,255,255,0.82); }
-.card-orange { background: linear-gradient(155deg, #F08B56, #1A9A96 55%, #D45F23); color: #fff; border: none; }
+.card-orange { background: linear-gradient(155deg, #F08B56, #3B6FE0 55%, #D45F23); color: #fff; border: none; }
 
 /* buttons */
 .btn {
@@ -712,7 +712,7 @@ input, textarea, select { font-family: inherit; }
 .cb-cell { width: 24px; height: 24px; border-radius: 4px; background: var(--paper); border: 1px solid rgba(231,221,200,0.7); }
 .cb-cell.on { background: #E4CFB4; border-color: #D2B48C; } /* 앱 인증만 = 연한 갈색 */
 .cb-cell.on.late { background: #C9B79C; border-color: #B39F82; } /* 지각 = 회갈색 */
-.cb-cell.on.rec { background: #126E6B; border-color: #58391D; } /* 녹음까지 = 진한 갈색, 완전한 인증 */
+.cb-cell.on.rec { background: #2749A6; border-color: #58391D; } /* 녹음까지 = 진한 갈색, 완전한 인증 */
 /* 지각이면 녹음을 했든 안 했든 갈색. 예전엔 녹음 완료를 파랑으로 덮어써서
    지각인데도 정시처럼 보였다 (12기 Day 1 에 26명 전원 지각인 걸 못 알아챈 원인).
    녹음 체크 여부는 색이 아니라 '📋 인증 상태 복사' 팝업에서 확인한다. (2026-08-11) */
@@ -1296,7 +1296,7 @@ if (location.search.indexOf('debug') >= 0) {
 const APP_BUILD = '2027-01-11';
 const KAKAO_ROOMS = {
   basic: 'https://open.kakao.com/o/pRWNY00i',    // 12기 오픈채팅방 (2026-10-17 버디)
-  premium: 'https://open.kakao.com/o/pRWNY00i',  // 12기는 프리미엄 미운영 → 같은 방
+  premium: 'https://open.kakao.com/o/pRWNY00i',  // 12기 프리미엄 방 따로 만들면 여기만 교체 (지금은 같은 방)
 };
 function kakaoRoomUrl() {
   const tier = (state && state.tier === 'premium') ? 'premium' : 'basic';
@@ -1462,8 +1462,8 @@ const CHALLENGE = {
   ],
   // Premium-only add-ons
   premium: {
-    // ⚠️ 12기는 프리미엄 미운영. 아래 weekly_meetings 는 8기 구조를 남겨둔 것뿐이고,
-    //    미팅·녹화본·Q&A·예습 팝업은 전부 PREMIUM_MEETINGS_ACTIVE 로 꺼져 있다. (2026-09-17)
+    // 12기 프리미엄 운영: 목 21:00 (1/14 · 1/21 · 1/28 · 2/4). 날짜만 12기로 맞췄고,
+    // ⚠️ TODO 미팅 제목·시나리오·발표 주제는 8기 것 그대로다. 버디 확정 후 12기 내용으로 교체.
     presenter_slots_per_week: 4,  // 주마다 발표자 선착순 4명
     presenter_talk_minutes: 7,
     presenter_feedback_minutes: 3,
@@ -1472,8 +1472,8 @@ const CHALLENGE = {
     weekly_meetings: [
       {
         n: 1,
-        date: '2026-08-13',
-        signupCloseDate: '2026-08-12',
+        date: '2027-01-14',
+        signupCloseDate: '2027-01-13',
         noPresenter: true, // Week 1 은 OT/골세팅 + 어휘 트레이닝, 발표자 선착순 없음
         title: 'Week 1 · Orientation & Goal Setting',
         desc: '오티 · 골 세팅 + Day 1~4 어휘 트레이닝 (발표 없음)',
@@ -1530,8 +1530,8 @@ const CHALLENGE = {
       },
       {
         n: 2,
-        date: '2026-08-20',
-        signupCloseDate: '2026-08-19',
+        date: '2027-01-21',
+        signupCloseDate: '2027-01-20',
         title: 'Week 2, Crisis Response',
         desc: '위기 대응 롤플레잉 + PT 발표 + Day 1~9 단어 복습',
         status: 'upcoming',
@@ -1557,8 +1557,8 @@ const CHALLENGE = {
       },
       {
         n: 3,
-        date: '2026-08-27',
-        signupCloseDate: '2026-08-26',
+        date: '2027-01-28',
+        signupCloseDate: '2027-01-27',
         title: 'Week 3, 스몰톡 × 내 문장 발표',
         desc: '스몰톡은 즉흥이 아니라 재고. 내 답변 재고 만들기 + 어휘 퀴즈',
         status: 'upcoming',
@@ -1579,8 +1579,8 @@ const CHALLENGE = {
       },
       {
         n: 4,
-        date: '2026-09-03',
-        signupCloseDate: '2026-09-02',
+        date: '2027-02-04',
+        signupCloseDate: '2027-02-03',
         title: 'Week 4, Full vocab recap',
         desc: '20일 전체 단어를 한 롤플레이에 녹여내기, bingo 식 체크',
         status: 'upcoming',
@@ -1612,12 +1612,12 @@ const CHALLENGE = {
   }
 };
 
-// 12기: 프리미엄 미팅 관련 팝업·알림 전부 OFF. 12기에 프리미엄 재개하면 true 로. (2026-09-17)
+// 프리미엄 미팅 관련 팝업·알림 스위치. 프리미엄 없는 기수는 false. 12기는 운영 (2026-12-26 버디)
 // 12기 단어집 구글 드라이브 폴더. 버디가 PDF 올리면 여기 한 곳만 바꾼다. (졸업 팝업·선물 팝업·설정이 전부 이 값을 본다)
 // 후기 받는 곳. 버튼 3곳(PDF 직전 부탁 · 완주 축하 · 졸업 선물)이 전부 이 주소를 쓴다.
 const REVIEW_URL = 'https://docurise.io/youbuddy/d/ubchal-11-review';  // 다큐라이즈 후기 + 달력 신청 폼 (2026-12-10 버디: 래피드 안 씀)
 const COHORT_DRIVE_URL = '';  // TODO 단어집 드라이브  // 12기 단어집 폴더 (2026-11-13 버디가 미리 만듦, PDF는 수료 전에 올리기)
-const PREMIUM_MEETINGS_ACTIVE = false;
+const PREMIUM_MEETINGS_ACTIVE = true;  // 12기 프리미엄 운영 (목 21:00)
 // 8기 모닝밋업(8/18~) 이벤트. 12기엔 없음.
 const MORNING_MEETUP_ACTIVE = false;
 
@@ -3174,23 +3174,24 @@ function buildAiFeedbackHtml(fb, fallbackWhy) {
 
   // 프리미엄: 왜 고쳤는지 심화 설명. 베이직: 그런 게 있다는 안내 한 줄.
   // 팝업으로 광고하지 않는다. 첨삭을 막 본 그 자리에서만, 한 번만. (2026-08-12)
-  // 12기 한정: 프리미엄 첨삭(심화 설명 · 상황별 버전 · 한 줄 규칙)을 전 멤버에게. 딱지는 PREMIUM 그대로.
+  // 12기: 심화 첨삭(심화 설명 · 상황별 버전 · 한 줄 규칙)은 프리미엄만. 베이직은 안내 한 줄. (2026-12-26 버디)
+  const isPrem = (typeof seesPremiumNow === 'function') ? seesPremiumNow() : (typeof state !== 'undefined' && state.tier === 'premium');
   const deepTxt = String((fb && fb.deep) || '').trim();
   const vr = (fb && fb.variants) || {};
   const ruleTxt = String((fb && fb.rule) || '').trim();
   const __pf = (typeof __aiProfile === 'function') ? __aiProfile() : {};
   const PB = '<span style="font-size:10px;font-weight:800;color:#7B5E8C;letter-spacing:0.06em;">👑 PREMIUM</span>';
   let tail = '';
-  if (__pf.role && (deepTxt || vr.email || vr.meeting)) {
+  if (isPrem && __pf.role && (deepTxt || vr.email || vr.meeting)) {
     tail += `<div style="margin-top:10px;font-size:11px;color:var(--muted);">🎯 ${escapeHtml(__pf.role)}${__pf.goal ? ' · ' + escapeHtml(__pf.goal) : ''} 상황에 맞춰 봤어요</div>`;
   }
-  if (deepTxt) {
+  if (isPrem && deepTxt) {
     tail += `<div style="margin-top:9px;padding:12px 14px;border-radius:12px;background:#F4F0FA;border:1px solid rgba(123,94,140,0.28);">
         <div style="display:flex;align-items:center;gap:6px;">${PB}<span style="font-size:11px;font-weight:800;color:#7B5E8C;">왜 이렇게 고쳤을까요</span></div>
         <div class="t-small" style="margin-top:7px;color:var(--ink-soft);line-height:1.75;">${escapeHtml(deepTxt)}</div>
       </div>`;
   }
-  if ((vr.email || '').trim() || (vr.meeting || '').trim()) {
+  if (isPrem && ((vr.email || '').trim() || (vr.meeting || '').trim())) {
     const cell = (icon, label, txt) => txt ? `<div style="min-width:0;padding:10px 12px;border-radius:12px;background:#FBFAFF;border:1px solid rgba(123,94,140,0.22);">
         <div style="font-size:11px;font-weight:800;color:#7B5E8C;">${icon} ${label}</div>
         <div style="margin-top:5px;font-size:14px;line-height:1.6;color:var(--ink);">${escapeHtml(txt)}</div></div>` : '';
@@ -3199,7 +3200,7 @@ function buildAiFeedbackHtml(fb, fallbackWhy) {
         <div style="display:flex;flex-direction:column;gap:8px;">${cell('✉️', '메일이면', vr.email)}${cell('🗣️', '회의면', vr.meeting)}</div>
       </div>`;
   }
-  if (ruleTxt) {
+  if (isPrem && ruleTxt) {
     tail += `<div style="margin-top:9px;padding:10px 13px;border-radius:12px;background:#FFF7EC;border:1px solid rgba(240,172,61,0.45);display:flex;gap:8px;align-items:flex-start;">
         <span style="flex-shrink:0;">💡</span>
         <div style="font-size:12.5px;line-height:1.6;color:var(--ink);"><span style="font-weight:800;color:#A07A2A;">한 줄 규칙</span> ${PB}<br>${escapeHtml(ruleTxt)}</div>
@@ -3213,6 +3214,10 @@ function buildAiFeedbackHtml(fb, fallbackWhy) {
         <summary style="list-style:none;cursor:pointer;padding:11px 14px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#7B5E8C;white-space:nowrap;">${PB}<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(parts)}">심화 첨삭 더 보기</span><span data-fold-open style="flex-shrink:0;font-size:12px;">펼치기 ▾</span><span data-fold-close style="flex-shrink:0;font-size:12px;">접기 ▴</span></summary>
         <div style="padding:0 12px 12px;">${tail}</div>
       </details>`;
+  } else if (!isPrem && rows.length) {
+    tail = `<div style="margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted);line-height:1.6;">
+        프리미엄은 <b style="color:#7B5E8C;">왜 이렇게 고쳤는지</b>까지 설명해드려요.
+      </div>`;
   }
   const reusedBlock = ((fb && fb.__beta) ? `<div style="margin-top:10px;font-size:10.5px;font-weight:800;color:#7A4DB8;">🧪 베타 첨삭 · ${escapeHtml(String(fb.__beta))}</div>` : '') + __reusedBlockHtml(fb);
   if (fb && fb.__noRows) return `${reusedBlock}${naturalBlock}${tail}`;
@@ -3301,7 +3306,7 @@ async function requestSentenceCorrection(word, sentence, koreanContext) {
     text: sentence,
     korean: (koreanContext || '').trim() || undefined,
     // 프리미엄은 '왜 고쳤는지' 심화 설명(deep)까지 받는다. (2026-08-12)
-    tier: 'premium', // 12기 한정: 전 멤버 프리미엄 첨삭 (deep · 상황별 버전 · 한 줄 규칙)
+    tier: (state.tier === 'premium') ? 'premium' : 'basic', // 심화 첨삭(왜 고쳤는지 · 상황별 버전 · 한 줄 규칙)은 프리미엄만
     temperature: 0,
   };
 
@@ -3519,7 +3524,7 @@ async function requestStoryCorrection(words, text, koreanContext) {
     })),
     text,
     korean: (koreanContext || '').trim() || undefined,
-    tier: 'premium', // 12기 한정: 전 멤버 프리미엄 첨삭 (deep · 상황별 버전 · 한 줄 규칙)
+    tier: (state.tier === 'premium') ? 'premium' : 'basic', // 심화 첨삭(왜 고쳤는지 · 상황별 버전 · 한 줄 규칙)은 프리미엄만
   };
 
   // 히스토리 기반 단계적 코칭
@@ -3674,7 +3679,7 @@ function basicAiUsedCount(dayN) {
 // 프로모션: 이번 주 금요일(Day 5, 2026-06-12)까지 베이직도 AI 문장 리뷰 무제한.
 // 본인 시차 기준 Day 5 예정일이 지나면 자동 종료(=다시 1회 제한). Day 6(월)부터 원복.
 function basicUnlimitedPromoActive() {
-  return true; // 12기 한정: 베이직도 AI 첨삭 무제한 (프리미엄 기능 해제)
+  return false; // 12기: 베이직은 문장당 1회, 무제한은 프리미엄만 (2026-12-26 버디)
 }
 function canUseAiForSentence(dayN, sentenceKey) {
   if (state.tier === 'premium') return true;
@@ -4092,13 +4097,13 @@ const GUIDED_TOUR_STEPS = [
   { page: 'day', opts: { day: 1, week: 1 }, target: '[data-tour="day-vocab-first"]',      title: '② 따라 읽기', body: '이렇게 표현이 한 장씩 카드로 나와요. 🔊 버튼으로 발음을 듣고 한 번씩 소리 내어 따라 읽어요. 입으로 굴려봐야 실전에서 나와요.' },
   { page: 'day', opts: { day: 1, week: 1 }, target: '[data-tour="day-read-check"]', title: '③ 3번 읽기 체크 (필수)', body: '3번 소리 내어 읽었으면 이 버튼을 꼭 눌러주세요. 인증의 첫 단계예요.' },
   { page: 'day', opts: { day: 1, week: 1 }, target: '[data-tour="day-compose-block"]', title: '④ 영작', body: '내가 실제로 쓸 수 있는 말을 한국어로 먼저 작성하고, 그 다음 오늘 배운 표현으로 영어로 써보세요.' },
-  { page: 'day', opts: { day: 1, week: 1 }, previewSubmit: true, target: '[data-tour="day-ai-btn"]', title: '⑤ AI 첨삭', bodyHtml: '문장을 제출하면 이 <b>AI 첨삭</b> 버튼이 생겨요. 누르면 어색한 부분을 자연스럽게 고쳐줘요.<div style="margin-top:11px;display:flex;gap:8px;"><div style="flex:1;padding:10px 11px;border-radius:11px;background:#F5F2EC;border:1px solid #E0D9CD;"><div style="font-size:11px;font-weight:800;color:#94897A;">베이직</div><div style="margin-top:3px;font-size:13px;font-weight:800;color:#2A2620;">문장당 1회</div></div><div style="flex:1;padding:10px 11px;border-radius:11px;background:#F4F0FA;border:1.5px solid #B79AD0;"><div style="font-size:11px;font-weight:800;color:#7B5E8C;">👑 프리미엄</div><div style="margin-top:3px;font-size:13px;font-weight:800;color:#7B5E8C;">무제한</div></div></div><div style="margin-top:8px;font-size:12.5px;line-height:1.6;color:#5C5449;">프리미엄은 <b style="color:#2A2620;">고칠 때까지 몇 번이고</b> 받을 수 있어요. 한 문장을 여러 번 다듬어보는 게 실력이 제일 빨리 늘거든요.</div><div style="margin-top:10px;padding:10px 12px;border-radius:11px;background:#EAF7F5;border:1.5px solid #1A9A96;font-size:13px;font-weight:800;color:#126E6B;line-height:1.5;">🎁 이번 기수 한정: 베이직도 AI 첨삭 무제한이 적용돼요!</div>', body: '문장을 제출하면 AI 첨삭 버튼이 생겨요. 어색한 부분을 자연스럽게 고쳐줘요. 이번 기수는 베이직도 무제한으로 받을 수 있어요.' },
+  { page: 'day', opts: { day: 1, week: 1 }, previewSubmit: true, target: '[data-tour="day-ai-btn"]', title: '⑤ AI 첨삭', bodyHtml: '문장을 제출하면 이 <b>AI 첨삭</b> 버튼이 생겨요. 누르면 어색한 부분을 자연스럽게 고쳐줘요.<div style="margin-top:11px;display:flex;gap:8px;"><div style="flex:1;padding:10px 11px;border-radius:11px;background:#F5F2EC;border:1px solid #E0D9CD;"><div style="font-size:11px;font-weight:800;color:#94897A;">베이직</div><div style="margin-top:3px;font-size:13px;font-weight:800;color:#2A2620;">문장당 1회</div></div><div style="flex:1;padding:10px 11px;border-radius:11px;background:#F4F0FA;border:1.5px solid #B79AD0;"><div style="font-size:11px;font-weight:800;color:#7B5E8C;">👑 프리미엄</div><div style="margin-top:3px;font-size:13px;font-weight:800;color:#7B5E8C;">무제한</div></div></div><div style="margin-top:8px;font-size:12.5px;line-height:1.6;color:#5C5449;">프리미엄은 <b style="color:#2A2620;">고칠 때까지 몇 번이고</b> 받을 수 있어요. 한 문장을 여러 번 다듬어보는 게 실력이 제일 빨리 늘거든요.</div><div style="margin-top:10px;padding:10px 12px;border-radius:11px;background:#EEF3FE;border:1.5px solid #3B6FE0;font-size:13px;font-weight:800;color:#2749A6;line-height:1.5;">🎁 이번 기수 한정: 베이직도 AI 첨삭 무제한이 적용돼요!</div>', body: '문장을 제출하면 AI 첨삭 버튼이 생겨요. 어색한 부분을 자연스럽게 고쳐줘요. 이번 기수는 베이직도 무제한으로 받을 수 있어요.' },
   { page: 'community', target: '[data-tour="tab-community"]', title: '커뮤니티', body: '내가 제출한 문장과 동료들의 문장을 여기서 함께 봐요. 다른 사람은 어떻게 썼는지 구경하며 표현을 늘려요.' },
   { page: 'home',      target: '[data-tour="streak-board"]',  targetUnion: ['.cb-name.cb-row-me', '.cb-cell.cb-cell-me'], title: '인증 완료', body: '단어 시험까지 풀면 그날 인증 완료! 홈 보드의 내 칸에 바로 표시돼요.' },
-  { page: 'day', opts: { day: 1, week: 1 }, previewVerify: true, target: '[data-tour="day-video"]', title: '마지막 한 걸음, 녹음 인증', media: KAKAO_ILLUST, bodyHtml: '앱에서 인증을 마치면 이 자리에 <b>녹음 카드</b>가 열려요. 오늘 쓴 문장 3개를 <b>앱에서 바로 녹음</b>해 제출하면, 내 문장 3개가 정리된 문구가 나와요.<br><br>👉 <b>[📋 복사하고 단톡방 열기]</b>를 눌러 그 문구를 <b>단톡방에 붙여넣어야 마지막 인증</b>이 돼요!<br><br>보드 색으로 구분돼요: 앱 인증만 하면 <b style="color:#C9A57A;">연한 색</b>, 녹음까지 마치면 <b style="color:#126E6B;">진한 색</b>. <b>진한 색이 완전한 인증</b>이에요. 입으로 나와야 내 표현이 되니까요 💪 (지금은 미리보기로 보여드려요)', body: '앱 인증을 마치면 녹음 카드가 열려요. 문장 3개를 앱에서 녹음해 제출하고, 나오는 문구를 복사해서 단톡방에 올리면 마지막 인증 완료예요. 앱 인증만 하면 연한 색, 녹음까지 하면 진한 색으로 보드에 표시돼요.' },
+  { page: 'day', opts: { day: 1, week: 1 }, previewVerify: true, target: '[data-tour="day-video"]', title: '마지막 한 걸음, 녹음 인증', media: KAKAO_ILLUST, bodyHtml: '앱에서 인증을 마치면 이 자리에 <b>녹음 카드</b>가 열려요. 오늘 쓴 문장 3개를 <b>앱에서 바로 녹음</b>해 제출하면, 내 문장 3개가 정리된 문구가 나와요.<br><br>👉 <b>[📋 복사하고 단톡방 열기]</b>를 눌러 그 문구를 <b>단톡방에 붙여넣어야 마지막 인증</b>이 돼요!<br><br>보드 색으로 구분돼요: 앱 인증만 하면 <b style="color:#C9A57A;">연한 색</b>, 녹음까지 마치면 <b style="color:#2749A6;">진한 색</b>. <b>진한 색이 완전한 인증</b>이에요. 입으로 나와야 내 표현이 되니까요 💪 (지금은 미리보기로 보여드려요)', body: '앱 인증을 마치면 녹음 카드가 열려요. 문장 3개를 앱에서 녹음해 제출하고, 나오는 문구를 복사해서 단톡방에 올리면 마지막 인증 완료예요. 앱 인증만 하면 연한 색, 녹음까지 하면 진한 색으로 보드에 표시돼요.' },
   { page: 'weeks',     previewQuiz: true, target: '[data-tour="week-quiz"]', title: '주간 미션 / 파이널', body: '한 주(5일)를 다 채우면 이 주간 미션 퀴즈가 열려요. 통과하면 선물이 있어요 🎁. 마지막엔 종합 파이널 퀴즈가 있고, 20일 중 18일 이상 인증하면 단어집 PDF가 열려요. (지금은 미리보기)' },
   { page: 'profile',   target: '[data-tour="profile-replay"]', title: '여기서 다시 볼 수 있어요', body: '이 안내가 헷갈리면 언제든 "나" 탭의 이 버튼을 눌러 처음부터 다시 볼 수 있어요. 부담 없이 활용해주세요!' },
-  { page: 'home',      target: '[data-tour="home-hero"]',     title: '준비 끝!', bodyHtml: '이제 오늘의 학습을 열어볼까요? 매일 20분이면 충분해요 🧡<br><br>💡 미리 하나만 말씀드리면, <b style="color:#1A9A96;">둘째~셋째 주가 가장 고비</b>예요. 그때 하루 빠져도 정상이니, 포기하지 말고 가볍게 복귀하면 돼요. 월요일마다 응원 들고 올게요!<br><br>📌 <b>방금 본 "나" 탭 &gt; 앱 사용법 다시 보기 버튼으로 언제든 이 안내를 다시 볼 수 있어요.</b>', body: '이제 오늘의 학습을 열어볼까요? 매일 20분이면 충분해요 🧡 미리 하나만: 둘째~셋째 주가 가장 고비예요. 하루 빠져도 포기하지 말고 가볍게 복귀하면 돼요. "나" 탭 > 앱 사용법 다시 보기로 언제든 이 안내를 다시 볼 수 있어요.', last: true },
+  { page: 'home',      target: '[data-tour="home-hero"]',     title: '준비 끝!', bodyHtml: '이제 오늘의 학습을 열어볼까요? 매일 20분이면 충분해요 🧡<br><br>💡 미리 하나만 말씀드리면, <b style="color:#3B6FE0;">둘째~셋째 주가 가장 고비</b>예요. 그때 하루 빠져도 정상이니, 포기하지 말고 가볍게 복귀하면 돼요. 월요일마다 응원 들고 올게요!<br><br>📌 <b>방금 본 "나" 탭 &gt; 앱 사용법 다시 보기 버튼으로 언제든 이 안내를 다시 볼 수 있어요.</b>', body: '이제 오늘의 학습을 열어볼까요? 매일 20분이면 충분해요 🧡 미리 하나만: 둘째~셋째 주가 가장 고비예요. 하루 빠져도 포기하지 말고 가볍게 복귀하면 돼요. "나" 탭 > 앱 사용법 다시 보기로 언제든 이 안내를 다시 볼 수 있어요.', last: true },
 ];
 // tier 별 노출 스텝. 베이직은 premiumOnly 스텝(프리미엄 주간 미팅)을 건너뜀.
 // 운영자/스태프·프리미엄은 전체 노출. guidedTourStep 은 이 필터된 배열의 인덱스로 동작.
@@ -8689,8 +8694,8 @@ function renderOperatorQuickToggle() {
     box.innerHTML =
       '<div style="display:flex;gap:3px;align-items:center;">'
       + '<span style="font-size:9px;font-weight:800;color:var(--muted);margin-right:1px;">뷰</span>'
-      + chip('운영자', !asMember, 'view-op', '#126E6B')
-      + chip('멤버', asMember, 'view-member', '#126E6B')
+      + chip('운영자', !asMember, 'view-op', '#2749A6')
+      + chip('멤버', asMember, 'view-member', '#2749A6')
       + '</div>'
       + '<div style="display:flex;gap:3px;align-items:center;">'
       + '<span style="font-size:9px;font-weight:800;color:var(--muted);margin-right:1px;">티어</span>'
@@ -8943,7 +8948,7 @@ function render() {
               const badge = el('div', {
                 style: {
                   position: 'absolute', top: '-4px', right: '-4px',
-                  background: '#1A9A96', color: '#fff', fontSize: '10px', fontWeight: '800',
+                  background: '#3B6FE0', color: '#fff', fontSize: '10px', fontWeight: '800',
                   minWidth: '18px', height: '18px', padding: '0 5px',
                   borderRadius: '9px', display: 'flex', alignItems: 'center', justifyContent: 'center',
                   boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
@@ -9452,7 +9457,7 @@ function buildOnboardingTourOverlay() {
       fontSize: '11px', fontWeight: '800', letterSpacing: '0.12em', color: 'var(--muted, #8A7A5C)', textTransform: 'uppercase',
     },
   });
-  counter.innerHTML = `<span style="color:var(--orange, #1A9A96);">${idx + 1}</span> / ${steps.length}`;
+  counter.innerHTML = `<span style="color:var(--orange, #3B6FE0);">${idx + 1}</span> / ${steps.length}`;
   const skipBtn = el('button', {
     onClick: () => completeOnboardingTour(false),
     style: {
@@ -9476,7 +9481,7 @@ function buildOnboardingTourOverlay() {
   const kicker = el('div', {
     style: {
       fontSize: '11px', fontWeight: '800', letterSpacing: '0.16em',
-      color: 'var(--orange-dark, #126E6B)', textTransform: 'uppercase', marginBottom: '8px',
+      color: 'var(--orange-dark, #2749A6)', textTransform: 'uppercase', marginBottom: '8px',
     },
   }, step.kicker);
   card.appendChild(kicker);
@@ -9502,7 +9507,7 @@ function buildOnboardingTourOverlay() {
     dots.appendChild(el('span', {
       style: {
         width: i === idx ? '24px' : '8px', height: '8px', borderRadius: '999px',
-        background: i === idx ? 'var(--orange, #1A9A96)' : 'rgba(154,139,115,0.3)',
+        background: i === idx ? 'var(--orange, #3B6FE0)' : 'rgba(154,139,115,0.3)',
         transition: 'width 0.22s ease, background 0.22s ease',
       },
     }));
@@ -9531,7 +9536,7 @@ function buildOnboardingTourOverlay() {
     },
     style: {
       flex: '1', padding: '14px 22px', borderRadius: '999px',
-      background: 'var(--orange, #1A9A96)', color: '#fff', border: 'none',
+      background: 'var(--orange, #3B6FE0)', color: '#fff', border: 'none',
       fontWeight: '800', fontSize: '14.5px', cursor: 'pointer',
       boxShadow: '0 8px 22px rgba(156,107,63,0.3)',
     },
@@ -10019,7 +10024,7 @@ function getNotifications() {
       list.push({
         id: `recording-m${m.n}`,
         icon: '🎬',
-        color: '#1A9A96',
+        color: '#3B6FE0',
         title: `Week ${m.n} 미팅 다시보기 올라왔어요`,
         body: (m.title || '').replace(/^Week\s*\d+\s*[-\-·]?\s*/i, '') || '미팅 녹화본을 다시 보실 수 있어요',
         createdAt: (m.date || '2026-06-11') + 'T22:00:00',
@@ -10057,7 +10062,7 @@ function getNotifications() {
       list.push({
         id: `week-wrapup-w${wk.n}`,
         icon: isEve ? '🔔' : '🎉',
-        color: '#1A9A96',
+        color: '#3B6FE0',
         title: wk.n === 4
           ? (isEve ? '🏆 내일 파이널 테스트 · 4주 종합' : '🏆 챌린지 마무리 · 파이널 테스트 시간')
           : (isEve ? `🔔 내일 Week ${wk.n} 진짜 외우기 + ${isMiniWeek ? '1분 회고' : '주간 설문'}` : `Week ${wk.n} 끝! 진짜 외우기 + ${isMiniWeek ? '1분 회고' : '주간 설문'} 시간`),
@@ -10390,7 +10395,7 @@ function HelpPage() {
   // 블로그풍 히어로 (2026-08-13 리디자인)
   const hero = el('div', { style: {
     padding: '26px 22px 24px', borderRadius: '22px',
-    background: 'linear-gradient(150deg, #3E2A18 0%, #126E6B 55%, #1A9A96 100%)',
+    background: 'linear-gradient(150deg, #3E2A18 0%, #2749A6 55%, #3B6FE0 100%)',
     position: 'relative', overflow: 'hidden',
   } });
   hero.innerHTML = `
@@ -10433,7 +10438,7 @@ function HelpPage() {
     const h = el('div', { id: 'help-' + id, style: { marginTop: '36px', scrollMarginTop: '76px' } });
     const tileBg = accent
       ? `linear-gradient(150deg,${accent},#A98BB8)`
-      : 'linear-gradient(150deg,#3E2A18,#1A9A96)';
+      : 'linear-gradient(150deg,#3E2A18,#3B6FE0)';
     h.innerHTML = `
       <div style="display:flex;align-items:center;gap:11px;">
         <span style="flex-shrink:0;width:40px;height:40px;border-radius:13px;background:${tileBg};display:grid;place-items:center;font-size:19px;">${ic}</span>
@@ -10523,7 +10528,7 @@ function HelpPage() {
   /* ── 보드 색깔 ── */
   sh('🎨', '보드 색깔 · 색만 알면 한눈에 읽혀요');
   const COLORS = [
-    ['#126E6B', '정시 인증 + 녹음까지', '이게 완전한 인증이에요'],
+    ['#2749A6', '정시 인증 + 녹음까지', '이게 완전한 인증이에요'],
     ['#E4CFB4', '앱 인증만 완료', '녹음 대기 중'],
     ['#C9B79C', '지각', '그날 자정을 넘겨서 인증'],
     ['#EDE7DC', '아직 안 한 날', ''],
@@ -10554,11 +10559,11 @@ function HelpPage() {
     중요한 건 예쁜 문장이 아니라 <b>내가 실제로 쓸 상황</b>으로 만드는 거예요.`);
   card('AI 첨삭', `
     문장을 제출하면 <b>AI 첨삭</b> 버튼이 생겨요. 어색한 부분을 자연스럽게 고쳐줍니다.
-    <div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#EAF7F5;border:1.5px solid var(--orange);">
-      <div style="font-size:11px;font-weight:800;color:var(--orange-dark);letter-spacing:0.06em;">🎁 이번 기수 한정</div>
-      <div style="margin-top:3px;font-size:13.5px;font-weight:800;color:var(--ink);">AI 첨삭 무제한 (전원)</div>
-      <div style="margin-top:4px;font-size:12px;color:var(--ink-soft);line-height:1.55;">고칠 때까지 몇 번이고 받으셔도 돼요. 한 문장을 여러 번 다듬어보는 게 실력이 제일 빨리 늘거든요.</div>
-    </div>`);
+    <div style="margin-top:10px;display:flex;gap:8px;">
+      <div style="flex:1;padding:10px 11px;border-radius:11px;background:#F5F2EC;border:1px solid #E0D9CD;"><div style="font-size:11px;font-weight:800;color:#94897A;">베이직</div><div style="margin-top:3px;font-size:13px;font-weight:800;color:var(--ink);">문장당 1회</div></div>
+      <div style="flex:1;padding:10px 11px;border-radius:11px;background:#F4F0FA;border:1.5px solid #B79AD0;"><div style="font-size:11px;font-weight:800;color:#7B5E8C;">👑 프리미엄</div><div style="margin-top:3px;font-size:13px;font-weight:800;color:var(--ink);">무제한 + 심화 첨삭</div></div>
+    </div>
+    ${isPrem ? `<div style="margin-top:8px;font-size:12px;color:var(--ink-soft);line-height:1.55;">고칠 때까지 몇 번이고 받으셔도 돼요. 왜 고쳤는지, 메일·회의 버전까지 같이 나와요.</div>` : ''}`);
   card('단어 시험', `
     그날까지 배운 표현에서 빈칸 채우기로 나와요. 모르면 <b>힌트 보기</b>나 <b>Skip</b> 하셔도 되고,
     <b>점수로 거르지 않아요.</b><br>
@@ -10870,7 +10875,7 @@ function HelpPage() {
         const rel = el('div', { style: { marginTop: '28px', padding: '13px 16px', borderRadius: '10px', background: 'var(--paper2,#FAF8F3)', border: '1px solid var(--line)' } });
         rel.innerHTML = '<div style="font-size:12px;font-weight:800;color:var(--ink);">📎 관련 문서</div>';
         others.forEach((p) => {
-          const r = el('button', { style: { display: 'block', width: '100%', textAlign: 'left', padding: '5px 0 0', background: 'none', border: 'none', fontFamily: 'inherit', cursor: 'pointer', fontSize: '13px', fontWeight: '700', color: '#1A9A96', textDecoration: 'underline', textUnderlineOffset: '3px' }, onClick: () => { window.__helpPostId = p.title; render(); window.scrollTo(0, 0); } }, p.title);
+          const r = el('button', { style: { display: 'block', width: '100%', textAlign: 'left', padding: '5px 0 0', background: 'none', border: 'none', fontFamily: 'inherit', cursor: 'pointer', fontSize: '13px', fontWeight: '700', color: '#3B6FE0', textDecoration: 'underline', textUnderlineOffset: '3px' }, onClick: () => { window.__helpPostId = p.title; render(); window.scrollTo(0, 0); } }, p.title);
           rel.appendChild(r);
         });
         art.appendChild(rel);
@@ -10879,20 +10884,20 @@ function HelpPage() {
       // COHORT-SLOT(manual): 소개 문구는 버디가 직접 다듬기.
       const author = el('div', { style: { marginTop: '20px', padding: '15px 16px', borderRadius: '14px', background: 'linear-gradient(150deg,#FFF8EA,#FFF3DC)', border: '1px solid rgba(240,172,61,0.45)', display: 'flex', gap: '13px', alignItems: 'flex-start' } });
       author.innerHTML = `
-        <span style="flex-shrink:0;width:46px;height:46px;border-radius:50%;background:linear-gradient(150deg,#3E2A18,#1A9A96);display:grid;place-items:center;font-size:21px;">🧡</span>
+        <span style="flex-shrink:0;width:46px;height:46px;border-radius:50%;background:linear-gradient(150deg,#3E2A18,#3B6FE0);display:grid;place-items:center;font-size:21px;">🧡</span>
         <span style="flex:1;min-width:0;">
           <span style="display:flex;align-items:center;gap:6px;">
             <span style="font-size:13.5px;font-weight:800;color:var(--ink);">유버디</span>
             <span style="padding:2px 7px;border-radius:999px;background:rgba(240,172,61,0.25);color:#A07A2A;font-size:9px;font-weight:800;letter-spacing:0.06em;">글쓴이</span>
           </span>
           <span style="display:block;margin-top:4px;font-size:12px;line-height:1.65;color:var(--ink-soft);">일하는 사람들의 비즈니스 영어 챌린지, 유비챌을 만들고 운영해요.<br>여러분이 회의에서 첫 마디를 뱉는 순간을 제일 좋아합니다 :)</span>
-          <a href="https://pf.kakao.com/_ExdxcGX" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:7px;font-size:11.5px;font-weight:800;color:#1A9A96;text-decoration:underline;text-underline-offset:3px;">궁금한 건 1:1로 물어보기 →</a>
+          <a href="https://pf.kakao.com/_ExdxcGX" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:7px;font-size:11.5px;font-weight:800;color:#3B6FE0;text-decoration:underline;text-underline-offset:3px;">궁금한 건 1:1로 물어보기 →</a>
         </span>`;
       art.appendChild(author);
 
       // 나무위키식 하단 분류 태그
       const catFoot = el('div', { style: { marginTop: '16px', paddingTop: '12px', borderTop: '1px solid var(--line)', fontSize: '11.5px', color: 'var(--muted)' } });
-      catFoot.innerHTML = `분류: <span style="color:#1A9A96;text-decoration:underline;text-underline-offset:3px;cursor:pointer;" data-catlink>앱 사용 설명서</span> · <span style="color:${isQ ? '#7B5E8C' : '#1A9A96'};text-decoration:underline;text-underline-offset:3px;cursor:pointer;" data-catlink2>${escapeHtml(found.cat)}</span>`;
+      catFoot.innerHTML = `분류: <span style="color:#3B6FE0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;" data-catlink>앱 사용 설명서</span> · <span style="color:${isQ ? '#7B5E8C' : '#3B6FE0'};text-decoration:underline;text-underline-offset:3px;cursor:pointer;" data-catlink2>${escapeHtml(found.cat)}</span>`;
       catFoot.querySelector('[data-catlink]').onclick = () => { window.__helpPostId = null; window.__helpCat = '전체'; render(); window.scrollTo(0, 0); };
       catFoot.querySelector('[data-catlink2]').onclick = () => { window.__helpPostId = null; window.__helpCat = found.cat; render(); window.scrollTo(0, 0); };
       art.appendChild(catFoot);
@@ -12727,14 +12732,14 @@ function HomePage() {
         go('verify', { week: Math.max(1, Math.ceil(__td / 5)), day: __td });
       } });
       qBtn.innerHTML = `🔁 오늘 단어시험 다시 보기 ${Icon('arrowRight', 14)}`
-        + ((!__todayDone && __opPrev) ? ' <span style="font-size:10px;font-weight:800;background:#126E6B;color:#fff;padding:1px 7px;border-radius:999px;">운영자 미리보기</span>' : '');
+        + ((!__todayDone && __opPrev) ? ' <span style="font-size:10px;font-weight:800;background:#2749A6;color:#fff;padding:1px 7px;border-radius:999px;">운영자 미리보기</span>' : '');
       hero.appendChild(qBtn);
     }
   } catch (e) {}
 
   if (reviewFeatureUnlocked()) {
     const reviewBtn = el('button', { class: 'btn btn-full', style: { marginTop: '10px', background: 'rgba(251,247,240,0.1)', color: 'var(--cream)', border: '1px solid rgba(251,247,240,0.22)' }, onClick: () => go('my-review') });
-    reviewBtn.innerHTML = `✍️ 내 약점 복습 ${Icon('arrowRight', 14)}` + ((Number(state.currentDay) || 1) < 6 ? ' <span style="font-size:10px;font-weight:800;background:#126E6B;color:#fff;padding:1px 7px;border-radius:999px;">운영자 미리보기</span>' : '');
+    reviewBtn.innerHTML = `✍️ 내 약점 복습 ${Icon('arrowRight', 14)}` + ((Number(state.currentDay) || 1) < 6 ? ' <span style="font-size:10px;font-weight:800;background:#2749A6;color:#fff;padding:1px 7px;border-radius:999px;">운영자 미리보기</span>' : '');
     hero.appendChild(reviewBtn);
   }
 
@@ -12906,11 +12911,11 @@ function HomePage() {
       <div style="flex:1;min-width:0;">
         <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;">
           <div style="font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-0.01em;">${bannerTitle}</div>
-          ${isPreview ? '<span style="font-size:9.5px;font-weight:800;background:#126E6B;color:#fff;padding:2px 8px;border-radius:999px;">미리보기</span>' : ''}
+          ${isPreview ? '<span style="font-size:9.5px;font-weight:800;background:#2749A6;color:#fff;padding:2px 8px;border-radius:999px;">미리보기</span>' : ''}
         </div>
         <div class="t-small" style="margin-top:5px;font-size:12.5px;color:var(--orange-dark);font-weight:700;letter-spacing:-0.01em;display:inline-flex;align-items:center;gap:4px;">${bannerCta}</div>
         ${isFinalWeek ? `<div class="t-small" style="margin-top:6px;font-size:12px;color:var(--ink-soft);font-weight:600;letter-spacing:-0.01em;line-height:1.5;">이거 풀면 4주 단어집 PDF를 받을 수 있어요 🧡</div>` : ''}
-        <div style="margin-top:6px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:${isUrgent ? '#126E6B' : 'rgba(31,77,56,0.10)'};color:${isUrgent ? '#fff' : '#126E6B'};font-size:11px;font-weight:800;letter-spacing:-0.005em;">
+        <div style="margin-top:6px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:${isUrgent ? '#2749A6' : 'rgba(31,77,56,0.10)'};color:${isUrgent ? '#fff' : '#2749A6'};font-size:11px;font-weight:800;letter-spacing:-0.005em;">
           ${isFinalWeek ? '🎓 오늘 밤까지 풀면 내일 수료식에서 호명돼요!' : `⏰ 다음 주 (Day ${deadlineDay})까지만 도전 가능`}
         </div>
       </div>
@@ -13085,10 +13090,10 @@ function HomePage() {
         <div class="serif" style="font-size:18px;line-height:1.15;margin-top:6px;color:var(--ink-soft);">${_cnt('basic')}명 ☕️</div>
         <div class="t-small" style="margin-top:4px;">${_sub('basic')}</div>
       </button>
-      <button class="card card-flat" data-stat-premium-unlock="1" style="padding:14px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit;background:#F4F0FA;border:1px solid rgba(123,94,140,0.3);">
-        <div class="kicker" style="color:#7B5E8C;">👑 이번 기수 한정</div>
-        <div class="serif" style="font-size:16px;line-height:1.2;margin-top:6px;color:#7B5E8C;">프리미엄 기능 해제</div>
-        <div class="t-small" style="margin-top:4px;color:var(--ink-soft);">AI 첨삭 무제한 · 내 문장 테스트</div>
+      <button class="card card-flat" data-stat-tier="premium" style="padding:14px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit;">
+        <div class="kicker">프리미엄</div>
+        <div class="serif" style="font-size:18px;line-height:1.15;margin-top:6px;color:#7B5E8C;">${_cnt('premium')}명 🌿</div>
+        <div class="t-small" style="margin-top:4px;">${_sub('premium')}</div>
       </button>`;
   } else if (isWeekend) {
     stats.innerHTML = `
@@ -13102,10 +13107,10 @@ function HomePage() {
         <div class="serif" style="font-size:18px;line-height:1.15;margin-top:6px;color:var(--ink-soft);">주말 ☕️</div>
         <div class="t-small" style="margin-top:4px;">단어 가볍게 한 번 훑기</div>
       </button>
-      <button class="card card-flat" data-stat-premium-unlock="1" style="padding:14px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit;background:#F4F0FA;border:1px solid rgba(123,94,140,0.3);">
-        <div class="kicker" style="color:#7B5E8C;">👑 이번 기수 한정</div>
-        <div class="serif" style="font-size:16px;line-height:1.2;margin-top:6px;color:#7B5E8C;">프리미엄 기능 해제</div>
-        <div class="t-small" style="margin-top:4px;color:var(--ink-soft);">AI 첨삭 무제한 · 내 문장 테스트</div>
+      <button class="card card-flat" data-stat-tier="premium" style="padding:14px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit;">
+        <div class="kicker">프리미엄</div>
+        <div class="serif" style="font-size:18px;line-height:1.15;margin-top:6px;color:var(--ink-soft);">주말 🌿</div>
+        <div class="t-small" style="margin-top:4px;">미팅 표현 떠올려보기</div>
       </button>`;
   } else {
     stats.innerHTML = `
@@ -13119,14 +13124,13 @@ function HomePage() {
         <div class="serif" style="font-size:30px;line-height:1;margin-top:4px;">${basicRate}%</div>
         <div class="t-small" style="margin-top:2px;">${basicVerified}/${basicList.length} 인증</div>
       </button>
-      <button class="card card-flat" data-stat-premium-unlock="1" style="padding:14px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit;background:#F4F0FA;border:1px solid rgba(123,94,140,0.3);">
-        <div class="kicker" style="color:#7B5E8C;">👑 이번 기수 한정</div>
-        <div class="serif" style="font-size:16px;line-height:1.2;margin-top:6px;color:#7B5E8C;">프리미엄 기능 해제</div>
-        <div class="t-small" style="margin-top:4px;color:var(--ink-soft);">AI 첨삭 무제한 · 내 문장 테스트</div>
+      <button class="card card-flat" data-stat-tier="premium" style="padding:14px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit;">
+        <div class="kicker">프리미엄</div>
+        <div class="serif" style="font-size:30px;line-height:1;margin-top:4px;">${premiumRate}%</div>
+        <div class="t-small" style="margin-top:2px;">${premiumVerified}/${premiumList.length} 인증</div>
       </button>`;
   }
   // 핸들러, innerHTML 후에 wire up.
-  try { const __pu = stats.querySelector('[data-stat-premium-unlock]'); if (__pu) __pu.onclick = () => { showToast('이번 기수는 AI 첨삭 무제한 + 내 문장 테스트가 전원 열려 있어요 👑'); }; } catch (e) {}
   stats.querySelectorAll('[data-stat-tier]').forEach((btn) => {
     btn.onclick = () => { showRateHistory = btn.dataset.statTier; render(); };
   });
@@ -13235,7 +13239,7 @@ function HomePage() {
         '<div style="display:flex;align-items:center;gap:7px;">'
         + '<span style="font-size:15px;">☀️</span>'
         + '<span style="font-size:13.5px;font-weight:800;color:var(--ink);">얼리버드 스탬프</span>'
-        + '<a href="https://meet.google.com/tgb-erax-bey" target="_blank" rel="noopener noreferrer" style="font-size:11px;font-weight:800;color:#1A9A96;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;">모닝밋업 바로가기 →</a>'
+        + '<a href="https://meet.google.com/tgb-erax-bey" target="_blank" rel="noopener noreferrer" style="font-size:11px;font-weight:800;color:#3B6FE0;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;">모닝밋업 바로가기 →</a>'
         + '<span style="margin-left:auto;font-size:12px;font-weight:800;color:#A07A2A;">' + _n + ' / ' + (EB_TO - EB_FROM + 1) + '</span></div>'
         + '<div style="margin-top:9px;display:grid;grid-template-columns:repeat(' + (EB_TO - EB_FROM + 1) + ',minmax(0,30px));justify-content:space-between;gap:5px;">' + _cells.join('') + '</div>'
         + '<div class="t-small" style="margin-top:9px;color:var(--muted);line-height:1.55;">'
@@ -13406,7 +13410,7 @@ function HomePage() {
   // 색 범례: 새파랑만 완전한 인증이라는 걸 멤버 모두가 알게.
   const cbLegend = el('div', { style: { display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center', marginBottom: '10px', fontSize: '11px', color: 'var(--ink-soft)' } });
   cbLegend.innerHTML = `
-    <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#126E6B;"></span>정시 + 녹음까지 완료 (완전한 인증)</span>
+    <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#2749A6;"></span>정시 + 녹음까지 완료 (완전한 인증)</span>
     <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#E4CFB4;"></span>정시 + 녹음 대기</span>
     <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#B89E7A;"></span>지각</span>`;
   cbWrap.appendChild(cbLegend);
@@ -13414,7 +13418,7 @@ function HomePage() {
   if ((state.isOperator || state.isStaff) && !state.operatorViewAsMember) {
     const recBtn = el('button', {
       class: 'btn btn-ghost',
-      style: { marginBottom: '10px', fontSize: '12px', padding: '8px 14px', ...(window.__recCheckMode ? { background: '#126E6B', color: '#fff', borderColor: '#126E6B' } : {}) },
+      style: { marginBottom: '10px', fontSize: '12px', padding: '8px 14px', ...(window.__recCheckMode ? { background: '#2749A6', color: '#fff', borderColor: '#2749A6' } : {}) },
       onClick: () => window.__toggleRecCheckMode(),
     }, window.__recCheckMode ? '🎙 녹음 체크 모드 ON · 칸 탭 = 토글' : '🎙 녹음 체크 모드');
     const btnRow = el('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '10px' } });
@@ -14363,8 +14367,8 @@ function WeeksPage() {
           go('week-review');
         },
       });
-      const previewTag = (!allDone && isOperatorOrStaff) ? ' <span style="font-size:10px;font-weight:800;background:#126E6B;color:#fff;padding:2px 8px;border-radius:999px;margin-left:4px;">미리보기</span>' : '';
-      const limitColor = isEmphasized ? 'rgba(255,255,255,0.85)' : '#126E6B';
+      const previewTag = (!allDone && isOperatorOrStaff) ? ' <span style="font-size:10px;font-weight:800;background:#2749A6;color:#fff;padding:2px 8px;border-radius:999px;margin-left:4px;">미리보기</span>' : '';
+      const limitColor = isEmphasized ? 'rgba(255,255,255,0.85)' : '#2749A6';
       if (effectivelyLocked) {
         reviewBtn.innerHTML = `
           <span>🔒 ${weekReviewLabelShort(w.n)} · 기간 종료</span>
@@ -14440,7 +14444,7 @@ function WeeksPage() {
 // 단어 시험 설정, premium 만 includeSyn / 20문항 사용 가능.
 function getVerifySettings() {
   const s = state.verify_settings || {};
-  const isPremium = true; // 12기 한정: 프리미엄 학습 기능 전원 해제 (2026-09-10). 원복 = state.tier === 'premium'
+  const isPremium = state.tier === 'premium'; // 12기: 프리미엄 기능은 프리미엄만 (2026-12-26)
   // 프리미엄은 '유의어까지 출제' 를 기본 ON 으로 둔다.
   // 예전엔 기본 OFF 라, 체크박스를 못 찾은 프리미엄 멤버가 "유의어가 안 나온다" 고 느꼈다.
   // 본인이 직접 끈 적이 있을 때(synUserSet)만 그 선택을 따른다. (2026-08-11)
@@ -14613,7 +14617,7 @@ function vocabWeaknessBadge(en) {
   const strong = info.wrong >= 3;
   const mid = info.wrong === 2;
   const bg = strong ? '#FBEEEC' : (mid ? '#FFF4E3' : 'rgba(156,107,63,0.08)');
-  const fg = strong ? '#A32D2D' : (mid ? '#8A5A12' : '#126E6B');
+  const fg = strong ? '#A32D2D' : (mid ? '#8A5A12' : '#2749A6');
   const icon = strong ? '🔥' : (mid ? '⚠️' : '📌');
   const label = strong ? '자주 틀려요' : (mid ? '한 번 더' : '체크했던 단어');
   return '<span title="지금까지 오답·힌트·스킵 ' + info.wrong + '회" style="display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:' + bg + ';color:' + fg + ';font-size:10px;font-weight:800;white-space:nowrap;">'
@@ -15572,7 +15576,7 @@ function VerifyPage(dayN) {
     } else {
       // ─── 설정 패널, 문항 수 + 유의어 포함 (premium 만 일부 옵션) ───
       const vSettings = getVerifySettings();
-      const vIsPremium = true; // 12기 한정 전원 해제 (원복 = state.tier === 'premium')
+      const vIsPremium = state.tier === 'premium';
       const settingsHtml = `
         <div style="margin-bottom:14px;padding:14px 16px;border-radius:14px;background:rgba(251,247,240,0.06);border:1px solid rgba(251,247,240,0.12);">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
@@ -15604,7 +15608,7 @@ function VerifyPage(dayN) {
       `;
       // 1-blank vs 2-blank 결정, pronoun 치환된 예문일 땐 2칸으로 갈라치기.
       const split = computeQuizSplit(currentQuestion);
-      const inputBaseStyle = (active) => `display:inline-block;padding:5px 8px;text-align:center;font-size:16px;font-weight:700;line-height:1.4;letter-spacing:-0.01em;background:${active ? '#EAF4FC' : 'rgba(176,176,192,0.08)'};border:none;border-bottom:3px solid ${active ? '#4D9FDA' : '#D0CADF'};border-radius:8px 8px 0 0;color:${active ? '#35344A' : '#B0B0C0'};vertical-align:baseline;caret-color:#1A9A96;box-shadow:${active ? '0 2px 8px rgba(156,107,63,0.16)' : 'none'};${active ? '' : 'pointer-events:none;opacity:0.6;'}`;
+      const inputBaseStyle = (active) => `display:inline-block;padding:5px 8px;text-align:center;font-size:16px;font-weight:700;line-height:1.4;letter-spacing:-0.01em;background:${active ? '#EAF4FC' : 'rgba(176,176,192,0.08)'};border:none;border-bottom:3px solid ${active ? '#4D9FDA' : '#D0CADF'};border-radius:8px 8px 0 0;color:${active ? '#35344A' : '#B0B0C0'};vertical-align:baseline;caret-color:#3B6FE0;box-shadow:${active ? '0 2px 8px rgba(156,107,63,0.16)' : 'none'};${active ? '' : 'pointer-events:none;opacity:0.6;'}`;
       let blankHtml = '';
       if (split.mode === '2blank') {
         const widthPre = Math.min(Math.max(split.prefixAnswer.length + 2, 6), 14);
@@ -15913,7 +15917,7 @@ window.__weekReviewQuestionsCache = window.__weekReviewQuestionsCache || {};
 
 const STAGE_META = {
   1: { name: '익히기', emoji: '👀', subtitle: 'Recognition · 눈에 익혀요', color: '#7D5CFF' },
-  2: { name: '떠올리기', emoji: '🧠', subtitle: 'Active Recall · 직접 떠올려요', color: '#1A9A96' },
+  2: { name: '떠올리기', emoji: '🧠', subtitle: 'Active Recall · 직접 떠올려요', color: '#3B6FE0' },
   3: { name: '섞어보기', emoji: '🎲', subtitle: 'Interleaved · 섞어서 마스터', color: '#22B36A' },
 };
 
@@ -15977,7 +15981,7 @@ function _collectWeekVocab(weekN, includeSyn) {
 // stage 1 = 4지선다 (recognition), stage 2 = type (recall), stage 3 = mixed.
 function buildWeekReviewQuestions(weekN, stage = 1) {
   // Cache 키에 tier 포함, 운영자가 view 를 basic↔premium 토글하면 questions 다시 빌드됨.
-  const includeSyn = true; // 12기 한정 전원 해제 (원복 = state.tier === 'premium')
+  const includeSyn = state.tier === 'premium';
   // 멤버 sentences 시그니처도 cache key 에, 본인 문장 제출/수정 시 자동 invalidate.
   const week = (CHALLENGE.weeks || []).find((w) => w.n === weekN);
   let sentSig = '';
@@ -16181,7 +16185,7 @@ function WeekReviewPage(weekN) {
     return page;
   }
 
-  const isPremium = true; // 12기 한정: 프리미엄 학습 기능 전원 해제 (2026-09-10). 원복 = state.tier === 'premium'
+  const isPremium = state.tier === 'premium'; // 12기: 프리미엄 기능은 프리미엄만 (2026-12-26)
   // UI state 키, tier 별로 분리. basic↔premium 토글 시 진행도 안 섞임.
   const uiKey = (stage) => `${weekN}-s${stage}-${isPremium ? 'p' : 'b'}`;
   window.__weekReviewActiveStage = window.__weekReviewActiveStage || {};
@@ -16393,7 +16397,7 @@ function WeekReviewPage(weekN) {
       let bg = '#fff', borderC = 'var(--line-soft, #E7DDC8)', txt = 'var(--ink)';
       if (showResult) {
         if (isCorrect) { bg = 'rgba(74,160,124,0.14)'; borderC = '#4AA07C'; txt = '#22B36A'; }
-        else if (isPicked) { bg = 'rgba(156,107,63,0.10)'; borderC = '#1A9A96'; txt = 'var(--orange-dark)'; }
+        else if (isPicked) { bg = 'rgba(156,107,63,0.10)'; borderC = '#3B6FE0'; txt = 'var(--orange-dark)'; }
       }
       return `
         <button data-wr-choice="${i}" onclick="window.__pickWeekReviewChoice(${weekN}, ${stage}, ${i})"
@@ -16415,7 +16419,7 @@ function WeekReviewPage(weekN) {
   } else {
     // Recall, 한국어 → 영어 타이핑
     const answerWidth = Math.min(Math.max(currentQuestion.en.length + 2, 12), 22);
-    const inputStyle = `display:inline-block;padding:8px 12px;text-align:center;font-size:24px;font-weight:700;line-height:1.3;letter-spacing:-0.02em;background:${ui.revealAnswer ? 'rgba(176,176,192,0.08)' : '#EAF4FC'};border:none;border-bottom:3px solid ${ui.revealAnswer ? '#D0CADF' : '#4D9FDA'};border-radius:8px 8px 0 0;color:${ui.revealAnswer ? '#B0B0C0' : '#35344A'};caret-color:#1A9A96;width:${answerWidth}ch;max-width:90%;${ui.revealAnswer ? 'pointer-events:none;opacity:0.6;' : ''}`;
+    const inputStyle = `display:inline-block;padding:8px 12px;text-align:center;font-size:24px;font-weight:700;line-height:1.3;letter-spacing:-0.02em;background:${ui.revealAnswer ? 'rgba(176,176,192,0.08)' : '#EAF4FC'};border:none;border-bottom:3px solid ${ui.revealAnswer ? '#D0CADF' : '#4D9FDA'};border-radius:8px 8px 0 0;color:${ui.revealAnswer ? '#B0B0C0' : '#35344A'};caret-color:#3B6FE0;width:${answerWidth}ch;max-width:90%;${ui.revealAnswer ? 'pointer-events:none;opacity:0.6;' : ''}`;
 
     quizCard.innerHTML = `
       <div style="padding:24px 18px;border-radius:20px;background:rgba(255,255,255,0.7);text-align:center;">
@@ -17271,7 +17275,7 @@ function renderBingoDrill(page, weekN, week, drill) {
       let bg = '#fff', borderC = 'var(--line-soft, #E7DDC8)', txt = 'var(--ink)';
       if (showResult) {
         if (isCorrect) { bg = 'rgba(74,160,124,0.14)'; borderC = '#4AA07C'; txt = '#22B36A'; }
-        else if (isPicked) { bg = 'rgba(156,107,63,0.10)'; borderC = '#1A9A96'; txt = 'var(--orange-dark)'; }
+        else if (isPicked) { bg = 'rgba(156,107,63,0.10)'; borderC = '#3B6FE0'; txt = 'var(--orange-dark)'; }
       }
       return `
         <button onclick="window.__bingoDrillPickChoice(${weekN}, ${i})" style="display:block;width:100%;text-align:left;padding:14px 16px;border-radius:14px;background:${bg};border:1.5px solid ${borderC};color:${txt};font-size:13.5px;font-weight:600;line-height:1.4;cursor:${drill.revealAnswer ? 'default' : 'pointer'};margin-bottom:8px;${drill.revealAnswer && !isCorrect ? 'opacity:0.55;' : ''}">
@@ -18138,7 +18142,7 @@ function FinalTestPage() {
 
   const sectionHead = (badge, title, desc) => `
     <div style="margin:18px 0 10px;">
-      <span style="display:inline-block;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#126E6B;background:rgba(201,87,33,0.10);padding:3px 9px;border-radius:999px;">${badge}</span>
+      <span style="display:inline-block;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#2749A6;background:rgba(201,87,33,0.10);padding:3px 9px;border-radius:999px;">${badge}</span>
       <div style="margin-top:7px;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-0.01em;">${title}</div>
       ${desc ? `<div class="t-small" style="margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.5;">${desc}</div>` : ''}
     </div>`;
@@ -18159,7 +18163,7 @@ function FinalTestPage() {
   html += sectionHead('SECTION 2 · 객관식', '뜻 고르기', '영어 표현에 맞는 한국어 뜻을 골라요');
   sess.mc.forEach((q, i) => {
     const opts = q.choices.map((c, ci) => `
-      <label style="display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer;font-size:13px;line-height:1.5;color:var(--ink);"><input type="radio" name="ftmc-${i}" value="${ci}" style="margin-top:2px;accent-color:#1A9A96;"${String(draft.mc[i]) === String(ci) ? ' checked' : ''}> <span>${safe(c)}</span></label>`).join('');
+      <label style="display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer;font-size:13px;line-height:1.5;color:var(--ink);"><input type="radio" name="ftmc-${i}" value="${ci}" style="margin-top:2px;accent-color:#3B6FE0;"${String(draft.mc[i]) === String(ci) ? ' checked' : ''}> <span>${safe(c)}</span></label>`).join('');
     html += qCard(`
       <div style="font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.55;">${i + 1}. "<b>${safe(q.en)}</b>" 의 뜻으로 알맞은 것은?</div>
       <div style="margin-top:6px;">${opts}</div>`);
@@ -18172,7 +18176,7 @@ function FinalTestPage() {
       ${q.ex_kr ? `<div class="t-small" style="margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.5;">${safe(q.ex_kr)}</div>` : ''}`;
     if (q.mode === 'pick' && Array.isArray(q.choices)) {
       const opts = q.choices.map((c, ci) => `
-        <label style="display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer;font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:700;"><input type="radio" name="ftfill-${i}" value="${ci}" style="margin-top:2px;accent-color:#1A9A96;"${draft.fill[i] === c ? ' checked' : ''}> <span>${safe(c)}</span></label>`).join('');
+        <label style="display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer;font-size:13.5px;line-height:1.5;color:var(--ink);font-weight:700;"><input type="radio" name="ftfill-${i}" value="${ci}" style="margin-top:2px;accent-color:#3B6FE0;"${draft.fill[i] === c ? ' checked' : ''}> <span>${safe(c)}</span></label>`).join('');
       html += qCard(`${stem}<div style="margin-top:4px;">${opts}</div>`);
     } else {
       html += qCard(`${stem}
@@ -18395,13 +18399,13 @@ function buildWeakNoteHtml() {
     let sc = 0, tt = 0;
     for (let dn = (wn - 1) * 5 + 1; dn <= wn * 5; dn++) { const q = qres['d' + dn]; if (q) { sc += Number(q.score || 0); tt += Number(q.total || 0); } }
     const pct = tt ? Math.round(sc / tt * 100) : null;
-    const col = pct == null ? '#DCD2C2' : (pct >= 90 ? '#126E6B' : (pct >= 75 ? '#1A9A96' : '#C2894F'));
+    const col = pct == null ? '#DCD2C2' : (pct >= 90 ? '#2749A6' : (pct >= 75 ? '#3B6FE0' : '#C2894F'));
     wkRows += '<div class="row"><span class="rl">Week ' + wn + '</span>' + bar(pct || 0, col) + '<span class="rv">' + (pct == null ? '기록 없음' : pct + '%') + '</span></div>';
   });
   let tmRows = '';
   BUCK.forEach((b) => {
     const n = bhit[b[0]]; if (!n) return;
-    tmRows += '<div class="row"><span class="rl w">' + b[0] + '</span>' + bar(Math.round(n / Math.max(1, ver.length) * 100), b[0] === peak ? '#1A9A96' : '#D8C4A8', '7px') + '<span class="rv">' + n + '일</span></div>';
+    tmRows += '<div class="row"><span class="rl w">' + b[0] + '</span>' + bar(Math.round(n / Math.max(1, ver.length) * 100), b[0] === peak ? '#3B6FE0' : '#D8C4A8', '7px') + '<span class="rv">' + n + '일</span></div>';
   });
   const reason = (w_, s_, h_) => [w_ ? '틀림 ' + w_ + '회' : '', s_ ? '건너뜀 ' + s_ + '회' : '', h_ ? '힌트 ' + h_ + '회' : ''].filter(Boolean).join(' / ');
 
@@ -18443,7 +18447,7 @@ function buildWeakNoteHtml() {
     + 'body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;color:#2A1F14;font-size:13px;line-height:1.6;margin:0;background:#F3EEE4}'
     + '.wrap{max-width:820px;margin:0 auto;padding:0 0 60px}'
     + '.sheet{background:#fff;margin:0 auto 18px;padding:34px 30px;border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.06)}'
-    + '.cover{background:#126E6B;color:#fff;padding:64px 36px 44px}'
+    + '.cover{background:#2749A6;color:#fff;padding:64px 36px 44px}'
     + '.ck{font-size:11px;letter-spacing:.3em;color:#E4C08A;font-weight:700}'
     + '.ct{margin-top:22px;font-size:40px;font-weight:900;line-height:1.14;letter-spacing:-.03em}'
     + '.cnm{margin-top:20px;font-size:19px;color:#E4C08A;font-weight:800}'
@@ -18451,47 +18455,47 @@ function buildWeakNoteHtml() {
     + '.cbox{margin-top:30px;border:1px solid rgba(228,192,138,.45);border-radius:10px;padding:18px 20px}'
     + '.cbox h3{margin:0 0 8px;font-size:13px;color:#E4C08A}.cbox p{margin:4px 0;font-size:12.5px;color:#E8DCCB}'
     + '.sh{border-bottom:2px solid #2A1F14;padding-bottom:7px;margin-bottom:16px}'
-    + '.sno{font-size:10px;letter-spacing:.2em;color:#1A9A96;font-weight:800}'
+    + '.sno{font-size:10px;letter-spacing:.2em;color:#3B6FE0;font-weight:800}'
     + '.sti{margin-top:4px;font-size:21px;font-weight:800;letter-spacing:-.02em}'
     + '.ssub{margin-top:3px;font-size:11.5px;color:#8A7A5C}'
     + '.stats{display:flex;gap:10px;margin-bottom:18px}'
     + '.stat{flex:1;border:1px solid #E7DDC8;border-radius:9px;padding:14px 6px;text-align:center}'
-    + '.sn{font-size:27px;font-weight:900;color:#126E6B;line-height:1.1;letter-spacing:-.03em}.su{font-size:16px}'
+    + '.sn{font-size:27px;font-weight:900;color:#2749A6;line-height:1.1;letter-spacing:-.03em}.su{font-size:16px}'
     + '.sl{margin-top:4px;font-size:10.5px;color:#8A7A5C;font-weight:700}'
     + '.gs{margin-bottom:18px}.gs h4{margin:0 0 8px;font-size:13px;font-weight:800}'
     + '.row{display:flex;align-items:center;gap:9px;margin-bottom:6px}'
     + '.rl{flex:0 0 58px;font-size:11.5px;font-weight:700;color:#5B4A32}.rl.w{flex:0 0 86px}'
-    + '.rv{flex:0 0 56px;font-size:11.5px;font-weight:800;color:#126E6B;text-align:right}'
+    + '.rv{flex:0 0 56px;font-size:11.5px;font-weight:800;color:#2749A6;text-align:right}'
     + '.bar{flex:1;display:block;background:#EFE7DA;border-radius:5px;position:relative;overflow:hidden}'
     + '.bar i{position:absolute;left:0;top:0;bottom:0;display:block;border-radius:5px}'
-    + '.ins{padding:13px 15px;background:#FBF6EC;border-left:4px solid #1A9A96;border-radius:0 7px 7px 0;font-size:12.5px;color:#5B4A32;line-height:1.75}'
-    + '.ins b{color:#126E6B}'
-    + '.card{border:1px solid rgba(156,107,63,.3);border-left:4px solid #1A9A96;border-radius:7px;padding:13px 15px;margin-bottom:11px;page-break-inside:avoid}'
+    + '.ins{padding:13px 15px;background:#FBF6EC;border-left:4px solid #3B6FE0;border-radius:0 7px 7px 0;font-size:12.5px;color:#5B4A32;line-height:1.75}'
+    + '.ins b{color:#2749A6}'
+    + '.card{border:1px solid rgba(156,107,63,.3);border-left:4px solid #3B6FE0;border-radius:7px;padding:13px 15px;margin-bottom:11px;page-break-inside:avoid}'
     + '.ch{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}'
-    + '.cn{display:inline-block;min-width:20px;height:20px;border-radius:50%;background:#126E6B;color:#fff;font-size:11px;font-weight:800;text-align:center;line-height:20px}'
+    + '.cn{display:inline-block;min-width:20px;height:20px;border-radius:50%;background:#2749A6;color:#fff;font-size:11px;font-weight:800;text-align:center;line-height:20px}'
     + '.cen{font-size:19px;font-weight:800;letter-spacing:-.015em}.cpr{font-size:11px;color:#8A7A5C}'
     + '.ctag{margin-left:auto;font-size:10.5px;font-weight:800;color:#A6482A;background:#FBEDE7;border-radius:999px;padding:2px 9px}'
-    + '.cdef{margin-top:5px;font-size:14px;font-weight:700;color:#126E6B}'
+    + '.cdef{margin-top:5px;font-size:14px;font-weight:700;color:#2749A6}'
     + '.cfill{margin-top:7px;font-size:11.5px;color:#8A7A5C}'
     + '.ln{display:inline-block;width:62%;border-bottom:1px dotted #C8B49A;height:14px;vertical-align:-3px}'
-    + '.lab{font-size:9.5px;letter-spacing:.14em;font-weight:800;color:#1A9A96}'
+    + '.lab{font-size:9.5px;letter-spacing:.14em;font-weight:800;color:#3B6FE0}'
     + '.blk{margin-top:8px}.exen{margin-top:2px;font-size:13.5px;font-style:italic}.exkr{margin-top:1px;font-size:12px;color:#8A7A5C}'
     + '.nu{margin-top:3px;font-size:12px;color:#5B4A32;background:#FBF6EC;border-left:3px solid rgba(156,107,63,.35);border-radius:0 6px 6px 0;padding:8px 11px;line-height:1.65}'
     + '.mine{margin-top:8px;font-size:12.5px;color:#5B4A32;background:rgba(156,107,63,.08);border-radius:6px;padding:8px 11px}'
-    + '.mine b{color:#1A9A96;font-size:9.5px;letter-spacing:.13em;margin-right:7px}'
+    + '.mine b{color:#3B6FE0;font-size:9.5px;letter-spacing:.13em;margin-right:7px}'
     + '.qz{border:1px solid #E7DDC8;border-radius:7px;padding:12px 14px;margin-bottom:10px;page-break-inside:avoid}'
-    + '.qh{display:flex;gap:8px;font-size:10px;font-weight:800;letter-spacing:.11em;color:#1A9A96}'
+    + '.qh{display:flex;gap:8px;font-size:10px;font-weight:800;letter-spacing:.11em;color:#3B6FE0}'
     + '.qr{margin-left:auto;color:#8A7A5C}'
     + '.qq{margin-top:6px;font-size:16px;font-weight:800}'
     + '.qs{margin-top:4px;font-size:12.5px;color:#5B4A32;font-style:italic}.qs.dim{color:#8A7A5C;font-style:normal}'
     + '.qa{margin-top:8px;font-size:11.5px;color:#8A7A5C}'
     + '.ansbox{margin-top:16px;padding-top:12px;border-top:1px solid #E7DDC8;font-size:11.5px;color:#8A7A5C;line-height:1.9}'
-    + '.ansbox b{color:#126E6B}'
+    + '.ansbox b{color:#2749A6}'
     + '.msd{margin-top:14px;font-size:10.5px;color:#8A7A5C;font-weight:800;letter-spacing:.06em}'
     + '.ms{margin-top:7px;padding-bottom:7px;border-bottom:1px solid rgba(156,107,63,.14);page-break-inside:avoid}'
-    + '.msh{font-size:10.5px;font-weight:800;color:#1A9A96;letter-spacing:.08em}.mst{margin-top:2px;font-size:13.5px;line-height:1.55}'
-    + '.how li{margin-bottom:9px;font-size:13.5px;line-height:1.75}.how b{color:#126E6B}'
-    + '.last{background:#126E6B;color:#fff;text-align:center;padding:56px 32px 46px}'
+    + '.msh{font-size:10.5px;font-weight:800;color:#3B6FE0;letter-spacing:.08em}.mst{margin-top:2px;font-size:13.5px;line-height:1.55}'
+    + '.how li{margin-bottom:9px;font-size:13.5px;line-height:1.75}.how b{color:#2749A6}'
+    + '.last{background:#2749A6;color:#fff;text-align:center;padding:56px 32px 46px}'
     + '.lt{font-size:25px;font-weight:900;line-height:1.35;letter-spacing:-.02em}'
     + '.ls{margin-top:16px;font-size:14px;color:#E8DCCB;line-height:1.95}'
     + '.lbtn{display:block;max-width:330px;margin:14px auto 0;padding:15px 0;border-radius:40px;font-size:15px;font-weight:800;text-decoration:none}'
@@ -18620,12 +18624,12 @@ window.__openFinalDownloads = function () {
         ${canGetWeakNote ? `
         <div data-fd-weak-wrap style="margin-top:12px;padding:13px;border-radius:14px;background:linear-gradient(135deg,#FFF7EC 0%,#FBE8CE 100%);border:1.5px solid #C8963F;">
           <div style="display:flex;align-items:center;gap:6px;">
-            <span style="display:inline-block;padding:3px 9px;border-radius:50px;background:#126E6B;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:0.02em;">🔓 잠금 해제</span>
-            <span style="font-size:11px;font-weight:800;color:#126E6B;">정시 완주자 특전</span>
+            <span style="display:inline-block;padding:3px 9px;border-radius:50px;background:#2749A6;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:0.02em;">🔓 잠금 해제</span>
+            <span style="font-size:11px;font-weight:800;color:#2749A6;">정시 완주자 특전</span>
           </div>
           <div style="margin-top:8px;font-size:13px;font-weight:800;color:var(--ink);line-height:1.5;">📓 나만의 약점 복습 노트</div>
-          <div class="t-small" style="margin-top:4px;font-size:11.5px;color:var(--ink-soft);line-height:1.55;">20일 중 <b style="color:#126E6B;">${__fdOnTime}일 정시 인증</b> ✓ 파이널 테스트 완료 ✓<br>내가 흔들린 표현만 모은, 세상에 하나뿐인 노트예요.</div>
-          <button data-fd-weak class="btn btn-full" style="margin-top:10px;background:linear-gradient(135deg,#126E6B,#1A9A96);border:none;color:#fff;font-size:13.5px;padding:12px;font-weight:800;">📓 내 복습 노트 받기 →</button>
+          <div class="t-small" style="margin-top:4px;font-size:11.5px;color:var(--ink-soft);line-height:1.55;">20일 중 <b style="color:#2749A6;">${__fdOnTime}일 정시 인증</b> ✓ 파이널 테스트 완료 ✓<br>내가 흔들린 표현만 모은, 세상에 하나뿐인 노트예요.</div>
+          <button data-fd-weak class="btn btn-full" style="margin-top:10px;background:linear-gradient(135deg,#2749A6,#3B6FE0);border:none;color:#fff;font-size:13.5px;padding:12px;font-weight:800;">📓 내 복습 노트 받기 →</button>
         </div>` : `
         <div style="margin-top:12px;padding:12px 13px;border-radius:14px;background:#FAF7F3;border:1px dashed var(--line);">
           <div style="font-size:12.5px;font-weight:800;color:var(--ink-soft);line-height:1.5;">📓 나만의 약점 복습 노트</div>
@@ -19336,7 +19340,7 @@ window.__bingoDownloadJpg = (weekN) => {
 
     // Header, safe top 영역 시작점
     const headerY = SAFE_TOP;
-    ctx.fillStyle = '#1A9A96';
+    ctx.fillStyle = '#3B6FE0';
     ctx.font = '600 26px -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('YOUBUDDY · 12기', SIDE_PAD, headerY);
@@ -19370,7 +19374,7 @@ window.__bingoDownloadJpg = (weekN) => {
 
     // Day color palette (Day 별 살짝 다른 액센트)
     const dayColors = {
-      1: '#1A9A96', // orange
+      1: '#3B6FE0', // orange
       2: '#7D5CFF', // lilac
       3: '#22B36A', // green
       4: '#E64545', // red
@@ -19403,13 +19407,13 @@ window.__bingoDownloadJpg = (weekN) => {
       ctx.stroke();
 
       // Day color stripe (왼쪽 4px)
-      ctx.fillStyle = dayColors[w.day] || '#1A9A96';
+      ctx.fillStyle = dayColors[w.day] || '#3B6FE0';
       ctx.fillRect(x, y, 4, cardH);
 
       const padX = 22;
 
       // Day badge
-      ctx.fillStyle = dayColors[w.day] || '#1A9A96';
+      ctx.fillStyle = dayColors[w.day] || '#3B6FE0';
       ctx.font = '700 16px monospace';
       ctx.textAlign = 'left';
       ctx.fillText(`DAY ${w.day}`, x + padX, y + 30);
@@ -20014,7 +20018,7 @@ function DayPage(dayN) {
     const c = el('div', { class: 'card', style: { padding: '16px 18px', borderRadius: '18px', marginBottom: '14px', background: 'linear-gradient(135deg,#EAF2FA 0%,#FFFDF8 70%)', border: '1px solid rgba(156,107,63,0.25)' } });
     c.innerHTML = '<div style="display:flex;gap:12px;align-items:flex-start;">'
       + '<span style="font-size:26px;line-height:1;flex-shrink:0;">' + op.emoji + '</span>'
-      + '<div><div style="font-size:15px;font-weight:800;color:#126E6B;">' + op.title + '</div>'
+      + '<div><div style="font-size:15px;font-weight:800;color:#2749A6;">' + op.title + '</div>'
       + '<div class="t-body day-fs-body" style="margin-top:4px;color:var(--ink-soft);line-height:1.6;">' + op.body + '</div></div></div>';
     page.appendChild(c);
   })();
@@ -20238,7 +20242,7 @@ function DayPage(dayN) {
     },
   });
   dayNudge.innerHTML = `
-    <div style="font-size:13px;font-weight:800;color:#126E6B;letter-spacing:-0.01em;">⏱ 2분만 투자해도 Day ${dayN} 완료 · 완벽 금지</div>
+    <div style="font-size:13px;font-weight:800;color:#2749A6;letter-spacing:-0.01em;">⏱ 2분만 투자해도 Day ${dayN} 완료 · 완벽 금지</div>
     <div style="margin-top:7px;font-size:13px;line-height:1.7;color:var(--ink-soft);">
       오늘은 <b style="color:var(--ink);">${escapeHtml(d.title || '')}</b> 표현 한 번 써보기만 해요.<br>
       1~3번은 자주 쓰는 순서라, 시간 없으시면 1번만 챙기셔도 충분해요!
@@ -20428,7 +20432,7 @@ function DayPage(dayN) {
 
     if (isNuanceOpen) {
       const detail = el('div', { style: { marginTop: '10px' } });
-      const isPremiumViewer = true; // 12기 한정: 프리미엄 학습 기능 전원 해제 (2026-09-10). 원복 = state.tier === 'premium'
+      const isPremiumViewer = state.tier === 'premium';
       // 어휘 단어를 영문장 안에서 굵은 오렌지로 하이라이트 (premium 전용)
       const highlightSynInSentence = (sentence, synWord) => {
         if (!sentence || !synWord) return escapeHtml(sentence || '');
@@ -20628,9 +20632,8 @@ function DayPage(dayN) {
     // Card 2 의 유의어 한 끗 차이, 프리미엄 전용. flat 디자인 + 라일락 left accent
     // (그라데이션 제거, Notion 스타일 통일). 예시문장+분위기는 Card 1 (유의어 토글) 에서 노출됨.
     // 12기: 베이직도 유의어 자체는 보이게. 단 작은 글씨 한 줄만 (뜻·뉘앙스·듣기는 프리미엄 전용 유지).
-    // 12기 한정: 유의어 풀버전을 전원에게 (원복 = state.tier === 'premium' / !== 'premium')
-    const showSyn = Array.isArray(w.syn) && w.syn.length;
-    const showSynLite = false;
+    const showSyn = state.tier === 'premium' && Array.isArray(w.syn) && w.syn.length;
+    const showSynLite = state.tier !== 'premium' && Array.isArray(w.syn) && w.syn.length;
     let synBox = null;
     if (showSynLite) {
       synBox = el('div', {
@@ -21010,7 +21013,7 @@ function DayPage(dayN) {
     // 유의어 = 카드 하단 점선 구분 후 작게 인라인. 프리미엄 배지는 영역 위 한 번만.
     const hookChips = [];
     const synChips = [];
-    const isPremium = true; // 12기 한정: 프리미엄 학습 기능 전원 해제 (2026-09-10). 원복 = state.tier === 'premium'
+    const isPremium = state.tier === 'premium'; // 12기: 프리미엄 기능은 프리미엄만 (2026-12-26)
 
     if (isPremium) {
       const premiumHint = el('div', {
@@ -21544,7 +21547,7 @@ function PremiumPage() {
     <div style="margin-top:8px;font-size:13px;line-height:1.6;color:rgba(255,255,255,0.85);"><b style="color:#FFD3E6;">12/28(월), 대기자한테만 먼저</b> 열려요.<br>선착순 모집 예정이라 미리 줄 서두세요 🏃‍♀️</div>
     <div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;padding:13px;border-radius:14px;background:#fff;color:#4A3358;font-size:15px;font-weight:900;">🔥 12기 미리 대기하기 <span style="font-size:17px;">→</span></div>
     <div style="margin-top:8px;text-align:center;font-size:11px;color:rgba(255,255,255,0.7);">30초면 끝나요 · 베이직 / 프리미엄 둘 다 받아요</div>`;
-  page.appendChild(waitCard);
+  // 12기는 프리미엄 운영 중이라 대기 카드를 붙이지 않는다. 다음 기수 예고가 필요해지면 문구·링크를 바꾸고 다시 붙인다. (2026-12-26)
 
   // Premium hero
   const hero = el('div', { class: 'premium-banner' });
@@ -21631,7 +21634,7 @@ function PremiumPage() {
     page.appendChild(intakeCard);
   }
 
-  // 12기에는 프리미엄 미팅이 없다. 이 자리는 다음 기수(12기, 2027-01) 프리미엄 예고로 쓴다. (2026-11-16 버디)
+  // 12기 프리미엄 미팅 달력 (목 21:00, 4회).
   // 날짜 바꿀 땐 NEXT_PREMIUM 만 고치면 된다.
   const NEXT_PREMIUM = { label: '12기', y: 2027, start: '1/11(월)', meets: ['2027-01-14', '2027-01-21', '2027-01-28', '2027-02-04'], time: '목요일 21:00',
     waitUrl: 'https://docurise.io/youbuddy/d/youbuddy-challenge-11-apply?utm_content=app11_premium_tab' };
@@ -21644,7 +21647,7 @@ function PremiumPage() {
     const firstDow = new Date(baseY, baseM - 1, 1).getDay();
     const daysIn = new Date(baseY, baseM, 0).getDate();
     const nextM = baseM === 12 ? 1 : baseM + 1;
-    page.appendChild(el('div', { class: 'kicker', style: { marginTop: '24px', color: 'var(--lilac)' } }, `다음 기수 예고 · ${NP.label} 프리미엄`));
+    page.appendChild(el('div', { class: 'kicker', style: { marginTop: '24px', color: 'var(--lilac)' } }, `${NP.label} 프리미엄 · 미팅 일정`));
     page.appendChild(el('h2', { class: 'h2', style: { marginTop: '6px', marginBottom: '12px' } },
       (() => { const sp = el('span'); sp.innerHTML = '<span class="serif">Meeting</span> calendar'; return sp; })()
     ));
@@ -21680,8 +21683,7 @@ function PremiumPage() {
     const foot = el('div', { style: { marginTop: '14px', padding: '12px 14px', borderRadius: '14px', background: '#fff', border: '1px solid rgba(169,139,184,0.28)', fontSize: '12.5px', lineHeight: '1.6', color: 'var(--ink-soft)' } });
     foot.innerHTML = `👑 ${NP.label} 프리미엄은 <b style="color:var(--ink);">12/28(월), 1월 대기 등록하신 분께 먼저</b> 열려요 (선착순 모집 예정)
       <a href="${NP.waitUrl}" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;padding:11px;border-radius:12px;background:var(--lilac);color:#fff;font-weight:800;text-decoration:none;">1월 대기 등록하기 →</a>`;
-    card.appendChild(foot);
-    page.appendChild(card);
+    page.appendChild(card);  // 대기 등록 안내(foot)는 12기 운영 중이라 뺌
   }
 
   // Weekly meetings, 발표자 선착순(현재 4명) 중심의 통합 카드.
@@ -23087,7 +23089,7 @@ function PitchPrepPage() {
     vocabSection.appendChild(filterRow);
 
     const SOURCE_LABELS = {
-      daily: { label: '데일리 인증', color: '#126E6B' },
+      daily: { label: '데일리 인증', color: '#2749A6' },
       synonym: { label: '유의어', color: '#8A5B0E' },
       meeting: { label: '미팅 표현', color: '#7B5E8C' },
       manual: { label: '직접 추가', color: '#6B7280' },
@@ -23658,18 +23660,18 @@ function MeetingNotesPage(meetingId) {
     const cands = __preSubmitCandidates(meta.n).slice(0, 15); // 이번 주 문장 전부 (2026-09-03: 4개 제한이 '문장이 없어 보이는' 오해를 만들어 해제)
     (window.__psCand = window.__psCand || {})[mid] = cands;
     const card = el('div', { class: 'card', style: { padding: '18px 20px', borderRadius: '20px', marginTop: '14px', border: '1.5px solid rgba(156,107,63,0.28)', background: 'linear-gradient(145deg,#FFFDF8 55%,#EAF2FA)' } });
-    let h = '<div class="kicker" style="color:#126E6B;">BRING YOUR SENTENCE · 미팅 전 준비</div>'
+    let h = '<div class="kicker" style="color:#2749A6;">BRING YOUR SENTENCE · 미팅 전 준비</div>'
       + '<div style="margin-top:6px;font-size:17px;font-weight:800;color:var(--ink);">🎒 이번 미팅에서 써볼 문장 1개</div>'
       + '<div class="t-body" style="margin-top:6px;color:var(--ink-soft);line-height:1.6;">이번 주 표현으로 만든 <b>내 업무 문장</b>을 하나 골라두세요. 미팅에서 소리 내어 직접 말해보는 문장이에요 (완벽할 필요 전혀 없어요!). '
       + (beforeMeeting ? '미팅 전까지 하나만 골라두면 돼요~ (안 골라두면 미팅 당일 아침에 이번 주 첨삭 문장에서 자동으로 골라가요!)' : '이번 미팅은 끝났어요.') + '</div>';
     if (ps && !psEdit) {
       h += '<div style="margin-top:12px;padding:13px 15px;border-radius:14px;background:#fff;border:1px solid rgba(156,107,63,0.22);">'
         + (ps.ko ? '<div style="font-size:12.5px;color:var(--ink-soft);">' + escapeHtml(ps.ko) + '</div>' : '')
-        + '<div style="margin-top:4px;font-size:15px;font-family:var(--font-mono);font-weight:700;color:#126E6B;line-height:1.5;">' + escapeHtml(ps.en) + '</div>'
+        + '<div style="margin-top:4px;font-size:15px;font-family:var(--font-mono);font-weight:700;color:#2749A6;line-height:1.5;">' + escapeHtml(ps.en) + '</div>'
         + '<div style="margin-top:9px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">'
         + (ps.source === 'auto'
             ? '<span style="font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#FFF3E2;color:#9A6A1B;">🤖 이번 주 문장에서 자동 선정</span>'
-            : '<span style="font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#EAF2FA;color:#126E6B;">✅ 직접 제출</span>')
+            : '<span style="font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#EAF2FA;color:#2749A6;">✅ 직접 제출</span>')
         + (beforeMeeting ? '<button onclick="window.__psEditOn(\'' + mid + '\')" style="font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);cursor:pointer;">✏️ 바꾸기</button>' : '')
         + '</div></div>';
     } else if (beforeMeeting) {
@@ -23697,7 +23699,7 @@ function MeetingNotesPage(meetingId) {
         .filter((r) => { const tl = r.timeline || {}; return r.tier === 'premium' && tl.pre_submit && (tl.pre_submit.en || '').trim(); })
         .map((r) => (state.isOperator || state.isStaff) ? r.member_name : ((r.english_name || '').trim() || '익명 버디'));
       if (names.length) {
-        card.appendChild(el('div', { class: 't-small', style: { marginTop: '12px', color: '#126E6B', lineHeight: '1.6' } },
+        card.appendChild(el('div', { class: 't-small', style: { marginTop: '12px', color: '#2749A6', lineHeight: '1.6' } },
           '🙌 문장 가져온 버디 (' + names.length + '): ' + names.join(' · ')));
       }
     }
@@ -23719,7 +23721,7 @@ function MeetingNotesPage(meetingId) {
         : {};
       const card = el('div', { class: 'card', style: Object.assign({ padding: '20px', borderRadius: '22px', marginTop: '14px', marginBottom: '14px' }, activeStyle) });
       card.innerHTML = '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><div class="kicker" style="color:var(--orange-dark);">' + kicker + '</div>'
-        + (active ? '<span style="font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#1A9A96;color:#fff;">👉 지금 할 일</span>' : '') + '</div>'
+        + (active ? '<span style="font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#3B6FE0;color:#fff;">👉 지금 할 일</span>' : '') + '</div>'
         + '<h2 class="h2" style="margin-top:6px;font-size:21px;">' + h2 + '</h2>'
         + '<div class="t-body" style="margin-top:4px;color:var(--ink-soft);line-height:1.6;">' + desc + '</div>'
         + (topHtml || '');
@@ -23769,8 +23771,8 @@ function MeetingNotesPage(meetingId) {
       const psDone = __preSubmitGet(meetingId);
       if (psDone) {
         psTop = '<div style="margin-top:12px;padding:11px 13px;border-radius:12px;background:#EAF2FA;border:1px solid rgba(156,107,63,0.2);">'
-          + '<div class="kicker" style="font-size:10px;color:#126E6B;">🎒 미팅에서 써본 내 문장</div>'
-          + '<div style="margin-top:4px;font-size:13.5px;font-family:var(--font-mono);font-weight:700;color:#126E6B;line-height:1.5;">' + escapeHtml(psDone.en) + '</div></div>';
+          + '<div class="kicker" style="font-size:10px;color:#2749A6;">🎒 미팅에서 써본 내 문장</div>'
+          + '<div style="margin-top:4px;font-size:13.5px;font-family:var(--font-mono);font-weight:700;color:#2749A6;line-height:1.5;">' + escapeHtml(psDone.en) + '</div></div>';
       }
     }
     page.appendChild(buildNoteCard(
@@ -24317,7 +24319,7 @@ function MeetingNotesPage(meetingId) {
           const escapedV = escapeHtml(v);
           const escapedRe = escapedV.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
           const re = new RegExp('(' + escapedRe + ')', 'gi');
-          result = result.replace(re, '<b style="color:#1A9A96;font-weight:700;">$1</b>');
+          result = result.replace(re, '<b style="color:#3B6FE0;font-weight:700;">$1</b>');
         });
         return result;
       };
@@ -24662,8 +24664,8 @@ function MeetingNotesPage(meetingId) {
         const renderAnswerKo = (text) => {
           if (!text) return '';
           let safe = escapeHtml(text);
-          // **단어** → <b style="color:#1A9A96;">단어</b>
-          safe = safe.replace(/\*\*([^*]+)\*\*/g, '<b style="color:#1A9A96;font-weight:700;">$1</b>');
+          // **단어** → <b style="color:#3B6FE0;">단어</b>
+          safe = safe.replace(/\*\*([^*]+)\*\*/g, '<b style="color:#3B6FE0;font-weight:700;">$1</b>');
           return safe;
         };
         const scenesHtml = sc.miniScenarios.map((s, idx) => `
@@ -24835,7 +24837,7 @@ function MeetingNotesPage(meetingId) {
         rowKey: 'roleplay',
         timeLabel: '미팅 전 ✍️',
         minutes: 5,
-        accent: '#1A9A96',
+        accent: '#3B6FE0',
         title: '👋 1분 자기소개, 미리 적어두기',
         subtitle: '미팅 때 안 막히게 미리 영어로 한 번 써보세요. 추천 표현 칩 누르면 자동 입력 ✨',
         body: `<span style="color:var(--ink);"><b style="color:var(--orange-dark);">템플릿:</b> "Hi, I'm [name]. I work in [industry] as [role]. This challenge, I want to [goal]."<br/><br/>이름 · 업/역할 · 이번 챌린지에서 얻고 싶은 것 한 줄.</span>`,
@@ -25242,9 +25244,9 @@ function MeetingNotesPage(meetingId) {
           // 사전 제출 문장 (Bring Your Sentence) - 미팅 자료라 최상단.
           if (tl.pre_submit && (tl.pre_submit.en || '').trim()) {
             const psSec = el('div', { style: { padding: '10px 12px', borderRadius: '11px', background: '#EAF2FA', border: '1px solid rgba(156,107,63,0.2)' } });
-            psSec.innerHTML = '<div class="kicker" style="font-size:10px;color:#126E6B;">🎒 가져온 문장 (사전 제출' + (tl.pre_submit.source === 'auto' ? ' · 자동 선정' : '') + ')</div>'
+            psSec.innerHTML = '<div class="kicker" style="font-size:10px;color:#2749A6;">🎒 가져온 문장 (사전 제출' + (tl.pre_submit.source === 'auto' ? ' · 자동 선정' : '') + ')</div>'
               + (tl.pre_submit.ko ? '<div style="margin-top:5px;font-size:12px;color:var(--ink-soft);">' + escapeHtml(tl.pre_submit.ko) + '</div>' : '')
-              + '<div style="margin-top:4px;font-size:13.5px;font-family:var(--font-mono);font-weight:700;color:#126E6B;line-height:1.5;">' + escapeHtml(tl.pre_submit.en) + '</div>';
+              + '<div style="margin-top:4px;font-size:13.5px;font-family:var(--font-mono);font-weight:700;color:#2749A6;line-height:1.5;">' + escapeHtml(tl.pre_submit.en) + '</div>';
             memberCard.appendChild(psSec);
           }
           // 미팅 노트 4항목 (이번 기수 목표 / 이번 주 목표 / 안 들렸던 단어 / 새로 얻은 표현)
@@ -26374,12 +26376,12 @@ function ProfilePage() {
       onClick: () => { showVocabMapPopup = true; render(); },
     });
     mapBtn.innerHTML = `
-      <span style="flex-shrink:0;width:44px;height:44px;border-radius:13px;background:#126E6B;color:#fff;display:grid;place-items:center;font-size:20px;">🗺</span>
+      <span style="flex-shrink:0;width:44px;height:44px;border-radius:13px;background:#2749A6;color:#fff;display:grid;place-items:center;font-size:20px;">🗺</span>
       <span style="flex:1;min-width:0;">
-        <span style="display:block;font-size:15px;font-weight:800;color:#126E6B;letter-spacing:-0.01em;">나의 어휘 영역 지도</span>
+        <span style="display:block;font-size:15px;font-weight:800;color:#2749A6;letter-spacing:-0.01em;">나의 어휘 영역 지도</span>
         <span style="display:block;margin-top:3px;font-size:12px;color:var(--ink-soft);line-height:1.45;">12기에서 익힌 60개 표현, 내가 칠한 땅을 언제든 다시 볼 수 있어요.</span>
       </span>
-      <span style="flex-shrink:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#126E6B;color:#fff;font-size:15px;font-weight:800;">→</span>`;
+      <span style="flex-shrink:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2749A6;color:#fff;font-size:15px;font-weight:800;">→</span>`;
     page.appendChild(mapBtn);
   }
 
@@ -28838,10 +28840,10 @@ window.__downloadFinalPdfBook = function() {
 
       /* Cover */
       .pdf-cover { background: linear-gradient(135deg, #FFF5E6 0%, #FFE5D9 55%, #F4ECFA 100%); text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40mm 18mm; }
-      .cover-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.2em; color: #126E6B; text-transform: uppercase; }
+      .cover-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.2em; color: #2749A6; text-transform: uppercase; }
       .cover-title { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; margin: 22px 0 0; color: #2A1F14; }
       .cover-num-wrap { margin-top: 36px; }
-      .cover-num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 72px; font-weight: 700; color: #1A9A96; line-height: 1; }
+      .cover-num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 72px; font-weight: 700; color: #3B6FE0; line-height: 1; }
       .cover-num span { font-size: 22px; color: #5A4A36; margin-left: 6px; font-family: 'Pretendard Variable', sans-serif; font-weight: 600; }
       .cover-sub { margin-top: 10px; font-size: 13px; color: #5A4A36; }
       .cover-badge { margin-top: 16px; display: inline-block; padding: 7px 18px; border-radius: 99px; background: rgba(34,179,106,0.22); color: #1F8F58; font-size: 12px; font-weight: 800; letter-spacing: 0.05em; }
@@ -28853,22 +28855,22 @@ window.__downloadFinalPdfBook = function() {
 
       /* Section common */
       .pdf-section { background: #FFFDF7; }
-      .section-num { font-size: 11px; font-weight: 800; color: #126E6B; letter-spacing: 0.2em; }
+      .section-num { font-size: 11px; font-weight: 800; color: #2749A6; letter-spacing: 0.2em; }
       .section-title { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 6px; color: #2A1F14; line-height: 1.25; }
       .section-desc { font-size: 12px; color: #5A4A36; margin: 0 0 22px; line-height: 1.6; }
 
       /* Section 1 - weak words */
       .weak-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; margin-bottom: 8px; border-radius: 12px; background: #F7EFDE; border: 1px solid rgba(231,221,200,0.5); page-break-inside: avoid; }
-      .weak-rank { flex: 0 0 28px; height: 28px; border-radius: 50%; background: #1A9A96; color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+      .weak-rank { flex: 0 0 28px; height: 28px; border-radius: 50%; background: #3B6FE0; color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
       .weak-main { flex: 1; min-width: 0; }
       .weak-day { font-size: 9.5px; font-weight: 800; color: #9A8B73; letter-spacing: 0.08em; }
       .weak-en { font-size: 16px; font-weight: 800; color: #2A1F14; letter-spacing: -0.01em; margin: 3px 0; }
       .weak-def { font-size: 11.5px; color: #5A4A36; line-height: 1.5; }
       .weak-parent { margin-top: 4px; font-size: 10px; color: #9A8B73; font-style: italic; }
-      .weak-stat { flex: 0 0 auto; font-size: 10.5px; color: #126E6B; font-weight: 700; padding: 4px 9px; background: #EAF2FA; border-radius: 99px; white-space: nowrap; }
+      .weak-stat { flex: 0 0 auto; font-size: 10.5px; color: #2749A6; font-weight: 700; padding: 4px 9px; background: #EAF2FA; border-radius: 99px; white-space: nowrap; }
 
       /* Section 2 - all words */
-      .week-heading { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #126E6B; margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 2px solid #1A9A96; page-break-after: avoid; }
+      .week-heading { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #2749A6; margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 2px solid #3B6FE0; page-break-after: avoid; }
       .week-heading:first-of-type { margin-top: 0; }
       .day-block { margin-top: 14px; page-break-inside: avoid; }
       .day-heading { font-size: 13px; font-weight: 800; color: #2A1F14; letter-spacing: -0.01em; margin-bottom: 8px; padding: 6px 11px; background: #F1E6CF; border-radius: 6px; }
@@ -28877,20 +28879,20 @@ window.__downloadFinalPdfBook = function() {
       .word-en { font-size: 16px; font-weight: 800; color: #2A1F14; letter-spacing: -0.01em; }
       .word-pos { font-size: 10px; color: #9A8B73; font-style: italic; padding: 1px 6px; background: rgba(154,139,115,0.12); border-radius: 4px; }
       .word-def { margin-top: 4px; font-size: 12px; color: #2A1F14; font-weight: 600; line-height: 1.55; }
-      .word-ex { margin-top: 7px; padding: 8px 11px; background: rgba(255,253,247,0.7); border-radius: 6px; border-left: 3px solid #1A9A96; }
+      .word-ex { margin-top: 7px; padding: 8px 11px; background: rgba(255,253,247,0.7); border-radius: 6px; border-left: 3px solid #3B6FE0; }
       .word-ex-en { font-size: 11.5px; color: #2A1F14; line-height: 1.55; font-style: italic; }
       .word-ex-kr { margin-top: 3px; font-size: 10.5px; color: #5A4A36; line-height: 1.55; }
       .word-syn { margin-top: 7px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 10.5px; }
       .syn-label { font-size: 9px; font-weight: 800; color: #9A8B73; letter-spacing: 0.08em; padding: 1.5px 6px; background: rgba(154,139,115,0.14); border-radius: 3px; }
-      .syn-list { color: #126E6B; font-weight: 600; }
+      .syn-list { color: #2749A6; font-weight: 600; }
       .word-nuance { margin-top: 7px; font-size: 10.5px; color: #5A4A36; line-height: 1.55; padding: 7px 9px; background: rgba(252,232,178,0.22); border-radius: 6px; }
 
       /* Section 3 - best sentences */
-      .best-sent { margin-bottom: 11px; padding: 13px 15px; background: #F7EFDE; border-radius: 12px; border-left: 3px solid #1A9A96; page-break-inside: avoid; }
+      .best-sent { margin-bottom: 11px; padding: 13px 15px; background: #F7EFDE; border-radius: 12px; border-left: 3px solid #3B6FE0; page-break-inside: avoid; }
       .best-sent-meta { display: flex; align-items: center; gap: 8px; font-size: 10px; }
-      .best-sent-num { color: #1A9A96; font-weight: 800; }
+      .best-sent-num { color: #3B6FE0; font-weight: 800; }
       .best-sent-day { font-weight: 800; color: #9A8B73; letter-spacing: 0.06em; }
-      .best-sent-word { color: #126E6B; background: #EAF2FA; padding: 1.5px 7px; border-radius: 4px; font-weight: 700; }
+      .best-sent-word { color: #2749A6; background: #EAF2FA; padding: 1.5px 7px; border-radius: 4px; font-weight: 700; }
       .best-sent-en { margin-top: 8px; font-size: 14px; line-height: 1.55; color: #2A1F14; font-style: italic; }
       .best-sent-ko { margin-top: 4px; font-size: 11.5px; color: #5A4A36; line-height: 1.55; }
 
@@ -29078,7 +29080,7 @@ body { font-family: -apple-system, 'Noto Sans KR', sans-serif; background: #FFFD
 .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 .t-small { font-size: 11.5px; color: #5B4A32; }
 ul { list-style: none; padding: 0; }
-:root { --orange: #1A9A96; --orange-dark: #126E6B; --orange-soft: #E4CFB4; --orange-ghost: rgba(156,107,63,0.16); --ink: #2A1F14; --ink-soft: #5B4A32; --muted: #8A7A5C; --line: #E7DDC8; --paper: #F7EFDE; --green: #6FAE6C; --font-mono: 'JetBrains Mono', ui-monospace, monospace; }
+:root { --orange: #3B6FE0; --orange-dark: #2749A6; --orange-soft: #E4CFB4; --orange-ghost: rgba(156,107,63,0.16); --ink: #2A1F14; --ink-soft: #5B4A32; --muted: #8A7A5C; --line: #E7DDC8; --paper: #F7EFDE; --green: #6FAE6C; --font-mono: 'JetBrains Mono', ui-monospace, monospace; }
 </style>
 </head>
 <body>${cleanHtml}</body>
@@ -29963,7 +29965,7 @@ function WeekSurveyResultPage() {
         <div style="display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12.5px;">
           <span style="flex:1;color:var(--ink);font-weight:600;font-family:var(--font-mono);">${escapeHtml(word)}</span>
           <span style="flex:0 0 130px;height:8px;background:#F0E8D8;border-radius:4px;overflow:hidden;position:relative;">
-            <span style="position:absolute;left:0;top:0;bottom:0;width:${pct}%;background:#1A9A96;border-radius:4px;"></span>
+            <span style="position:absolute;left:0;top:0;bottom:0;width:${pct}%;background:#3B6FE0;border-radius:4px;"></span>
           </span>
           <span style="flex:0 0 50px;text-align:right;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);">${n}명 · ${pct}%</span>
         </div>`;
@@ -30000,7 +30002,7 @@ function WeekSurveyResultPage() {
         <div style="display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12.5px;">
           <span style="flex:1;color:var(--ink);font-weight:600;">${escapeHtml(label)}</span>
           <span style="flex:0 0 130px;height:8px;background:#F0E8D8;border-radius:4px;overflow:hidden;position:relative;">
-            <span style="position:absolute;left:0;top:0;bottom:0;width:${pct}%;background:#1A9A96;border-radius:4px;"></span>
+            <span style="position:absolute;left:0;top:0;bottom:0;width:${pct}%;background:#3B6FE0;border-radius:4px;"></span>
           </span>
           <span style="flex:0 0 60px;text-align:right;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);">${n}명 · ${pct}%</span>
         </div>`;
@@ -30532,7 +30534,7 @@ function OpsDashboardPage() {
       };
       if (withPledge.length) {
         g += '<div style="font-size:11px;font-weight:800;color:var(--muted);letter-spacing:0.06em;">인증 시각</div>';
-        SLOTS.filter((s) => slotAgg[s]).forEach((s) => { g += bar(s, slotAgg[s], withPledge.length, '#1A9A96'); });
+        SLOTS.filter((s) => slotAgg[s]).forEach((s) => { g += bar(s, slotAgg[s], withPledge.length, '#3B6FE0'); });
         const recAgg = {};
         withPledge.forEach((r) => { const v = r.p.recording_by ? slotOf(r.p.recording_by) : '미정'; recAgg[v] = (recAgg[v] || 0) + 1; });
         g += '<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line2);font-size:11px;font-weight:800;color:var(--muted);letter-spacing:0.06em;">녹음 올리는 시각</div>';
@@ -30812,7 +30814,7 @@ function MeetingConsentModal() {
       <div style="margin-top:4px;">개인별 발음·표현·발표 구조 피드백 생성</div>
 
       <div style="margin-top:12px;font-size:10.5px;letter-spacing:0.14em;font-weight:800;color:#7B5E8C;">── 보유·이용 기간 ──</div>
-      <div style="margin-top:4px;">2026년 12기 종료 후 30일 이내 원본 녹화 전량 삭제. 피드백 결과(텍스트)만 본인에게 제공.</div>
+      <div style="margin-top:4px;">12기 종료 후 30일 이내 원본 녹화 전량 삭제. 피드백 결과(텍스트)만 본인에게 제공.</div>
 
       <div style="margin-top:12px;font-size:10.5px;letter-spacing:0.14em;font-weight:800;color:#7B5E8C;">── 처리 위탁 ──</div>
       <div style="margin-top:4px;">
@@ -34074,12 +34076,12 @@ window.__updateVerifySettings = (dayN, key, value) => {
   // 단어 시험 설정 변경, 캐시 / ui 초기화 후 다시 풀기 모드.
   state.verify_settings = state.verify_settings || { includeSyn: false, questionCount: 10 };
   if (key === 'includeSyn') {
-    // 12기 한정: 전원 해제 (원복 = if (state.tier !== 'premium') return;)
+    if (state.tier !== 'premium') return; // 유의어 출제는 프리미엄만
     state.verify_settings.includeSyn = !!value;
     state.verify_settings.synUserSet = true; // 본인이 직접 고른 값이라는 표시
   } else if (key === 'questionCount') {
     const n = Number(value);
-    // 12기 한정: 20문항도 전원 해제
+    if (n === 20 && state.tier !== 'premium') return; // 20 은 premium 만
     if (n === 5 || n === 10 || n === 20) state.verify_settings.questionCount = n;
   }
   // 캐시 비우기 (해당 dayN 의 모든 cache key)
@@ -35162,7 +35164,7 @@ function buildCertHtml({ name, englishName, role, done, total, overall, vocabCou
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --orange-deep:#126E6B; --orange-mid:#1A9A96; --orange-soft:#C9A57A; --orange-lite:#CDE2F2;
+    --orange-deep:#2749A6; --orange-mid:#3B6FE0; --orange-soft:#C9A57A; --orange-lite:#CDE2F2;
     --gold:#C4986A; --gold-lite:#E8C99A; --cream:#FFFDF7;
     --ink:#2A1F14; --ink-mid:#6B5540; --ink-lite:#B09A80;
     --glass-bg:rgba(255,255,255,0.48); --glass-border:rgba(255,255,255,0.72);
@@ -35206,7 +35208,7 @@ function buildCertHtml({ name, englishName, role, done, total, overall, vocabCou
   .inner{position:relative; z-index:10; padding:42px 60px 36px 52px; display:flex; flex-direction:column;}
   header{text-align:center; margin-bottom:20px;}
   .logo-row{display:flex; align-items:center; justify-content:center; gap:9px; margin-bottom:16px;}
-  .logo-icon{width:26px; height:26px; background:linear-gradient(135deg, #C9A57A, #126E6B);
+  .logo-icon{width:26px; height:26px; background:linear-gradient(135deg, #C9A57A, #2749A6);
     border-radius:7px; display:flex; align-items:center; justify-content:center; color:white;
     font-weight:700; font-size:14px; box-shadow:0 3px 10px rgba(201,87,33,0.35);}
   .logo-text{font-weight:700; font-size:17px; color:var(--ink); letter-spacing:-0.3px;}
@@ -35689,7 +35691,7 @@ function __showUpdateBanner() {
   __updateBannerShown = true;
   try {
     const bar = document.createElement('div');
-    bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:3500;background:#1A9A96;color:#fff;padding:12px 20px;border-radius:999px;box-shadow:0 6px 22px rgba(0,0,0,0.20);font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;max-width:92vw;text-align:center;';
+    bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:3500;background:#3B6FE0;color:#fff;padding:12px 20px;border-radius:999px;box-shadow:0 6px 22px rgba(0,0,0,0.20);font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;max-width:92vw;text-align:center;';
     bar.innerHTML = '✨ 새 버전이 나왔어요 · 탭하면 새로고침';
     bar.onclick = () => { try { location.reload(true); } catch (e) { location.reload(); } };
     document.body.appendChild(bar);
@@ -35956,7 +35958,7 @@ function __reviewSynFor(en) {
 }
 // 내 문장 테스트 시작 옵션 (데일리 단어시험처럼 10 / 20 / 유의어 선택. 2026-09-04 버디)
 window.__openSentenceTestOptions = function () {
-  // 12기 한정: 내 문장 테스트 전원 개방
+  if (!seesPremiumNow()) { showToast('내 문장 테스트는 프리미엄 전용이에요 💜'); return; }
   const all = buildReviewMySentences();
   if (!all.length) { showToast('아직 제출한 문장이 없어요. 먼저 영작을 해보세요!'); return; }
   const existing = document.querySelector('[data-sent-opt-popup]');
@@ -35989,7 +35991,11 @@ window.__openSentenceTestOptions = function () {
   document.body.appendChild(bd);
 };
 window.__startReview = (mode, opts) => {
-  // 12기 한정: 내 문장 테스트·약점 테스트 전 멤버 개방 (프리미엄 기능 해제)
+  const _isPrem = seesPremiumNow();
+  if (!_isPrem && (mode === 'sentence' || mode === 'weak')) {
+    showToast(mode === 'sentence' ? '내 문장 테스트는 프리미엄 전용이에요 💜' : '약점 단어 테스트는 프리미엄 전용이에요 🔒');
+    return;
+  }
   if (mode === 'sentence') {
     if (!opts) opts = window.__reviewOpts || { count: 10, syn: false };
     window.__reviewOpts = opts;
@@ -36128,7 +36134,7 @@ window.__exitReview = () => { window.__reviewUi = null; go('home'); };
 
 function MyReviewPage() {
   const page = el('div', { class: 'page' });
-  const isPrem = true; // 12기 한정: 프리미엄 학습 기능 전원 해제 (2026-09-10). 원복 = state.tier === 'premium'
+  const isPrem = seesPremiumNow();
   const head = el('div', { class: 'row-between', style: { marginBottom: '14px' } });
   head.innerHTML = '<button class="icon-btn" onclick="window.__exitReview()" style="background:#fff;border:1px solid var(--line);">' + Icon('arrowLeft', 16) + '</button><div class="kicker" style="color:var(--orange-dark);">' + ((window.__reviewUi && window.__reviewUi.mode === 'sentence') ? '내 문장으로 테스트 PREMIUM' : (window.__reviewUi && window.__reviewUi.mode === 'weak') ? '약점 단어 테스트' : 'MY REVIEW · 내 복습') + '</div><div style="width:36px;"></div>';
   page.appendChild(head);
@@ -36282,7 +36288,7 @@ function MyReviewPage() {
   const cur = ui.list[ui.idx];
   const q = __reviewQuestion(cur, ui.mode);
   const split = computeQuizSplit(q);
-  const inputBaseStyle = (active) => `display:inline-block;padding:5px 8px;text-align:center;font-size:16px;font-weight:700;line-height:1.4;letter-spacing:-0.01em;background:${active ? '#EAF4FC' : 'rgba(176,176,192,0.08)'};border:none;border-bottom:3px solid ${active ? '#4D9FDA' : '#D0CADF'};border-radius:8px 8px 0 0;color:${active ? '#35344A' : '#B0B0C0'};vertical-align:baseline;caret-color:#1A9A96;box-shadow:${active ? '0 2px 8px rgba(156,107,63,0.16)' : 'none'};${active ? '' : 'pointer-events:none;opacity:0.6;'}`;
+  const inputBaseStyle = (active) => `display:inline-block;padding:5px 8px;text-align:center;font-size:16px;font-weight:700;line-height:1.4;letter-spacing:-0.01em;background:${active ? '#EAF4FC' : 'rgba(176,176,192,0.08)'};border:none;border-bottom:3px solid ${active ? '#4D9FDA' : '#D0CADF'};border-radius:8px 8px 0 0;color:${active ? '#35344A' : '#B0B0C0'};vertical-align:baseline;caret-color:#3B6FE0;box-shadow:${active ? '0 2px 8px rgba(156,107,63,0.16)' : 'none'};${active ? '' : 'pointer-events:none;opacity:0.6;'}`;
   let blankHtml = '';
   if (split.mode === '2blank') {
     const widthPre = Math.min(Math.max(split.prefixAnswer.length + 2, 6), 14);
@@ -36321,7 +36327,7 @@ function MyReviewPage() {
       <div>
         <div style="font-size:9.5px;font-weight:800;letter-spacing:0.12em;color:rgba(251,247,240,0.55);">문항 수</div>
         <div style="display:flex;gap:6px;margin-top:6px;">
-          ${[5, 10, 20].map((n) => `<button onclick="window.__sentOptCount(${n})" style="padding:7px 14px;border-radius:999px;border:1px solid ${oc.count === n ? 'transparent' : 'rgba(251,247,240,0.28)'};background:${oc.count === n ? '#1A9A96' : 'transparent'};color:#FBF7F0;font-size:12.5px;font-weight:800;cursor:pointer;">${n}문제</button>`).join('')}
+          ${[5, 10, 20].map((n) => `<button onclick="window.__sentOptCount(${n})" style="padding:7px 14px;border-radius:999px;border:1px solid ${oc.count === n ? 'transparent' : 'rgba(251,247,240,0.28)'};background:${oc.count === n ? '#3B6FE0' : 'transparent'};color:#FBF7F0;font-size:12.5px;font-weight:800;cursor:pointer;">${n}문제</button>`).join('')}
         </div>
       </div>
       <button onclick="window.__sentOptSyn()" style="display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;border:1px solid rgba(251,247,240,0.28);background:${oc.syn ? '#FBF7F0' : 'transparent'};color:${oc.syn ? '#2A2620' : '#FBF7F0'};font-size:12px;font-weight:800;cursor:pointer;">
@@ -36967,7 +36973,7 @@ window.__openVerifyStatusCopy = function () {
     const day = window.__vsCopyDay, tier = window.__vsCopyTier;
     const b = vsCopyBuckets(day, tier);
     const total = b.both.length + b.recOnly.length + b.webOnly.length + b.tzWait.length + b.done.length;
-    const chip = (t, on, act) => `<button data-act="${act}" style="padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid ${on ? '#126E6B' : 'var(--line)'};background:${on ? '#126E6B' : '#fff'};color:${on ? '#fff' : 'var(--muted)'};font-family:inherit;">${t}</button>`;
+    const chip = (t, on, act) => `<button data-act="${act}" style="padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid ${on ? '#2749A6' : 'var(--line)'};background:${on ? '#2749A6' : '#fff'};color:${on ? '#fff' : 'var(--muted)'};font-family:inherit;">${t}</button>`;
     const bucket = (emoji, title, arr, color) => !arr.length ? '' :
       `<div style="padding:11px 14px;border-radius:12px;background:${color};margin-top:8px;">
          <div style="font-size:11.5px;font-weight:800;color:var(--ink);">${emoji} ${title} · ${arr.length}명</div>
@@ -36987,11 +36993,11 @@ window.__openVerifyStatusCopy = function () {
           ${chip('베이직', tier === 'basic', 'tier-basic')}
           ${chip('프리미엄', tier === 'premium', 'tier-premium')}
         </div>
-        <div style="margin-top:8px;font-size:11.5px;color:var(--muted);">전체 ${total}명 중 <b style="color:#126E6B;">${b.done.length}명 완료</b> · ${total - b.done.length - b.tzWait.length}명 남음${b.tzWait.length ? ` · 시차 대기 ${b.tzWait.length}명` : ''}</div>
+        <div style="margin-top:8px;font-size:11.5px;color:var(--muted);">전체 ${total}명 중 <b style="color:#2749A6;">${b.done.length}명 완료</b> · ${total - b.done.length - b.tzWait.length}명 남음${b.tzWait.length ? ` · 시차 대기 ${b.tzWait.length}명` : ''}</div>
       </div>
       <div style="padding:14px 16px 18px;">
         ${(!b.both.length && !b.recOnly.length && !b.webOnly.length && !b.tzWait.length)
-          ? `<div style="padding:26px 12px;text-align:center;font-size:13.5px;color:#126E6B;font-weight:800;">🎉 전원 인증 완료했어요!</div>`
+          ? `<div style="padding:26px 12px;text-align:center;font-size:13.5px;color:#2749A6;font-weight:800;">🎉 전원 인증 완료했어요!</div>`
           : bucket('❌', '웹 미인증 + 녹음 미인증', b.both, 'rgba(192,57,43,0.07)')
             + bucket('🎤', '녹음 미인증', b.recOnly, 'rgba(240,172,61,0.14)')
             + bucket('❓', '웹 미인증', b.webOnly, 'rgba(148,137,122,0.10)')
@@ -37136,7 +37142,7 @@ function PledgeModal() {
   overlay.setAttribute('data-pledge-popup', '1');
   const card = el('div', { style: { width: '100%', maxWidth: '392px', background: 'var(--paper)', borderRadius: '24px', overflow: 'hidden', maxHeight: '92vh', overflowY: 'auto' } });
   card.innerHTML = `
-    <div style="background:linear-gradient(135deg,#7A5230,#1A9A96);padding:20px 20px 16px;color:#fff;">
+    <div style="background:linear-gradient(135deg,#7A5230,#3B6FE0);padding:20px 20px 16px;color:#fff;">
       <div style="font-size:18px;font-weight:800;line-height:1.35;">시작 전에, 딱 두 가지만 정해요</div>
       <div style="margin-top:5px;font-size:12px;line-height:1.55;opacity:0.92;">
         4주 내내 제일 많이 갈리는 게 <b>시간을 정해뒀는지</b>예요. 1분이면 끝나요.
@@ -37487,7 +37493,7 @@ window.__showPulseResults = async () => {
     html += `<div style="margin-top:14px;padding:14px 14px 12px;background:#fff;border-radius:14px;border:1px solid var(--line);">`
       + `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">`
       + `<div style="font-size:13.5px;font-weight:800;color:var(--ink);">Day ${d} ${cfg.emoji || ''}</div>`
-      + `<div style="font-size:11.5px;color:${ans.length ? '#1A9A96' : 'var(--muted)'};font-weight:700;">응답 ${ans.length}/${people.length} (${rate}%)${skips ? ` · 스킵 ${skips}` : ''}</div>`
+      + `<div style="font-size:11.5px;color:${ans.length ? '#3B6FE0' : 'var(--muted)'};font-weight:700;">응답 ${ans.length}/${people.length} (${rate}%)${skips ? ` · 스킵 ${skips}` : ''}</div>`
       + `</div>`;
     if (!ans.length) {
       html += '<div style="margin-top:8px;font-size:12px;color:var(--muted);">아직 응답 없음</div></div>';
@@ -37637,7 +37643,7 @@ function BestPopupModal(data) {
     html += '<div style="padding:6px 18px 6px;"><div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;"><span style="font-size:18px;">✍️</span><span style="font-size:14px;font-weight:800;color:var(--ink);">이번주 베스트 문장</span></div>'
       + '<div style="display:flex;flex-direction:column;gap:8px;">'
       + weekBest.map((b) => '<div style="background:#FFFDF6;border:1px solid rgba(156,107,63,0.16);border-radius:14px;padding:11px 13px;">'
-        + '<div style="font-size:13.5px;font-family:var(--font-mono);color:#126E6B;font-weight:700;line-height:1.5;">&#8220;' + escapeHtml(b.sentence) + '&#8221;</div>'
+        + '<div style="font-size:13.5px;font-family:var(--font-mono);color:#2749A6;font-weight:700;line-height:1.5;">&#8220;' + escapeHtml(b.sentence) + '&#8221;</div>'
         + '<div style="margin-top:4px;font-size:11.5px;color:var(--ink-soft);">' + escapeHtml(b.ko) + '</div>'
         + '<div style="margin-top:6px;font-size:11px;color:var(--muted);"><b style="color:#B5482E;">' + escapeHtml(b.name) + '</b> 님 · ' + escapeHtml(b.word) + '</div></div>').join('')
       + '</div></div>';
@@ -37737,7 +37743,7 @@ function MeetupIntroPopupModal() {
     + '<div style="margin-top:10px;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-0.01em;">아침 7시, 모닝밋업이 시작돼요!</div>'
     + '<div style="margin-top:9px;font-size:13.5px;line-height:1.7;color:var(--ink-soft);">화요일(8/18)부터 평일 아침 7시, 구글 미트에서 만나요.<br>같이 접속해서 그날 인증을 그 자리에서 끝내는 시간이에요.<br>(조용히 같이 하는 거라 카메라는 안 켜셔도 됩니다 :)<br><br>해주실 건 단 하나!<br><b>채팅방에 오늘 50분 동안 할 일 적기</b></div>'
     + '<div style="margin-top:12px;padding:11px 13px;border-radius:13px;background:linear-gradient(150deg,#FFFDF4,#FFF6E0);border:1px solid rgba(232,178,58,0.45);font-size:12.5px;line-height:1.65;color:#7A5B1E;text-align:left;">☀️ <b>얼리버드 스탬프</b><br>아침 8시 전에 인증하면 홈 화면에 해가 자동으로 찍혀요.<br>밋업에서 같이 끝내면 저절로 쌓이고, 못 오신 날도 8시 전에만 인증하면 똑같이 찍혀요.<br>2주 동안 5개 모으면 수료식에서 <b>얼리버드 어워드</b>로 호명!</div>'
-    + '<a href="https://meet.google.com/tgb-erax-bey" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:10px;font-size:12px;font-weight:800;color:#1A9A96;text-decoration:underline;text-underline-offset:3px;">미트 링크 미리 열어보기 →</a>'
+    + '<a href="https://meet.google.com/tgb-erax-bey" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:10px;font-size:12px;font-weight:800;color:#3B6FE0;text-decoration:underline;text-underline-offset:3px;">미트 링크 미리 열어보기 →</a>'
     + '<div style="margin-top:9px;font-size:11.5px;color:var(--muted);">아침형 인간 아니어도 괜찮아요. 오는 날만 오셔도 됩니다 :)</div>'
     + '<button onclick="window.__closeMeetupIntro()" class="btn btn-primary" style="width:100%;margin-top:12px;padding:13px;font-size:14px;">아침에 만나요 :)</button>';
   wrap.appendChild(card);
@@ -37768,7 +37774,7 @@ function WeekTestNudgePopupModal() {
     + '<div style="font-size:40px;">🧠</div>'
     + '<div style="margin-top:10px;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-0.01em;">Week ' + wk + ' 주간 테스트가 기다리고 있어요!</div>'
     + '<div style="margin-top:9px;font-size:13.5px;line-height:1.7;color:var(--ink-soft);">Week ' + wk + ' 인증을 다 채우셨는데...<br>아직 주간 테스트를 안 보셨더라구요 :)<br>5분이면 끝나요. 통과하면 <b>잠금화면 단어장 🎁</b> 을 드려요!</div>'
-    + (dl ? '<div style="margin-top:10px;display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:rgba(156,107,63,0.10);color:#126E6B;font-size:11.5px;font-weight:800;">⏰ Day ' + dl + ' 까지만 도전할 수 있어요</div>' : '')
+    + (dl ? '<div style="margin-top:10px;display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:rgba(156,107,63,0.10);color:#2749A6;font-size:11.5px;font-weight:800;">⏰ Day ' + dl + ' 까지만 도전할 수 있어요</div>' : '')
     + '<button onclick="window.__goWeekTestFromNudge()" class="btn btn-primary" style="width:100%;margin-top:16px;padding:13px;font-size:14px;">지금 풀러 가기</button>'
     + '<button onclick="window.__closeWeekTestNudge()" style="width:100%;margin-top:8px;padding:11px;font-size:12.5px;border:none;background:transparent;color:var(--muted);cursor:pointer;">나중에 볼게요</button>';
   wrap.appendChild(card);
@@ -37973,7 +37979,7 @@ function MeetingPrepPopupModal(mid) {
   const card = el('div', { style: { position: 'relative', width: '100%', maxWidth: '400px', background: '#FFFDF8', borderRadius: '22px', padding: '24px 22px', boxShadow: '0 18px 50px rgba(0,0,0,0.25)' } });
   card.innerHTML = '<button onclick="window.__closeMeetingPrep()" style="position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;color:var(--muted);">✕</button>'
     + '<div style="font-size:34px;line-height:1;">📝</div>'
-    + '<div class="kicker" style="margin-top:10px;color:#126E6B;">WEEK ' + n + ' 미팅 · ' + when + '</div>'
+    + '<div class="kicker" style="margin-top:10px;color:#2749A6;">WEEK ' + n + ' 미팅 · ' + when + '</div>'
     + '<div style="margin-top:6px;font-size:18px;font-weight:800;color:var(--ink);line-height:1.35;">미팅 사전 예습을 시작해주세요 :)</div>'
     + '<div class="t-body" style="margin-top:8px;color:var(--ink-soft);line-height:1.65;">2분이면 끝나요~<br>① 이번 기수 목표 한 줄<br>② 다음 주에 써먹을 장면 하나<br>③ 미팅에서 써볼 문장 1개 (이번 주 첨삭 문장에서 탭 한 번!)</div>'
     + '<button class="btn btn-primary btn-full" style="margin-top:16px;" onclick="window.__goMeetingPrep(\'' + mid + '\')">지금 채우러 가기 →</button>'
@@ -38106,16 +38112,16 @@ function GradPopupModal() {
     <div style="padding:14px 18px 4px;">
       <div style="padding:14px;border-radius:16px;background:linear-gradient(135deg,#FFF7EC 0%,#FBE8CE 100%);border:1.5px solid #C8963F;">
         <div style="display:flex;align-items:center;gap:6px;">
-          <span style="padding:3px 9px;border-radius:50px;background:#126E6B;color:#fff;font-size:10.5px;font-weight:800;">가장 중요</span>
-          <span style="font-size:11px;font-weight:800;color:#126E6B;">복습하는 법</span>
+          <span style="padding:3px 9px;border-radius:50px;background:#2749A6;color:#fff;font-size:10.5px;font-weight:800;">가장 중요</span>
+          <span style="font-size:11px;font-weight:800;color:#2749A6;">복습하는 법</span>
         </div>
         <div style="margin-top:8px;font-size:14px;font-weight:800;color:var(--ink);line-height:1.5;">단어집 PDF 를 AI 에 넣고<br>매일 3개씩 받아보세요</div>
         <div style="margin-top:7px;font-size:12px;color:var(--ink-soft);line-height:1.7;">
           단어집을 혼자 다시 펴보는 건 잘 안 됩니다. 대신 ChatGPT 나 Claude 에 <b>PDF 를 올리고</b> 아래 문장을 그대로 붙여넣으세요.
           매일 3개씩, 내 직무에 맞는 예문으로 다시 만들어줍니다. 60개를 20일에 한 번 더 도는 셈이에요.
         </div>
-        <button onclick="window.__copyGradPrompt(this)" style="margin-top:10px;width:100%;background:#126E6B;color:#fff;border:none;border-radius:12px;padding:12px;font-size:13px;font-weight:800;cursor:pointer;">📋 AI 에 붙여넣을 문장 복사</button>
-        <button onclick="window.__openGradDrive()" style="margin-top:7px;width:100%;background:#fff;border:1px solid #C8963F;color:#126E6B;border-radius:12px;padding:11px;font-size:12.5px;font-weight:800;cursor:pointer;">📘 단어집 PDF 받으러 가기 →</button>
+        <button onclick="window.__copyGradPrompt(this)" style="margin-top:10px;width:100%;background:#2749A6;color:#fff;border:none;border-radius:12px;padding:12px;font-size:13px;font-weight:800;cursor:pointer;">📋 AI 에 붙여넣을 문장 복사</button>
+        <button onclick="window.__openGradDrive()" style="margin-top:7px;width:100%;background:#fff;border:1px solid #C8963F;color:#2749A6;border-radius:12px;padding:11px;font-size:12.5px;font-weight:800;cursor:pointer;">📘 단어집 PDF 받으러 가기 →</button>
         <div style="margin-top:7px;font-size:10.5px;color:var(--muted);line-height:1.55;">PDF 는 18일 이상 학습 + 파이널 완료 시 열려요. 아직이면 파이널부터 보고 오세요!</div>
       </div>
       ${sec(2, '내가 쓴 문장은 노션으로 옮겨두세요', '4주 동안 직접 쓴 문장이 전부 남아 있어요. 페이지는 1년 열어두지만, 내 문장만큼은 내 공간에 두는 게 안전합니다. <b>설정 → 내 문장 내보내기</b> 를 누르면 노션에 붙여넣을 수 있는 형태로 한 번에 나와요.')}
@@ -38900,7 +38906,7 @@ function DonePopupModal() {
         <button onclick="window.__doneNav(1)" ${previewDay >= 20 ? 'disabled' : ''} style="flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;cursor:pointer;${previewDay >= 20 ? 'opacity:0.4;' : ''}">다음 Day ▶</button>
       </div>` : ''}
     <div style="padding:14px 18px 18px;display:grid;gap:8px;">
-      <button onclick="window.__openShareCard(${previewDay})" style="width:100%;background:linear-gradient(135deg,#126E6B,#1A9A96);color:#fff;border:none;border-radius:14px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;">📸 오늘 인증 카드 받기 · 공유</button>
+      <button onclick="window.__openShareCard(${previewDay})" style="width:100%;background:linear-gradient(135deg,#2749A6,#3B6FE0);color:#fff;border:none;border-radius:14px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;">📸 오늘 인증 카드 받기 · 공유</button>
       <button onclick="window.__closeDonePopup()" style="width:100%;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13.5px;font-weight:700;cursor:pointer;">${isPreview ? '닫기' : '다음에요'}</button>
     </div>`;
   overlay.appendChild(card);
@@ -39077,7 +39083,7 @@ function __drawShareCardC(ctx, W, H, dt) {
   const M = 96, TW = W - M * 2;
 
   // 상단: 무엇인지 한 줄 + 작은 도장
-  ctx.textAlign = 'left'; ctx.fillStyle = '#1A9A96'; ctx.font = __scFont(700, 26, true);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#3B6FE0'; ctx.font = __scFont(700, 26, true);
   ctx.fillText('BUSINESS ENGLISH', M, 150);
   ctx.fillStyle = '#5B4A32'; ctx.font = __scFont(700, 34, false);
   ctx.fillText('오늘 외국계에서 쓰는 표현', M, 200);
@@ -39113,9 +39119,9 @@ function __drawShareCardC(ctx, W, H, dt) {
   const krLines = __scWrap(ctx, main.ex_kr || '', bw - pad * 2).slice(0, 2);
   const bh = pad + 30 + enLines.length * 50 + 18 + krLines.length * 42 + pad - 10;
   ctx.fillStyle = 'rgba(156,107,63,0.09)'; __scRoundRect(ctx, bx, y, bw, bh, 22); ctx.fill();
-  ctx.fillStyle = '#1A9A96'; ctx.fillRect(bx, y + 22, 6, bh - 44);
+  ctx.fillStyle = '#3B6FE0'; ctx.fillRect(bx, y + 22, 6, bh - 44);
   let yy = y + pad + 14;
-  ctx.fillStyle = '#1A9A96'; ctx.font = __scFont(700, 22, true); ctx.fillText('IN A MEETING', bx + pad, yy); yy += 40;
+  ctx.fillStyle = '#3B6FE0'; ctx.font = __scFont(700, 22, true); ctx.fillText('IN A MEETING', bx + pad, yy); yy += 40;
   ctx.fillStyle = '#2A1F14'; ctx.font = __scFont(600, 36, false);
   enLines.forEach((ln) => { ctx.fillText(ln, bx + pad, yy); yy += 50; });
   yy += 8;
@@ -39129,7 +39135,7 @@ function __drawShareCardC(ctx, W, H, dt) {
       const sents = nu.replace(/([.!?。])\s+/g, '$1').split('').filter(Boolean);
       const pick = (sents[0] || '') + (sents[1] && (sents[0].length + sents[1].length) < 110 ? ' ' + sents[1] : '');
       let ny = y + bh + 70;
-      ctx.textAlign = 'left'; ctx.fillStyle = '#1A9A96'; ctx.font = __scFont(700, 22, true);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#3B6FE0'; ctx.font = __scFont(700, 22, true);
       ctx.fillText('WHEN TO USE', M, ny); ny += 44;
       ctx.fillStyle = '#5B4A32'; ctx.font = __scFont(500, 30, false);
       const maxLines = Math.max(0, Math.floor((H - 200 - ny) / 44));
@@ -39147,7 +39153,7 @@ function __drawShareCardC(ctx, W, H, dt) {
   const sw = ctx.measureText(streakTxt).width;
   ctx.fillStyle = '#8A7A5C'; ctx.font = __scFont(500, 24, false);
   ctx.fillText(`${dt.name} · ${dt.dateStr}`, M + sw + 22, fy);
-  ctx.textAlign = 'right'; ctx.fillStyle = '#1A9A96'; ctx.font = __scFont(700, 24, true);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#3B6FE0'; ctx.font = __scFont(700, 24, true);
   ctx.fillText(`youbuddy.co.kr · ${SHARE_CARD_HASHTAG}`, W - M, fy);
 }
 
@@ -39303,7 +39309,7 @@ function ShareCardModal() {
       인스타 스토리에 올리고 <b style="color:var(--orange-dark);">${SHARE_CARD_HASHTAG}</b> 태그해주세요.<br/>버디가 스토리에서 소개할게요 🧡
     </div>
     <div style="padding:12px 18px 18px;display:grid;gap:8px;">
-      <button onclick="window.__shareShareCard()" ${s.loading ? 'disabled' : ''} style="width:100%;background:linear-gradient(135deg,#126E6B,#1A9A96);color:#fff;border:none;border-radius:14px;padding:14px;font-size:14.5px;font-weight:800;cursor:pointer;${s.loading ? 'opacity:0.5;' : ''}">공유하기</button>
+      <button onclick="window.__shareShareCard()" ${s.loading ? 'disabled' : ''} style="width:100%;background:linear-gradient(135deg,#2749A6,#3B6FE0);color:#fff;border:none;border-radius:14px;padding:14px;font-size:14.5px;font-weight:800;cursor:pointer;${s.loading ? 'opacity:0.5;' : ''}">공유하기</button>
       <button onclick="window.__downloadShareCard()" ${s.loading ? 'disabled' : ''} style="width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;font-weight:700;cursor:pointer;${s.loading ? 'opacity:0.5;' : ''}">이미지만 저장</button>
     </div>`;
   overlay.appendChild(card);
@@ -39379,7 +39385,7 @@ function __ptGuideHtml() {
         + '<div style="min-width:0;"><div style="font-size:14px;font-weight:800;color:var(--ink);">' + t + '</div>'
         + (sub ? '<div class="t-small" style="margin-top:2px;color:var(--ink-soft);line-height:1.5;">' + sub + '</div>' : '') + '</div></div>';
       return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
-        + '<span style="font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;background:#EAF2FA;color:#126E6B;">⏱ 발표 7분 + 질의응답 3분</span>'
+        + '<span style="font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;background:#EAF2FA;color:#2749A6;">⏱ 발표 7분 + 질의응답 3분</span>'
         + '<span style="font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;background:#F3EEFF;color:#5C53A5;">Week 2~4 중 1회</span></div>'
         + '<div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">'
         + step(1, '발표 가능한 날, 자리를 잡는다', '앱에서 발표 신청이 곧 열려요 (주당 선착순)')
@@ -39510,15 +39516,15 @@ const WEEK1_DECK = [
           '<div style="padding:11px 13px;border-radius:13px;background:#FFFDF8;border:1px solid rgba(156,107,63,0.16);font-size:14px;font-weight:700;color:var(--ink);line-height:1.6;">' + t + '</div>').join('')
       + '</div>'
       + '<div style="margin-top:14px;padding:14px 16px;border-radius:14px;background:#EAF2FA;border:1px solid rgba(156,107,63,0.25);">'
-      + '<div style="font-size:12px;font-weight:800;color:#126E6B;">💡 비즈니스 영어가 뭘까요?</div>'
-      + '<div style="margin-top:8px;font-size:14px;line-height:1.9;color:var(--ink);">= <b>일이 되게끔 하는 영어</b><br>= 일은 주관적인 것, 그러므로 <b style="color:#126E6B;">자신에게 맞는 전략</b>이 중요합니다</div></div>' },
+      + '<div style="font-size:12px;font-weight:800;color:#2749A6;">💡 비즈니스 영어가 뭘까요?</div>'
+      + '<div style="margin-top:8px;font-size:14px;line-height:1.9;color:var(--ink);">= <b>일이 되게끔 하는 영어</b><br>= 일은 주관적인 것, 그러므로 <b style="color:#2749A6;">자신에게 맞는 전략</b>이 중요합니다</div></div>' },
 
   { section: '4주 기대치', kicker: '2 · 4주 동안', title: '솔직히, 4주 만에 완벽한 변신은 어려워요',
     script: '"솔직하게 말씀드릴게요. 4주 안에 완벽히 변신하는 건 어렵습니다. 대신 저는 여러분이 어떻게 전략적으로 공부하실지를 알려드려요."',
     html: '<div style="padding:14px 16px;border-radius:14px;background:#26331F;color:#ECEFE3;">'
       + '<div style="font-size:11px;letter-spacing:0.06em;color:#FBE7A1;font-weight:800;">HOWEVER!</div>'
       + '<div style="margin-top:8px;font-size:14.5px;font-weight:800;line-height:1.7;">저는 여러분이 <span style="color:#FBE7A1;">어떻게 전략적으로 공부하실지</span>를 알려드리고 있어요.</div></div>'
-      + '<div style="margin-top:14px;font-size:12px;font-weight:800;color:#126E6B;">📌 이 두 곳을 이렇게 써주세요</div>'
+      + '<div style="margin-top:14px;font-size:12px;font-weight:800;color:#2749A6;">📌 이 두 곳을 이렇게 써주세요</div>'
       + '<div style="margin-top:8px;display:flex;flex-direction:column;gap:9px;">'
       + [['🎥', '이 미팅', '배우는 자리가 아니라 <b>입 밖으로 내보는 자리</b>예요. 제가 가르치는 게 아니라, 여러분이 말할 환경을 만듭니다. 틀린 채로 말해도 아무도 안 놀라요.'],
          ['💬', '단톡방', '녹음을 올리는 곳이자 <b>질문·플래깅을 아무 때나 던지는 곳</b>이에요. "이거 이상한데?" "이런 게 있으면 좋겠다" 전부 환영입니다.'],
@@ -39529,18 +39535,18 @@ const WEEK1_DECK = [
             + '<div class="t-small" style="margin-top:3px;color:var(--ink-soft);line-height:1.65;">' + x[2] + '</div></div></div>'; }).join('')
       + '</div>'
       + '<div style="margin-top:14px;padding:14px 16px;border-radius:14px;background:#EAF2FA;border:1px solid rgba(156,107,63,0.25);">'
-      + '<div style="font-size:12px;font-weight:800;color:#126E6B;">✨ 4주 특별 강의 로드맵</div>'
+      + '<div style="font-size:12px;font-weight:800;color:#2749A6;">✨ 4주 특별 강의 로드맵</div>'
       + '<div style="margin-top:8px;font-size:13.5px;line-height:1.9;color:var(--ink);">2주차 · <b>위기 대응</b> (급한 불 끄는 영어)<br>3주차 · <b>스몰톡</b> (다양한 상황으로 가져옵니다 ㅎㅎ 기대 부탁드려요~)<br>4주차 · <b>전체 어휘 랩업</b> + 단어 빙고</div></div>' },
 
   { section: '도와드릴 것', kicker: '3 · 제 역할', title: '제가 도와드릴 수 있는 건 이거예요',
     script: '"여러분 중엔 이미 본인만의 커리큘럼이 있는 분도, 아직 없는 분도 계실 거예요. 둘 다 괜찮습니다. 각각 이렇게 도와드려요."',
     html: '<div style="display:flex;flex-direction:column;gap:12px;">'
       + '<div style="padding:14px 16px;border-radius:14px;background:#FFFDF8;border:1px solid rgba(156,107,63,0.22);">'
-      + '<div style="font-size:14.5px;font-weight:800;color:#126E6B;">1️⃣ 본인만의 커리큘럼이 있다</div>'
+      + '<div style="font-size:14.5px;font-weight:800;color:#2749A6;">1️⃣ 본인만의 커리큘럼이 있다</div>'
       + '<div style="margin-top:6px;font-size:13.5px;color:var(--ink);line-height:1.75;">→ 그 일정에 맞춰 <b>전략적으로 도와드립니다.</b></div>'
       + '<div style="margin-top:10px;padding:11px 13px;border-radius:12px;background:#EAF2FA;font-size:12.5px;color:var(--ink-soft);line-height:1.75;">📎 지난 7기 T님은 10월에 중요한 발표가 있으셨어요. 그 날짜에 맞춰 Q&amp;A를 연습하셨고, 유비챌로 매일 답변을 녹음해서 올리셨습니다.</div></div>'
       + '<div style="padding:14px 16px;border-radius:14px;background:#FFFDF8;border:1px solid rgba(156,107,63,0.22);">'
-      + '<div style="font-size:14.5px;font-weight:800;color:#126E6B;">2️⃣ 아직 없다 · 괜찮아요</div>'
+      + '<div style="font-size:14.5px;font-weight:800;color:#2749A6;">2️⃣ 아직 없다 · 괜찮아요</div>'
       + '<div style="margin-top:8px;font-size:13.5px;color:var(--ink);line-height:1.85;">· 지금 뭐가 우선순위인지<br>· 어떤 상황이 가장 두려운지<br>이걸 같이 얘기하면서 방향을 잡고, <b>매주 1회 연습할 환경</b>을 만들어드려요.</div></div>'
       + '</div>'
       + '<div style="margin-top:14px;padding:14px 16px;border-radius:14px;background:#26331F;color:#ECEFE3;">'
@@ -39550,22 +39556,22 @@ const WEEK1_DECK = [
     checks: ['자기소개 4문장 (템플릿대로, 영어로!)', '이번 4주 목표를 한 줄로 확정'],
     script: '"이제 서로를 알아야 제가 도와드릴 수 있겠죠? 길게 안 해요, 딱 네 문장입니다. 이 소개로 앞으로 함께할 동료의 분야랑 리스닝 카테고리까지 같이 예측할 수 있어요."',
     html: '<div style="padding:14px 16px;border-radius:14px;background:#EAF2FA;border:1px solid rgba(156,107,63,0.25);">'
-      + '<div style="font-size:12px;font-weight:800;color:#126E6B;">🗣️ 자기소개 4문장 템플릿</div>'
+      + '<div style="font-size:12px;font-weight:800;color:#2749A6;">🗣️ 자기소개 4문장 템플릿</div>'
       + '<div style="margin-top:9px;font-family:var(--font-mono);font-size:13.5px;line-height:2;color:var(--ink);">'
       + '1. I&rsquo;m currently working/studying in ___.<br>'
       + '2. I usually use English when ___.<br>'
       + '3. The hardest part for me is ___.<br>'
       + '4. During this challenge, I want to practice ___.</div></div>'
       + '<details style="margin-top:12px;border-radius:14px;background:#FFFDF8;border:1px solid rgba(156,107,63,0.22);overflow:hidden;">'
-      + '<summary style="cursor:pointer;padding:12px 14px;font-size:13.5px;font-weight:800;color:#126E6B;list-style:none;">🙋 버디 예시 · 제가 먼저 해볼게요 (눌러서 펼치기)</summary>'
+      + '<summary style="cursor:pointer;padding:12px 14px;font-size:13.5px;font-weight:800;color:#2749A6;list-style:none;">🙋 버디 예시 · 제가 먼저 해볼게요 (눌러서 펼치기)</summary>'
       + '<div style="padding:0 14px 14px;">'
       + '<div style="display:flex;flex-direction:column;gap:7px;">' + '<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#FFFDF8;border:1px solid rgba(156,107,63,0.16);"><span style="flex-shrink:0;width:22px;height:22px;border-radius:7px;background:var(--orange);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;">1</span><div style="min-width:0;"><div style="font-family:var(--font-mono);font-size:13px;line-height:1.65;color:var(--ink);">I&rsquo;m currently running a business English challenge for Korean professionals.</div><div class="t-small" style="margin-top:3px;color:var(--muted);">직무를 한 줄로</div></div></div><div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#FFFDF8;border:1px solid rgba(156,107,63,0.16);"><span style="flex-shrink:0;width:22px;height:22px;border-radius:7px;background:var(--orange);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;">2</span><div style="min-width:0;"><div style="font-family:var(--font-mono);font-size:13px;line-height:1.65;color:var(--ink);">I usually use English when I create business English content, prepare meeting scripts, and support learners with real workplace situations.</div><div class="t-small" style="margin-top:3px;color:var(--muted);">언제 쓰는지 · 장면 3개</div></div></div><div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#FFFDF8;border:1px solid rgba(156,107,63,0.16);"><span style="flex-shrink:0;width:22px;height:22px;border-radius:7px;background:var(--orange);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;">3</span><div style="min-width:0;"><div style="font-family:var(--font-mono);font-size:13px;line-height:1.65;color:var(--ink);">The hardest part for me is balancing everything while still making sure each learner gets practical, personalized support.</div><div class="t-small" style="margin-top:3px;color:var(--muted);">제일 어려운 것 (솔직하게)</div></div></div><div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#FFFDF8;border:1px solid rgba(156,107,63,0.16);"><span style="flex-shrink:0;width:22px;height:22px;border-radius:7px;background:var(--orange);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;">4</span><div style="min-width:0;"><div style="font-family:var(--font-mono);font-size:13px;line-height:1.65;color:var(--ink);">During this challenge, I want to practice leading meetings in a clear, warm, and confident way.</div><div class="t-small" style="margin-top:3px;color:var(--muted);">4주 동안 연습할 것</div></div></div>' + '</div>'
       + '<div style="margin:12px 0 6px;text-align:center;color:#9DBCA9;font-size:15px;line-height:1;">↓</div>'
       + '<div style="font-size:12px;font-weight:800;color:var(--orange-dark);">→ 유버디의 세부 목표</div>'
       + '<div class="t-small" style="margin:3px 0 8px;color:var(--ink-soft);line-height:1.6;">4번 문장은 아직 뭉뚱그려져 있어요. 이걸 셀 수 있게 쪼개면 이렇게 됩니다.</div>'
-      + '<div style="font-size:11.5px;font-weight:800;color:#126E6B;margin-bottom:5px;">이번 4주</div>'
+      + '<div style="font-size:11.5px;font-weight:800;color:#2749A6;margin-bottom:5px;">이번 4주</div>'
       + '<div style="display:flex;flex-direction:column;gap:6px;">' + '<div style="padding:9px 12px;border-radius:11px;background:#fff;border:1px solid rgba(156,107,63,0.18);font-size:13px;color:var(--ink);line-height:1.6;">매주 미팅 오프닝을 대본 없이 영어로 연다</div><div style="padding:9px 12px;border-radius:11px;background:#fff;border:1px solid rgba(156,107,63,0.18);font-size:13px;color:var(--ink);line-height:1.6;">슬라이드 넘길 때 쓰는 transition 문장 5개를 입에 붙인다</div><div style="padding:9px 12px;border-radius:11px;background:#fff;border:1px solid rgba(156,107,63,0.18);font-size:13px;color:var(--ink);line-height:1.6;">발표 끝나고 피드백 첫 마디를 영어로 던진다</div>' + '</div>'
-      + '<div style="font-size:11.5px;font-weight:800;color:#126E6B;margin:10px 0 5px;">이번 주 (딱 이만큼만)</div>'
+      + '<div style="font-size:11.5px;font-weight:800;color:#2749A6;margin:10px 0 5px;">이번 주 (딱 이만큼만)</div>'
       + '<div style="display:flex;flex-direction:column;gap:6px;">' + '<div style="padding:9px 12px;border-radius:11px;background:#fff;border:1px solid rgba(156,107,63,0.18);font-size:13px;color:var(--ink);line-height:1.6;">오늘 자기소개 4문장을 대본 없이 말한다</div><div style="padding:9px 12px;border-radius:11px;background:#fff;border:1px solid rgba(156,107,63,0.18);font-size:13px;color:var(--ink);line-height:1.6;">막혔을 때 "Let me say that in Korean." 을 실제로 한 번 써본다</div>' + '</div>'
       + '<div style="margin-top:11px;padding:10px 12px;border-radius:11px;background:#FFF7EC;border:1px solid rgba(156,107,63,0.2);font-size:12.5px;color:var(--ink);line-height:1.7;">💡 보시면 알겠지만 <b>4주 목표는 크게, 이번 주 목표는 아주 작게</b> 잡았어요. 이번 주 건 오늘 안에 끝낼 수 있는 크기여야 합니다.</div>'
       + '</div></details>'
@@ -39623,7 +39629,7 @@ const WEEK1_DECK = [
           return '<div style="padding:11px 13px;border-radius:13px;background:#FFFDF8;border:1px solid rgba(156,107,63,0.16);font-size:14px;font-weight:700;color:var(--ink);line-height:1.6;">' + t + '</div>'; }).join('')
       + '</div>'
       + '<div style="margin-top:14px;padding:14px 16px;border-radius:14px;background:#EAF2FA;border:1px solid rgba(156,107,63,0.25);">'
-      + '<div style="font-size:11px;letter-spacing:0.06em;color:#126E6B;font-weight:800;">WEEK 2 · 🚨 위기 대응</div>'
+      + '<div style="font-size:11px;letter-spacing:0.06em;color:#2749A6;font-weight:800;">WEEK 2 · 🚨 위기 대응</div>'
       + '<div style="margin-top:8px;font-size:13px;color:var(--ink);line-height:1.85;">① 캐치업 → ② 급한 불 끄는 영어 롤플레잉 → ③ 발표 + 피드백</div>'
       + '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(156,107,63,0.25);font-size:12.5px;color:var(--ink-soft);line-height:1.7;">🍬 맛보기: "Let me get back to you on that." · "We\'re on it." · "Just to set expectations..."</div></div>' },
 
@@ -39730,7 +39736,7 @@ const WEEK2_SIM = [
 ];
 const WEEK2_ROLEPLAY_SLIDES = WEEK2_HUMOR_GROUPS.map((g, i) => ({
   section: '표현 롤플레잉', kicker: '1 · 롤플레잉 ' + (i + 1) + ' / ' + WEEK2_HUMOR_GROUPS.length, title: g.sit,
-  html: '<div style="padding:13px 15px;border-radius:14px;background:#EAF2FA;border:1px solid rgba(156,107,63,0.22);"><div style="font-size:11.5px;font-weight:800;color:#126E6B;letter-spacing:0.04em;">🎬 상황</div><div style="margin-top:5px;font-size:13.5px;color:var(--ink);line-height:1.6;">' + escapeHtml(g.scenario) + '</div></div>'
+  html: '<div style="padding:13px 15px;border-radius:14px;background:#EAF2FA;border:1px solid rgba(156,107,63,0.22);"><div style="font-size:11.5px;font-weight:800;color:#2749A6;letter-spacing:0.04em;">🎬 상황</div><div style="margin-top:5px;font-size:13.5px;color:var(--ink);line-height:1.6;">' + escapeHtml(g.scenario) + '</div></div>'
     + '<div style="margin-top:12px;font-size:12px;font-weight:800;color:var(--ink);">🗣️ 쓸 표현</div>'
     + '<div style="margin-top:6px;display:flex;flex-direction:column;gap:6px;">'
     + g.lines.map((l) => '<div style="padding:8px 11px;border-radius:11px;background:#FFFDF8;border:1px solid rgba(156,107,63,0.14);"><div style="font-size:13.5px;font-family:var(--font-mono);color:var(--orange-dark);font-weight:700;">' + escapeHtml(l.en) + '</div><div style="font-size:11.5px;color:var(--ink-soft);margin-top:1px;">' + escapeHtml(l.kr) + '</div></div>').join('')
@@ -39844,11 +39850,11 @@ const WEEK2_CRISIS_DRILLS = [
 ];
 const WEEK2_CRISIS_SLIDES = WEEK2_CRISIS_DRILLS.map((g, i) => ({
   section: '위기 대응 롤플레잉', kicker: '1 · 상황 ' + (i + 1) + ' / ' + WEEK2_CRISIS_DRILLS.length, title: g.emoji + ' ' + g.cat,
-  html: '<div style="padding:12px 14px;border-radius:13px;background:#EAF2FA;border:1px solid rgba(156,107,63,0.3);font-size:13px;color:#126E6B;line-height:1.65;"><b>🎬 상황</b><br>' + escapeHtml(g.scene) + '</div>'
+  html: '<div style="padding:12px 14px;border-radius:13px;background:#EAF2FA;border:1px solid rgba(156,107,63,0.3);font-size:13px;color:#2749A6;line-height:1.65;"><b>🎬 상황</b><br>' + escapeHtml(g.scene) + '</div>'
     + '<div style="margin-top:10px;padding:12px 14px;border-radius:13px;background:#FBEEEC;border:1px solid rgba(214,69,69,0.25);"><div style="font-size:11px;font-weight:800;color:#C0392B;">❌ 상대가 이렇게 던져요</div><div style="margin-top:4px;font-size:14px;font-weight:800;color:#7A2020;line-height:1.55;">' + escapeHtml(g.bad) + '</div></div>'
-    + '<div style="margin-top:10px;padding:12px 14px;border-radius:13px;background:#FFFDF8;border:1px solid rgba(156,107,63,0.2);"><div style="font-size:11px;font-weight:800;color:#126E6B;">🧩 템플릿 · 빈칸만 채워 말하세요</div><div style="margin-top:5px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.7;font-family:var(--font-mono);">' + escapeHtml(g.tmpl) + '</div></div>'
+    + '<div style="margin-top:10px;padding:12px 14px;border-radius:13px;background:#FFFDF8;border:1px solid rgba(156,107,63,0.2);"><div style="font-size:11px;font-weight:800;color:#2749A6;">🧩 템플릿 · 빈칸만 채워 말하세요</div><div style="margin-top:5px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.7;font-family:var(--font-mono);">' + escapeHtml(g.tmpl) + '</div></div>'
     + '<div style="margin-top:10px;padding:12px 14px;border-radius:13px;background:#EAF3DE;border:1px solid rgba(107,142,78,0.3);"><div style="font-size:11px;font-weight:800;color:#3B6D11;">✅ 예시 답</div><div style="margin-top:4px;font-size:13.5px;font-weight:700;color:#274D0B;line-height:1.65;">' + escapeHtml(g.good) + '</div></div>'
-    + '<div style="margin-top:8px;">' + g.chips.map((c) => '<span style="display:inline-block;margin:3px 3px 0 0;padding:3px 10px;border-radius:999px;background:rgba(156,107,63,0.10);color:#126E6B;font-size:11px;font-weight:800;">' + escapeHtml(c) + '</span>').join('') + '</div>'
+    + '<div style="margin-top:8px;">' + g.chips.map((c) => '<span style="display:inline-block;margin:3px 3px 0 0;padding:3px 10px;border-radius:999px;background:rgba(156,107,63,0.10);color:#2749A6;font-size:11px;font-weight:800;">' + escapeHtml(c) + '</span>').join('') + '</div>'
     + '<div style="margin-top:9px;padding:10px 13px;border-radius:12px;background:#FFF7EC;font-size:12px;color:var(--ink);line-height:1.6;">👥 진행: 운영자가 ❌를 연기 → 한 명씩 템플릿 빈칸을 <b>본인 회사 상황</b>으로 채워 소리내기 → ✅와 비교 후 한 번 더.</div>',
   bank: [],
   bankKey: 'w2crisis' + i,
@@ -39952,9 +39958,9 @@ const WEEK3_SMALLTALK = [
 const WEEK3_SMALLTALK_SLIDES = WEEK3_SMALLTALK.map((g, i) => ({
   section: '스몰톡 시뮬레이션', kicker: '2 · 상황 ' + (i + 1) + ' / ' + WEEK3_SMALLTALK.length + ' · 1:1 페어',
   title: g.emoji + ' ' + g.sit,
-  html: '<div style="padding:12px 14px;border-radius:13px;background:#EAF2FA;border:1px solid rgba(156,107,63,0.3);font-size:13px;color:#126E6B;line-height:1.65;"><b>🎬 상황</b><br>' + escapeHtml(g.scene) + '</div>'
+  html: '<div style="padding:12px 14px;border-radius:13px;background:#EAF2FA;border:1px solid rgba(156,107,63,0.3);font-size:13px;color:#2749A6;line-height:1.65;"><b>🎬 상황</b><br>' + escapeHtml(g.scene) + '</div>'
     + '<div style="margin-top:10px;padding:12px 14px;border-radius:13px;background:#FBEEEC;border:1px solid rgba(214,69,69,0.25);"><div style="font-size:11px;font-weight:800;color:#C0392B;">🗣️ 상대가 이렇게 물어요</div><div style="margin-top:4px;font-size:14.5px;font-weight:800;color:#7A2020;line-height:1.55;">' + escapeHtml(g.ask) + '</div></div>'
-    + '<div style="margin-top:10px;padding:12px 14px;border-radius:13px;background:#FFFDF8;border:1px solid rgba(156,107,63,0.2);"><div style="font-size:11px;font-weight:800;color:#126E6B;">🧩 이 순서로 말하면 돼요</div><div style="margin-top:5px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.7;font-family:var(--font-mono);">' + escapeHtml(g.tmpl) + '</div><div style="margin-top:6px;font-size:12px;color:var(--ink-soft);line-height:1.55;">💡 ' + escapeHtml(g.how) + '</div></div>'
+    + '<div style="margin-top:10px;padding:12px 14px;border-radius:13px;background:#FFFDF8;border:1px solid rgba(156,107,63,0.2);"><div style="font-size:11px;font-weight:800;color:#2749A6;">🧩 이 순서로 말하면 돼요</div><div style="margin-top:5px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.7;font-family:var(--font-mono);">' + escapeHtml(g.tmpl) + '</div><div style="margin-top:6px;font-size:12px;color:var(--ink-soft);line-height:1.55;">💡 ' + escapeHtml(g.how) + '</div></div>'
     + '<div style="margin-top:10px;padding:12px 14px;border-radius:13px;background:#EAF3DE;border:1px solid rgba(107,142,78,0.3);"><div style="font-size:11px;font-weight:800;color:#3B6D11;">✅ 예시</div><div style="margin-top:4px;font-size:13.5px;font-weight:700;color:#274D0B;line-height:1.65;">' + escapeHtml(g.good) + '</div></div>'
     + '<div style="margin-top:8px;padding:10px 13px;border-radius:12px;background:#FFF7EC;font-size:12px;color:var(--ink);line-height:1.6;">' + escapeHtml(g.why) + '</div>'
     + '<details style="margin-top:9px;"><summary style="cursor:pointer;font-size:12px;font-weight:800;color:var(--orange-dark);">다른 답변 3개 보기</summary>'
@@ -40293,7 +40299,7 @@ function MeetingDeckPage() {
           const tk = mm && mm.goal ? splitGoalAndTasks(mm.goal).tasks : [];
           if (tk.length) prevTask = tk[tk.length - 1].replace(/^🎯\s*/, '');
         } catch (e) {}
-        body += '<div style="font-size:12px;font-weight:800;color:#126E6B;margin:' + (i ? '10px' : '2px') + ' 0 3px;">' + escapeHtml(__rosterDisplayName(m)) + ' 님</div>'
+        body += '<div style="font-size:12px;font-weight:800;color:#2749A6;margin:' + (i ? '10px' : '2px') + ' 0 3px;">' + escapeHtml(__rosterDisplayName(m)) + ' 님</div>'
           + (prevTask
             ? '<div style="margin:0 0 4px;padding:6px 10px;border-radius:9px;background:rgba(154,139,115,0.08);font-size:11.5px;color:var(--ink-soft);line-height:1.5;">↩︎ 지난주: ' + escapeHtml(prevTask) + '</div>'
             : '<div style="margin:0 0 4px;font-size:11px;color:var(--muted);">↩︎ 지난주 과제 없음 (불참·미지정)</div>')
@@ -40365,7 +40371,7 @@ function MeetingDeckPage() {
               + (x.ps.source === 'auto' ? '<span style="font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:8px;background:#FFF3E2;color:#9A6A1B;">자동 선정</span>' : '')
               + '</div>'
               + (x.ps.ko ? '<div style="margin-top:5px;font-size:12px;color:var(--ink-soft);">' + escapeHtml(x.ps.ko) + '</div>' : '')
-              + '<div style="margin-top:5px;font-size:16.5px;font-family:var(--font-mono);font-weight:700;color:#126E6B;line-height:1.5;">' + escapeHtml(x.ps.en) + '</div></div>';
+              + '<div style="margin-top:5px;font-size:16.5px;font-family:var(--font-mono);font-weight:700;color:#2749A6;line-height:1.5;">' + escapeHtml(x.ps.en) + '</div></div>';
           }).join('')
         + '</div>';
     }
@@ -40484,13 +40490,13 @@ function MeetingDeckPage() {
     const __wsList = Object.values(__wsBy);
     body += '<div style="margin-top:13px;padding:13px 14px;border-radius:14px;background:#F0F6FC;border:1px solid rgba(156,107,63,0.22);">'
       + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">'
-      + '<span style="font-size:12px;font-weight:800;color:#126E6B;">📝 이번 주 여러분이 쓴 문장</span>'
-      + '<button onclick="window.__wsForceRefresh(' + __wsD0 + ',' + __wsD1 + ')" style="font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid rgba(156,107,63,0.25);background:#fff;color:#126E6B;cursor:pointer;">↻ 새로고침</button></div>'
+      + '<span style="font-size:12px;font-weight:800;color:#2749A6;">📝 이번 주 여러분이 쓴 문장</span>'
+      + '<button onclick="window.__wsForceRefresh(' + __wsD0 + ',' + __wsD1 + ')" style="font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid rgba(156,107,63,0.25);background:#fff;color:#2749A6;cursor:pointer;">↻ 새로고침</button></div>'
       + (__wsList.length
         ? '<div style="margin-top:9px;display:flex;flex-direction:column;gap:7px;">' + __wsList.map(function (x) {
             return '<div style="padding:9px 12px;border-radius:11px;background:#fff;border:1px solid rgba(156,107,63,0.14);">'
               + '<div style="font-size:11.5px;font-weight:800;color:var(--ink-soft);">' + escapeHtml(x.name) + (x.picked ? ' · <span style="color:#3B6D11;">✅ 직접 고른 문장</span>' : ' · Day ' + x.day + (x.word ? ' · ' + escapeHtml(x.word) : '')) + '</div>'
-              + '<div style="margin-top:3px;font-size:13.5px;font-family:var(--font-mono);font-weight:700;color:#126E6B;line-height:1.5;">' + escapeHtml(x.en) + '</div></div>';
+              + '<div style="margin-top:3px;font-size:13.5px;font-family:var(--font-mono);font-weight:700;color:#2749A6;line-height:1.5;">' + escapeHtml(x.en) + '</div></div>';
           }).join('') + '</div>'
         : '<div style="margin-top:8px;font-size:12.5px;color:var(--ink-soft);">' + (__wsLoading ? '문장 불러오는 중이에요...' : '이번 주 제출된 문장이 아직 없어요.') + '</div>')
       + '</div>';
@@ -40534,7 +40540,7 @@ function MeetingDeckPage() {
       body += '<div style="padding:11px 13px;border-radius:12px;background:rgba(154,139,115,0.1);border:1px dashed rgba(154,139,115,0.35);font-size:12.5px;color:var(--muted);">프리미엄 멤버 확정 후 자동으로 입력칸이 생겨요 (MEMBER_DIRECTORY).</div>';
     } else {
       roster.forEach((m) => {
-        body += '<div style="font-size:12px;font-weight:800;color:#126E6B;margin:10px 0 2px;">' + escapeHtml(__rosterDisplayName(m)) + ' 님</div>'
+        body += '<div style="font-size:12px;font-weight:800;color:#2749A6;margin:10px 0 2px;">' + escapeHtml(__rosterDisplayName(m)) + ' 님</div>'
           + fld('w_' + m.id + '_goal', '다음 주에 써먹을 장면 한 줄') + fld('w_' + m.id + '_rev', '어떻게 복습할지');
       });
       body += '<button class="btn btn-primary btn-full" style="margin-top:12px;" onclick="window.__deckSaveWrap()">💾 저장 · 멤버 목표에 추가</button>';
@@ -40597,7 +40603,7 @@ function VocabMapPopupModal() {
 
   // 2. 주별 색상 팔레트
   const palette = [
-    { fill: 'rgba(156,107,63,0.13)',  stroke: '#1A9A96', dot: '#1A9A96',  light: 'rgba(156,107,63,0.28)'  }, // W1 green
+    { fill: 'rgba(156,107,63,0.13)',  stroke: '#3B6FE0', dot: '#3B6FE0',  light: 'rgba(156,107,63,0.28)'  }, // W1 green
     { fill: 'rgba(234,88,12,0.11)',  stroke: '#EA580C', dot: '#EA580C',  light: 'rgba(234,88,12,0.25)'  }, // W2 orange
     { fill: 'rgba(79,70,229,0.11)',  stroke: '#4F46E5', dot: '#4F46E5',  light: 'rgba(79,70,229,0.25)'  }, // W3 indigo
     { fill: 'rgba(147,51,234,0.11)', stroke: '#9333EA', dot: '#9333EA',  light: 'rgba(147,51,234,0.25)' }, // W4 purple
@@ -40637,7 +40643,7 @@ function VocabMapPopupModal() {
 
   // 헤더
   const header = el('div', { style: {
-    background: 'linear-gradient(135deg,#126E6B 0%,#1A9A96 100%)',
+    background: 'linear-gradient(135deg,#2749A6 0%,#3B6FE0 100%)',
     padding: '20px 20px 14px', color: '#fff',
   }});
   header.innerHTML = `
