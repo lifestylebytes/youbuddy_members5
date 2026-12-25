@@ -39905,23 +39905,24 @@ const WEEK1_WARMUP = (() => {
   } catch (_e) {}
   return [];
 })();
-// COHORT-SLOT(manual): 회의 시뮬 12문항. 새 기수 단어 확정 후 재작성 필요.
+// 회의 시뮬 12문항. 12기 단어로 재작성 완료 (2026-12-26). 새 기수마다 다시 쓴다.
 // 재생성 절차: _archive/스킬/미팅킷/README.md 의 "시뮬 생성 프롬프트" 를 Claude 에게 그대로 요청.
 // 회의 시뮬 (Slide 5): 상황 + 상대방 대사 + 내가 채울 답 (표현은 첫 글자 힌트).
 // WEEK1_WARMUP 과 같은 순서라 패스(🔖) 인덱스·마무리 라이트닝이 그대로 호환됨.
 const WEEK1_SIM = [
-  { ko: '클라이언트 메일엔 "천천히 하셔도 돼요"인데, 이번 주에만 진행 상황을 두 번 물어봄', cue: "The email literally says 'no rush,' so we're fine, right?", pre: 'Well, if you ', ans: 'read between the lines', post: ', they want it this week.' },
-  { ko: '정식 제안 전에 영업팀 반응을 미리 보고 싶다', cue: 'Should we just send the official proposal now?', pre: "Not yet. Let's ", ans: 'put out some feelers', post: ' with the sales team first.' },
-  { ko: '미팅 내내 클라이언트가 애매한 리액션만 함', cue: 'So... are they in or out?', pre: "Honestly, I couldn't ", ans: 'get a clear read on', post: ' them today.' },
-  { ko: '두 제품을 묶어 파는 아이디어, 아직 확신은 없음', cue: 'Do you want to make this an official proposal?', pre: 'Not officially. Let me just ', ans: 'float an idea', post: ' at the all-hands and see the reaction.' },
-  { ko: '딜이 법무 검토에 몇 주째 묶여 있음, 공식 루트는 너무 느림', cue: "Legal says it'll take three more weeks.", pre: "Then let's ", ans: 'backchannel', post: ' with their VP and unstick it.' },
-  { ko: '금요일까지 될 것 같긴 한데, 리뷰 결과에 달려 있음', cue: 'Can you promise Friday?', pre: 'I can give you a ', ans: 'soft commit', post: " for Friday, I'll confirm after the review." },
-  { ko: '낙관적인 전망치가 그대로 승인될 분위기', cue: 'The forecast looks great. Approve it?', pre: "Don't take it ", ans: 'as presented', post: ". Let's ask what's behind the numbers." },
-  { ko: '다들 서버 오류만 파는데, 진짜 버그는 결제 쪽', cue: 'So the server error is the cause, right?', pre: "I think that's a ", ans: 'red herring', post: '. The real problem is in payments.' },
-  { ko: '한 달 새 단골 고객 두 명이 떠남', cue: 'Losing two loyal clients in one month... wow.', pre: 'Yeah, that was a real ', ans: 'wake-up call', post: ' for the whole team.' },
-  { ko: '계획엔 찬성, 단 예산은 3분기에 다시 봐야 함', cue: "So you're on board with the plan?", pre: 'Yes, ', ans: 'with one caveat', post: ': we revisit the budget in Q3.' },
-  { ko: '좋은 아이디어지만 분기 마감이라 지금은 때가 아님', cue: 'Should we kill this project then?', pre: "No, let's just ", ans: 'shelve it', post: " until Q4. It's not dead." },
-  { ko: '견적 일정이 너무 빡빡함, QA 변수도 있음', cue: 'Two weeks should be enough to quote them, right?', pre: 'Quote three weeks and ', ans: 'build in some slack', post: ' for QA.' },
+  // 12기 Day 1~4 단어 12문항 (2026-12-26)
+  { ko: "승인이 늦어질 것 같아 상대가 놀라지 않게 미리 알려줌", cue: "Anything I should know before the call?", pre: "Just a ", ans: "heads-up", post: ", the approval might take two more weeks." },
+  { ko: "아직 답이 안 왔지만 오는 대로 알려주겠다고 함", cue: "Any news from the client?", pre: "Not yet, but I'll ", ans: "keep you posted", post: "." },
+  { ko: "지금 시점에선 일정 변동이 없다고 답함", cue: "Is the March date still good?", pre: "", ans: "As of now", post: ", yes. Nothing has changed." },
+  { ko: "테스트가 늦어져 출시일이 밀렸다고 보고함", cue: "How's the launch looking?", pre: "The date ", ans: "slipped", post: " by two weeks because of testing." },
+  { ko: "부품이 늦어져 납품을 뒤로 미뤄야 함", cue: "Can we still deliver in March?", pre: "No, we need to ", ans: "push out", post: " the delivery to mid-April." },
+  { ko: "상대 쪽 승인이 아직 안 나서 진행을 못 함", cue: "Why hasn't this moved?", pre: "It's still ", ans: "pending", post: " approval on their side." },
+  { ko: "주문하면 받을 때까지 얼마나 걸리는지 물음", cue: "We'd like to order the custom parts.", pre: "Sure. What's the ", ans: "lead time", post: " you're expecting?" },
+  { ko: "검토를 맡기면 보통 얼마 만에 돌려받는지 답함", cue: "How fast can legal review this?", pre: "Their usual ", ans: "turnaround time", post: " is three business days." },
+  { ko: "수정본이 언제쯤 되는지 채팅으로 짧게 물음", cue: "I'm working on the revised draft now.", pre: "Great. Any ", ans: "ETA", post: "?" },
+  { ko: "혹시 모르니 일정에 여유를 넣자고 제안함", cue: "Should we promise them June 1?", pre: "Let's add a two-week ", ans: "buffer", post: " just in case." },
+  { ko: "계획에 검토 기간이 빠져 있다고 짚음", cue: "The plan says we finish in four weeks.", pre: "Did we ", ans: "factor in", post: " the review period?" },
+  { ko: "최악의 경우 언제까지 밀릴 수 있는지 답함", cue: "How bad could the delay get?", pre: "In the ", ans: "worst-case scenario", post: ", we're looking at June." },
 ];
 // TODO(7기): 유버디 예시 발표 영상 링크 받으면 채우기 (비어있으면 "카톡방에 공유" 문구로 표시)
 const PT_DEMO_VIDEO_URL = 'https://apple-libra-6af.notion.site/PT-3001fc05de1e80918fa3ddf7fb62111b'; // 유버디 예시 발표 (Notion 공개 페이지)
@@ -40256,40 +40257,40 @@ const WEEK2_HUMOR_GROUPS = [
 ];
 const WEEK2_HUMOR = WEEK2_HUMOR_GROUPS.flatMap((g) => g.lines);
 const WEEK2_WARMUP = [
-  { kr: "집단지성 (에 물어보기)", en: "Hive mind" },
-  { kr: "간단 투표로 팀 의견을 빠르게 모으기", en: "Quick poll" },
-  { kr: "안건을 일단 미뤄두다 (나중에 다시)", en: "Table it" },
-  { kr: "상대 주장의 최강 버전을 세우고 반박하다", en: "Steelman" },
-  { kr: "허점을 일부러 찾아 찔러보다", en: "Poke holes in" },
-  { kr: "그 지점을 더 깊이 파고들다", en: "Double-click on" },
-  { kr: "사소한 것에 과몰입해 논쟁하다", en: "Bikeshedding" },
-  { kr: "다 하려다 아무것도 못 하다", en: "Boil the ocean" },
-  { kr: "한 주제에 한없이 빠져들다", en: "Go down the rabbit hole" },
-  { kr: "이미 쓴 비용에 발목 잡히기 (매몰비용)", en: "Sunk cost" },
-  { kr: "분석만 하다 결정을 못 내리는 상태", en: "Analysis paralysis" },
-  { kr: "검토 없이 형식적으로 승인만 하다", en: "Rubber-stamp" },
-  { kr: "가정을 일부러 세게 두드려 검증하다", en: "Pressure-test" },
-  { kr: "'망했다 치고' 미리 원인을 점검하는 회의", en: "Pre-mortem" },
-  { kr: "문제가 커지기 전에 선수 치다", en: "Get ahead of" },
+  { kr: "절차를 서둘러 당기다", en: "Expedite" },
+  { kr: "일정을 앞당기다", en: "Bring forward" },
+  { kr: "잠깐 보류하고 기다리다", en: "Hold off" },
+  { kr: "후속으로 다시 연락하다", en: "Follow up" },
+  { kr: "답이 없는 건을 다시 재촉해 챙기다", en: "Chase up" },
+  { kr: "부담 없이 한 번 더 찌르기", en: "Nudge" },
+  { kr: "주장을 근거로 뒷받침하다", en: "Back up" },
+  { kr: "근거가 되는 첨부 자료", en: "Supporting documents" },
+  { kr: "사실이 맞는지 확인하다", en: "Verify" },
+  { kr: "다른 자료와 대조해 보다", en: "Cross-check" },
+  { kr: "두 자료 사이의 불일치", en: "Discrepancy" },
+  { kr: "아직 처리 안 되고 남아 있는", en: "Outstanding" },
+  { kr: "미리 알려주는 귀띔", en: "Heads-up" },
+  { kr: "요청부터 완료까지 걸리는 기간", en: "Lead time" },
+  { kr: "일정·재고의 여유분", en: "Buffer" },
 ];
 // COHORT-SLOT(manual): Week 2 회의 시뮬. WEEK2_WARMUP 과 같은 순서 (패스 인덱스 호환).
 const WEEK2_SIM = [
-  // 출제 범위 = Day 1~9 (미팅 시점까지 배운 단어만. Day 10은 미팅 다음날이라 제외 + W1 복습 3문항). 2026-08-19
-  { ko: '설명이 길어졌고, 상대는 결론만 궁금해함', cue: "So... what's the takeaway here?", pre: 'The ', ans: 'bottom line', post: " is we're shipping two weeks late." },
-  { ko: '임팩트가 크다고만 하면 안 믿어줌, 숫자로 말해야 함', cue: 'How big is the impact, roughly?', pre: 'Let me ', ans: 'put a number on it', post: ': about 12 percent of weekly users.' },
-  { ko: '미팅 못 온 동료가 한 줄 요약을 부탁함', cue: 'I missed the meeting. What happened?', pre: '', ans: 'In a nutshell', post: ', we are pivoting to the enterprise plan.' },
-  { ko: '이번 분기 성장이 진짜 잘한 건지 작년과 비교해 답함', cue: 'Is this growth actually good?', pre: "We're up 30 percent ", ans: 'year over year', post: '.' },
-  { ko: '전환율 2%가 잘하는 건지 기준이 필요함', cue: 'Is a 2 percent conversion rate good?', pre: "Let's ", ans: 'benchmark', post: ' it against the industry average.' },
-  { ko: '경쟁사 대비 어떤지 질문받음', cue: 'How do we compare to their product?', pre: 'Here is how we ', ans: 'stack up against', post: ' them on pricing.' },
-  { ko: '정확한 숫자는 없고 대략치만 말할 수 있음', cue: 'How many users signed up this week?', pre: 'Around two thousand, ', ans: 'give or take', post: ' a hundred.' },
-  { ko: '버퍼를 얼마나 잡을지, 경험칙으로 빠르게 답함', cue: 'How much buffer should we add?', pre: 'As a ', ans: 'rule of thumb', post: ', add 20 percent to every estimate.' },
-  { ko: '정식 분석은 아직, 어림 계산으로 감만 잡아줌', cue: 'Do we have the full analysis yet?', pre: 'Not yet, but a ', ans: 'back-of-the-envelope', post: ' calculation says it pays off within a year.' },
-  { ko: '출시 3일째인데 벌써 성패를 물어봄', cue: 'Is the new feature working?', pre: "It's ", ans: 'too early to tell', post: ', but early signals look good.' },
-  { ko: '매출은 아직 그대로, 먼저 움직이는 신호를 봐야 함', cue: 'Sales look flat this month.', pre: 'Watch signups instead. They are a ', ans: 'leading indicator', post: ' for next quarter.' },
-  { ko: '아직 확정 안 된 큰 딜을 계획에 넣자고 함', cue: 'Can we include the big deal in the forecast?', pre: "I wouldn't ", ans: 'bank on', post: ' it closing this quarter.' },
-  { ko: '(W1 복습) 상사가 프로젝트 진행 상황을 물어봄', cue: 'Can you update me on the project?', pre: "Here's ", ans: 'where things stand', post: ': design is done, dev starts Monday.' },
-  { ko: '(W1 복습) 새 팀원이 합류해서 그간 맥락을 알려줘야 함', cue: 'I just joined. What did I miss?', pre: 'Let me ', ans: 'bring you up to speed', post: ' on the project.' },
-  { ko: '(W1 복습) 문제 정리는 끝났고, 이제 실행 계획을 제시함', cue: 'So how do we tackle this?', pre: "Here's our ", ans: 'plan of attack', post: ' for the next two weeks.' },
+  // 12기 출제 범위 = Day 5~9 12문항 + W1 복습 3문항 (2026-12-26). WEEK2_WARMUP 과 같은 순서.
+  { ko: "승인 절차를 서둘러 달라고 정중히 요청함", cue: "The standard review takes ten days.", pre: "Is there any way to ", ans: "expedite", post: " it?" },
+  { ko: "회의를 더 이른 날로 옮기자고 제안함", cue: "The meeting is on Thursday.", pre: "Could we ", ans: "bring it forward", post: " to Tuesday?" },
+  { ko: "승인이 날 때까지 출고를 잠깐 멈추자고 함", cue: "Should we ship today?", pre: "Let's ", ans: "hold off", post: " until the approval comes in." },
+  { ko: "지난주에 요청한 자료 건으로 다시 연락함", cue: "Hi, what can I do for you?", pre: "I'm ", ans: "following up", post: " on the documents I requested last week." },
+  { ko: "답 없는 업체를 다시 재촉해 보겠다고 함", cue: "We still don't have the missing data.", pre: "I'll ", ans: "chase up", post: " the supplier today." },
+  { ko: "부담 없이 살짝 한 번 더 상기시킴", cue: "Sorry, which file was it again?", pre: "No worries. Just a gentle ", ans: "nudge", post: " on the one below." },
+  { ko: "주장을 받쳐줄 데이터가 있는지 물음", cue: "This change will cut costs by 20 percent.", pre: "Do you have data to ", ans: "back that up", post: "?" },
+  { ko: "금요일까지 근거 자료를 보내달라고 요청함", cue: "What do you need from us?", pre: "Could you send the ", ans: "supporting documents", post: " by Friday?" },
+  { ko: "스펙이 맞는지 제조사에 확인해 달라고 함", cue: "The spec sheet says 50 milligrams.", pre: "Can you ", ans: "verify", post: " that with the manufacturer?" },
+  { ko: "원본 보고서와 숫자를 대조해 봤다고 말함", cue: "Are these numbers right?", pre: "Yes, I ", ans: "cross-checked", post: " them against the original report." },
+  { ko: "두 버전의 내용이 서로 다르다고 짚음", cue: "Both versions look the same to me.", pre: "Actually, there's a ", ans: "discrepancy", post: " in section 3." },
+  { ko: "지난번 회의에서 아직 안 끝난 건이 있다고 말함", cue: "Are we done with last week's list?", pre: "Not quite. Two items are still ", ans: "outstanding", post: "." },
+  { ko: "(W1 복습) 승인이 늦어질 수 있다고 미리 귀띔함", cue: "Anything before we start?", pre: "Just a ", ans: "heads-up", post: ", the timeline may change." },
+  { ko: "(W1 복습) 주문부터 납품까지 걸리는 기간을 답함", cue: "When can we get the samples?", pre: "The ", ans: "lead time", post: " is about three weeks." },
+  { ko: "(W1 복습) 일정에 여유를 조금 넣어뒀다고 말함", cue: "Is the schedule too tight?", pre: "No, we built in a small ", ans: "buffer", post: "." },
 ];
 const WEEK2_ROLEPLAY_SLIDES = WEEK2_HUMOR_GROUPS.map((g, i) => ({
   section: '표현 롤플레잉', kicker: '1 · 롤플레잉 ' + (i + 1) + ' / ' + WEEK2_HUMOR_GROUPS.length, title: g.sit,
@@ -40443,22 +40444,22 @@ const CUSHION_DRILL_SLIDES = CUSHION_DRILLS.map((g, i) => ({
   cushionDrill: g, bank: (CUSHION_PHRASES[i] && CUSHION_PHRASES[i].items) || [],
 }));
 const WEEK3_SIM = [
-  // 출제 범위 = Day 1~14 (W3 미팅 시점까지 배운 단어. Day 15 는 미팅 다음날). 2026-08-19
-  { ko: '내 선에서 해결이 안 되는 이슈, 윗선으로 올려야 함', cue: "We've been stuck on this for two days.", pre: "Let's ", ans: 'escalate', post: ' it to the steering committee.' },
-  { ko: '이대로면 런칭 날짜를 못 지킬 것 같다고 알림', cue: 'How is the timeline looking?', pre: 'The launch date is ', ans: 'at risk', post: '. We need one more engineer.' },
-  { ko: '다들 모르고 있는 문제를 회의에서 꺼내야 함', cue: 'Anything else before we wrap up?', pre: 'I want to ', ans: 'surface an issue', post: ' with the vendor contract.' },
-  { ko: '플랜 A가 실패할 때를 대비한 대안을 말함', cue: 'What if the API integration fails?', pre: 'Our ', ans: 'fallback', post: ' is the manual upload flow.' },
-  { ko: '일정이 조금씩 밀리고 있다고 보고함', cue: 'Are we still on track?', pre: "We're seeing some ", ans: 'slippage', post: ' in the QA phase.' },
-  { ko: '문제가 커지기 전에 미리 막자고 제안', cue: 'The client seems unhappy with the delay.', pre: "Let's call them today and ", ans: 'head it off', post: ' before it becomes a complaint.' },
-  { ko: '이 일정으론 안 되니 범위를 줄이자고 제안', cue: "We can't hit the date with this scope.", pre: "Let's ", ans: 'scale back', post: ' the first release to core features.' },
-  { ko: '방향이 어긋났음을 인정하고 바로잡자고 함', cue: 'The numbers are worse than we expected.', pre: "It's not too late to ", ans: 'course-correct', post: '.' },
-  { ko: '예산을 가장자리부터 조금씩 깎아야 함', cue: 'Finance wants a 10 percent cut.', pre: "We'll have to ", ans: 'pare back', post: ' the marketing budget.' },
-  { ko: '나쁜 소식을 숨기지 말고 먼저 말하자고 함', cue: 'Should we mention the bug to the client?', pre: "Let's ", ans: 'be upfront', post: ' about it. They will find out anyway.' },
-  { ko: '다들 의견을 아끼는 분위기, 솔직함을 요청', cue: 'Does everyone agree with this plan?', pre: "Don't ", ans: 'hold back', post: '. I want honest opinions.' },
-  { ko: '내 실수를 인정하고 수습안을 제시함', cue: 'Who sent the wrong file to the client?', pre: 'That was me. I ', ans: 'own up to', post: ' the mistake, and here is the fix.' },
-  { ko: '(W2 복습) 긴 회의 끝, 결론만 정리함', cue: "So what's the conclusion?", pre: 'The ', ans: 'bottom line', post: ': we ship on the 15th.' },
-  { ko: '(W2 복습) 수정 배포 이틀째, 벌써 성패를 물어봄', cue: 'Is the fix working?', pre: "It's ", ans: 'too early to tell', post: '. Give it two more days.' },
-  { ko: '(W1 복습) 데모 준비가 다 됐는지 확인받음', cue: 'Are we ready for the demo?', pre: "Everything is set. We're ", ans: 'good to go', post: '.' },
+  // 12기 출제 범위 = Day 10~14 12문항 + W2 복습 3문항 (2026-12-26)
+  { ko: "3번 항목에 뭐가 필요한지 모호해서 다시 물음", cue: "Please complete item 3 by Friday.", pre: "Could you ", ans: "clarify", post: " what's needed for item 3?" },
+  { ko: "가이드라인에 일정이 구체적으로 안 적혀 있음", cue: "Just follow the guideline.", pre: "It doesn't ", ans: "spell out", post: " the timeline, though." },
+  { ko: "라벨은 국내 규정을 따라야 한다고 설명함", cue: "Can we use the same label as in the US?", pre: "No, all labels must ", ans: "comply with", post: " local regulations." },
+  { ko: "우리 안이 현재 가이드라인에 맞는다고 말함", cue: "Is this approach acceptable?", pre: "Yes, it's ", ans: "in line with", post: " the current guideline." },
+  { ko: "이 품목은 국내 시험이 선택이 아니라고 답함", cue: "Can we skip local testing?", pre: "No, it's ", ans: "mandatory", post: " for this category." },
+  { ko: "수입하려면 허가가 먼저 있어야 한다고 설명함", cue: "Can we start importing next month?", pre: "Not yet. A license is a ", ans: "prerequisite", post: " for import." },
+  { ko: "안전성 자료는 양보할 수 없다고 선을 그음", cue: "Can we submit without the safety data?", pre: "I'm afraid the safety data is ", ans: "non-negotiable", post: "." },
+  { ko: "왜 그렇게 정했는지 설명하겠다고 함", cue: "Why did you choose this route?", pre: "Let me explain the ", ans: "rationale", post: "." },
+  { ko: "새 요건이 생겨서 계획을 고쳐야 한다고 말함", cue: "Why are we changing the plan now?", pre: "", ans: "In light of", post: " the new requirement, we need to revise it." },
+  { ko: "출시 일정에 어떤 영향이 있는지 물음", cue: "We'll need one more round of review.", pre: "What are the ", ans: "implications", post: " for the launch timeline?" },
+  { ko: "이번 기회를 놓치면 잃는 게 많다고 강조함", cue: "Is it really that urgent?", pre: "Yes. There's a lot ", ans: "at stake", post: " if we miss this window." },
+  { ko: "이 단계를 건너뛰면 나중에 책임 문제가 된다고 경고함", cue: "Can't we just skip this step?", pre: "Skipping it could become a ", ans: "liability", post: " later." },
+  { ko: "(W2 복습) 지난주 메일 건으로 다시 연락함", cue: "Hi, how can I help?", pre: "I'm ", ans: "following up", post: " on my email from last week." },
+  { ko: "(W2 복습) 두 표의 합계가 서로 다르다고 짚음", cue: "Everything looks fine, right?", pre: "There's a ", ans: "discrepancy", post: " between the two totals." },
+  { ko: "(W2 복습) 공급사에 사실을 확인해 보겠다고 함", cue: "They said it ships on Monday.", pre: "Let me ", ans: "verify", post: " that with the supplier." },
 ];
 const WEEK3_SMALLTALK = [
   // 2026-08-26 개편: 멤버들이 "상상"을 어려워함. 지어내지 말고 본인 실제 지난주로 채우게.
