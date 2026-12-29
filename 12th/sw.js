@@ -1,5 +1,5 @@
 /* YouBuddy 비즈니스 영어 챌린지 12기 · Service Worker v1.0 */
-const CACHE_NAME = 'youbuddy-12th-v2';
+const CACHE_NAME = 'youbuddy-12th-v3';
 
 /* ── 설치: 핵심 앱 셸만 캐시 ── */
 self.addEventListener('install', (e) => {
