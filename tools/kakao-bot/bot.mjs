@@ -11,7 +11,7 @@ const DIR = import.meta.dirname;
 const LIVE = env.SEND === 'yes';
 const cfg = {
   token: env.KAKAO_BOT_TOKEN || '', room: env.ROOM_KEY || '',
-  name: env.BOT_NAME || '유비챌 출석',
+  name: env.BOT_NAME || '버디비서',
   cohort: env.COHORT || '12기', start: env.START_DATE || '2027-01-11',
   sbUrl: env.SUPABASE_URL || '', sbKey: env.SUPABASE_ANON_KEY || '',
   exclude: (env.EXCLUDE || '유버디').split(',').map((s) => s.trim()).filter(Boolean),
@@ -42,8 +42,8 @@ async function rpc(fn, body) {
     } catch (e) { if (i >= 2) throw e; await sleep(3000 * (i + 1)); }
   }
 }
-async function members() {
-  const rows = core.people(await rpc('get_cohort_member_summaries', { p_cohort: cfg.cohort }) || [], cfg.exclude);
+async function members(exclude = cfg.exclude) {
+  const rows = core.people(await rpc('get_cohort_member_summaries', { p_cohort: cfg.cohort }) || [], exclude);
   if (rows.length && !Array.isArray(rows[0].verified_days)) throw new Error('verified_days 없음');
   return rows;
 }
@@ -99,7 +99,7 @@ async function onMessage(d) {
   if (!d.callbackToken) return;
   let text = core.help(cfg.name);
   if (cmd?.name === '연결') {
-    const { member, error } = core.findMember(await members(), cmd.arg);
+    const { member, error } = core.findMember(await members([]), cmd.arg);   // 운영팀도 연결은 된다 (호명만 안 함)
     const owner = member && state.links[member.member_key];
     if (error === 'many') text = '같은 이름이 있어서 제가 헷갈려요 ㅎㅎ 유버디 1:1 챗으로 알려주시면 연결해드릴게요!';
     else if (error) text = '앱에서 그 이름을 못 찾았어요. 앱에 적은 닉네임 그대로 한 번만 더 보내주세요 :)\n(예: 연결 Buddy)';
