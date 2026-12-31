@@ -11,7 +11,7 @@ const DIR = import.meta.dirname;
 const LIVE = env.SEND === 'yes';
 const cfg = {
   token: env.KAKAO_BOT_TOKEN || '', room: env.ROOM_KEY || '',
-  name: env.BOT_NAME || '버디비서',
+  name: env.BOT_NAME || '버디 매니저',
   cohort: env.COHORT || '12기', start: env.START_DATE || '2027-01-11',
   sbUrl: env.SUPABASE_URL || '', sbKey: env.SUPABASE_ANON_KEY || '',
   exclude: (env.EXCLUDE || '유버디').split(',').map((s) => s.trim()).filter(Boolean),
