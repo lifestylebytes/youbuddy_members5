@@ -11,6 +11,7 @@ const DIR = import.meta.dirname;
 const LIVE = env.SEND === 'yes';
 const cfg = {
   token: env.KAKAO_BOT_TOKEN || '', room: env.ROOM_KEY || '',
+  name: env.BOT_NAME || '유비챌 출석',
   cohort: env.COHORT || '12기', start: env.START_DATE || '2027-01-11',
   sbUrl: env.SUPABASE_URL || '', sbKey: env.SUPABASE_ANON_KEY || '',
   exclude: (env.EXCLUDE || '유버디').split(',').map((s) => s.trim()).filter(Boolean),
@@ -96,7 +97,7 @@ async function onMessage(d) {
   if (!cfg.room) log('이 방의 ROOM_KEY =', d.botGroupKey);
   const cmd = core.parseCommand(d.content);
   if (!d.callbackToken) return;
-  let text = core.HELP;
+  let text = core.help(cfg.name);
   if (cmd?.name === '연결') {
     const { member, error } = core.findMember(await members(), cmd.arg);
     const owner = member && state.links[member.member_key];

@@ -54,6 +54,8 @@ test('보낼 시각: 정시 한 번만, 20분 지나면 건너뜀, 주말 없음
 });
 test('연결 명령과 이름 찾기', () => {
   assert.deepEqual(c.parseCommand('@유비챌출석봇 연결 Bu ddy'), { name: '연결', arg: 'Bu ddy' });
+  assert.deepEqual(c.parseCommand('@유비챌 출석 연결 Buddy'), { name: '연결', arg: 'Buddy' });
+  assert.deepEqual(c.parseCommand('@유비챌 도움말'), { name: '도움말', arg: '' });
   assert.deepEqual(c.parseCommand('연결 Buddy'), { name: '연결', arg: 'Buddy' });
   assert.equal(c.parseCommand('안녕하세요'), null);
   const rows = [r('Buddy', []), r('Sue', []), { ...r('x', []), english_name: 'Sue' }];

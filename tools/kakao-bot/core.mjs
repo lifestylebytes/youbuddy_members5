@@ -71,13 +71,13 @@ export function findMember(rows, typed) {
   if (hit.length === 1) return { member: hit[0] };
   return { error: hit.length ? 'many' : 'none' };
 }
+// 봇 이름은 무엇이든 상관없게, 앞에 붙은 @이름 은 통째로 무시한다.
 export function parseCommand(content) {
-  const t = String(content || '').replace(/^\s*@(?:유비챌\s*)?\S*봇\s*/, '').trim();
-  const m = t.match(/^(연결|도움말)(?:\s+(.+))?$/);
+  const m = String(content || '').trim().match(/^(?:@.*?\s)?(연결|도움말)(?:\s+(.+))?$/);
   return m ? { name: m[1], arg: (m[2] || '').trim() } : null;
 }
 
-export const HELP = '안녕하세요, 유비챌 출석봇이에요 :)\n\n처음 한 번만 이렇게 보내주세요!\n@유비챌 출석봇 연결 앱닉네임\n(예: 연결 Buddy)\n\n그럼 밤 10시에 아직 인증 전일 때 살짝 불러드릴게요.\n궁금한 건 유버디 1:1 챗으로 남겨주세요 🧡';
+export const help = (bot) => '안녕하세요, ' + bot + '입니다 :)\n\n처음 한 번만 이렇게 보내주세요!\n@' + bot + ' 연결 앱닉네임\n(예: 연결 Buddy)\n\n그럼 밤 10시에 아직 인증 전일 때 살짝 불러드릴게요.\n궁금한 건 유버디 1:1 챗으로 남겨주세요 🧡';
 
 const simple = (text, mentions) => ({
   version: '2.0',
