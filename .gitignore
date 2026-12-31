@@ -52,3 +52,6 @@ _archive/교재/data/
 _archive/교재/out_*.html
 _archive/교재/*.zip
 __pycache__/
+
+# 출석봇 상태 (카톡 사용자 키)
+tools/kakao-bot/state.json*
