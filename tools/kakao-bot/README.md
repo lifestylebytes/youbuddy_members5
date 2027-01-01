@@ -4,6 +4,7 @@
 
 ## 하는 일
 - 평일 07:00 모닝 원고 (기수 공지대본 JSON 의 morning)
+- 평일 07:00 어제 인증률 + 미인증 명단 + 응원 한마디 (앱 "전날 인증률 공지" 와 같은 계산, Day 2 부터)
 - 평일 22:00 아직 인증 전인 분 멘션. 쉬는 분(4일 연속 미인증)과 시차 대기 중인 분은 부르지 않는다.
 - "연결 닉네임" 명령으로 카톡 사용자와 앱 멤버를 잇는다. 연결 안 한 분은 이름만 적히고 알림은 안 간다.
 
@@ -19,4 +20,4 @@ Node 22 이상. 테스트: `node --test tools/kakao-bot/test.mjs`
 
 ## 지킬 것
 - 봇 메시지에 광고 금지 (재등록, 할인 안내는 사람이 올린다)
-- 새 기수: COHORT, START_DATE, MORNING_FILE, ROOM_KEY 를 바꾸고 state.json 을 지운다
+- 새 기수: COHORT, START_DATE, MORNING_FILE, ROOM_KEY, APP_URL 을 바꾸고 state.json 을 지운다

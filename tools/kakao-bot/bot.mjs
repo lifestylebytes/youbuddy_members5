@@ -15,7 +15,8 @@ const cfg = {
   cohort: env.COHORT || '12기', start: env.START_DATE || '2027-01-11',
   sbUrl: env.SUPABASE_URL || '', sbKey: env.SUPABASE_ANON_KEY || '',
   exclude: (env.EXCLUDE || '유버디').split(',').map((s) => s.trim()).filter(Boolean),
-  slots: { morning: env.MORNING_AT || '07:00', night: env.NIGHT_AT || '22:00' },
+  app: env.APP_URL || 'https://youbuddy.co.kr/12th/',
+  slots: { morning: env.MORNING_AT || '07:00', rate: env.RATE_AT || '07:00', night: env.NIGHT_AT || '22:00' },
   morningFile: path.resolve(DIR, env.MORNING_FILE || '../../_archive/12기/공지대본/12기_유버디톡_모닝_스푼.json'),
   stateFile: path.resolve(DIR, env.STATE_FILE || 'state.json'),
 };
@@ -52,6 +53,12 @@ async function checks() {
   catch (e) { log('녹음 체크를 못 읽어서 앱 인증만 봅니다', e.message); return null; }
 }
 
+async function readApp() {
+  const res = await fetch(cfg.app, { signal: AbortSignal.timeout(30000) });
+  if (!res.ok) throw new Error('앱 페이지 ' + res.status);
+  return core.readApp(await res.text());
+}
+
 async function kakao(api, body, headers = {}) {
   if (!LIVE) { log('[연습] ' + api + '\n' + body.skillResponse.template.outputs[0].simpleText.text); return; }
   const res = await fetch('https://kapi.kakao.com/v1/bot/' + api, {
@@ -71,9 +78,15 @@ async function build(slot, day, now) {
     if (!body) throw new Error('Day ' + day + ' 모닝 원고 없음');
     return [core.textResponse(body)];
   }
-  const rows = await members();
+  const app = await readApp();
+  const rows = core.applyDirectory(await members(), app.directory);
   if (!rows.length) throw new Error('멤버가 0명이라 보내지 않음');
-  return core.reminder(core.buckets(rows, await checks(), day, cfg.start, now), day, state.links);
+  const target = slot === 'rate' ? day - 1 : day;
+  if (target < 1) return [];
+  const b = core.buckets(rows, await checks(), target, cfg.start, now);
+  return slot === 'rate'
+    ? core.yesterday(b, target, state.links, { start: cfg.start, cohort: cfg.cohort, cheer: app.cheer(target) })
+    : core.reminder(b, target, state.links);
 }
 let ticking = false;
 async function tick() {
@@ -149,7 +162,7 @@ function connect(session = {}, wait = 1000) {
 if (process.argv[2] === 'preview') {
   const day = Number(process.argv[3] || 1);
   const at = new Date(core.dayDate(cfg.start, day) + 'T22:00:00+09:00');
-  for (const slot of ['morning', 'night']) {
+  for (const slot of ['morning', 'rate', 'night']) {
     try { for (const m of await build(slot, day, at)) console.log('--- ' + slot + '\n' + m.template.outputs[0].simpleText.text); }
     catch (e) { console.log('--- ' + slot + ': ' + e.message); }
   }

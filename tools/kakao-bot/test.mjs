@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import * as c from './core.mjs';
 const S = '2027-01-11';
 const r = (k, days, tz = '+0h') => ({ member_key: k, member_name: k, english_name: k, verified_days: days, timezone_text: tz });
@@ -65,4 +66,19 @@ test('연결 명령과 이름 찾기', () => {
 });
 test('운영팀과 시스템 계정은 빠진다', () => {
   assert.deepEqual(c.people([r('유버디', []), r('__recording_checks__', []), r('a', [])], ['유버디']).map((x) => x.member_key), ['a']);
+});
+test('어제 인증률: 쉬는 분은 분모에서 빠지고 녹음만 안 한 분은 인증으로 센다', () => {
+  const rows = [r('done', [5]), r('rec', [5]), r('both', [4]), r('rest', [])];
+  const b = c.buckets(rows, { d5: { done: true } }, 5, S, at('2027-01-18T07:00:00'));
+  assert.deepEqual(c.rate(b), { total: 3, web: 2, pct: 66.7 });
+  const t = c.yesterday(b, 5, {}, { start: S, cohort: '12기', cheer: '파이팅' })[0].template.outputs[0].simpleText.text;
+  assert.ok(t.startsWith('🌅 어제 (2027-01-15, Day 5) 12기 인증률: 66.7% (2/3명)') && t.endsWith('💬 파이팅'));
+});
+test('실제 12기 앱에서 명단과 응원 문구를 읽는다', () => {
+  const app = c.readApp(fs.readFileSync(new URL('../../12th/index.html', import.meta.url), 'utf8'));
+  assert.ok(app.directory.some((m) => m.isStaff));
+  for (let d = 1; d <= 20; d += 1) assert.ok(app.cheer(d).length > 10);
+  const staff = app.directory.find((m) => m.isStaff).name;
+  const rows = c.applyDirectory([r(staff, []), r('a', [])], [...app.directory, { name: 'a', kakao: '카톡이름' }]);
+  assert.deepEqual(rows.map((x) => x.label), ['카톡이름']);
 });
